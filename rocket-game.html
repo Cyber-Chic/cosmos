@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Photon Rocket Clicker // The Moore Signal Archive</title>
   <style>
     :root {
@@ -19,6 +19,7 @@
 
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -28,6 +29,7 @@
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.5;
+      touch-action: manipulation;
       background-image:
         radial-gradient(1px 1px at 15% 20%, rgba(255,255,255,0.6) 50%, transparent 100%),
         radial-gradient(1.5px 1.5px at 75% 15%, rgba(251,191,36,0.7) 50%, transparent 100%),
@@ -104,7 +106,7 @@
       border-bottom: 1px solid var(--border-subtle);
       border-radius: 10px;
       padding: 12px 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -134,11 +136,12 @@
       color: var(--gold);
       font-size: 0.75rem;
       font-weight: 600;
-      padding: 5px 9px;
+      padding: 6px 10px;
       border-radius: 6px;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+      touch-action: manipulation;
     }
 
     .fact-btn:hover {
@@ -146,10 +149,40 @@
       background-color: rgba(251, 191, 36, 0.08);
     }
 
-    /* Space Viewport & Rocket Stage */
+    /* Dedicated Status Strip Above Viewport */
+    .status-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .vacuum-tag {
+      font-size: 0.72rem;
+      color: #a7f3d0;
+      background: rgba(6, 78, 59, 0.45);
+      border: 1px solid #059669;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .milestone-pill {
+      font-size: 0.72rem;
+      color: var(--gold);
+      background: rgba(180, 83, 9, 0.25);
+      border: 1px solid var(--gold-dim);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* Unobstructed Space Viewport */
     .viewport {
       position: relative;
-      height: 190px;
+      height: 175px;
       background: radial-gradient(circle at center, #111827 0%, #05070b 100%);
       border: 1.5px solid var(--border-subtle);
       border-radius: 12px;
@@ -199,34 +232,8 @@
       }
       100% {
         opacity: 0;
-        transform: translateY(95px) scaleY(1.6);
+        transform: translateY(90px) scaleY(1.6);
       }
-    }
-
-    .vacuum-tag {
-      position: absolute;
-      top: 10px;
-      left: 12px;
-      font-size: 0.72rem;
-      color: #a7f3d0;
-      background: rgba(6, 78, 59, 0.45);
-      border: 1px solid #059669;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-weight: 600;
-    }
-
-    .milestone-pill {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      font-size: 0.72rem;
-      color: var(--gold);
-      background: rgba(180, 83, 9, 0.25);
-      border: 1px solid var(--gold-dim);
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-weight: 600;
     }
 
     /* Telemetry Readout Grid */
@@ -281,6 +288,7 @@
       transition: transform 0.06s ease, filter 0.15s ease;
       margin-bottom: 10px;
       user-select: none;
+      touch-action: manipulation;
     }
 
     .fire-btn:hover {
@@ -381,6 +389,7 @@
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.15s ease;
+      touch-action: manipulation;
     }
 
     .buy-btn:hover:not(:disabled) {
@@ -393,6 +402,78 @@
       border-color: var(--border-subtle);
       color: var(--text-muted);
       cursor: not-allowed;
+    }
+
+    /* Plain-English Physics & Credibility Accordion */
+    details.science-drawer {
+      background-color: var(--bg-panel);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    details.science-drawer[open] {
+      border-color: var(--gold);
+    }
+
+    details.science-drawer summary {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--gold);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      touch-action: manipulation;
+    }
+
+    details.science-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .science-content {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-subtle);
+      font-size: 0.84rem;
+      color: #e5e7eb;
+    }
+
+    .science-content h4 {
+      margin: 12px 0 4px 0;
+      color: var(--gold);
+      font-size: 0.86rem;
+    }
+
+    .science-content h4:first-child {
+      margin-top: 0;
+    }
+
+    .science-content p {
+      margin: 0 0 8px 0;
+      color: #d1d5db;
+    }
+
+    .science-content ul {
+      margin: 4px 0 10px 0;
+      padding-left: 18px;
+      color: #d1d5db;
+    }
+
+    .science-content li {
+      margin-bottom: 6px;
+    }
+
+    .honest-note {
+      background-color: #1f1108;
+      border: 1px solid var(--orange-pop);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      color: #fed7aa;
+      margin-top: 10px;
     }
 
     /* Pioneer Certificate Unlock */
@@ -443,6 +524,7 @@
       font-weight: 700;
       font-size: 0.85rem;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     /* Footer */
@@ -493,19 +575,20 @@
       <button class="fact-btn" id="nextFactBtn" type="button">Next Fact ↻</button>
     </div>
 
-    <div class="viewport" id="viewport">
+    <div class="status-strip">
       <span class="vacuum-tag">● DEEP SPACE VACUUM: 0% AIR FRICTION</span>
       <span class="milestone-pill" id="currentZone">Zone: Earth Orbit</span>
+    </div>
 
+    <div class="viewport" id="viewport">
       <div class="rocket-wrapper" id="rocket">
-        <svg width="64" height="96" viewBox="0 0 64 96" xmlns="http://www.w3.org/2000/svg">
-          <path d="M32 6 C22 22 18 42 18 68 L46 68 C46 42 42 22 32 6 Z" fill="#ffffff" stroke="#fbbf24" stroke-width="2.5"/>
-          <path d="M32 6 C27 15 24 23 23 30 L41 30 C40 23 37 15 32 6 Z" fill="#ea580c"/>
+        <svg width="64" height="96" viewBox="0 0 64 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Photon Rocket">
+          <path d="M32 6 C21 22 18 42 18 68 L46 68 C46 42 43 22 32 6 Z" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/>
+          <path d="M32 6 C27 14 25 20 24 26 L40 26 C39 20 37 14 32 6 Z" fill="#fbbf24"/>
           <polygon points="18,52 6,72 18,68" fill="#ea580c"/>
           <polygon points="46,52 58,72 46,68" fill="#ea580c"/>
-          <rect x="24" y="68" width="16" height="6" rx="2" fill="#9ca3af"/>
-          <circle cx="32" cy="44" r="7" fill="#0f131c" stroke="#fbbf24" stroke-width="2"/>
-          <circle cx="30" cy="42" r="2" fill="#ffffff" opacity="0.7"/>
+          <circle cx="32" cy="40" r="7" fill="#0f131c" stroke="#fbbf24" stroke-width="2"/>
+          <circle cx="30" cy="38" r="2" fill="#ffffff" opacity="0.7"/>
           <line x1="27" y1="76" x2="21" y2="90" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
           <line x1="32" y1="76" x2="32" y2="92" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/>
           <line x1="37" y1="76" x2="43" y2="90" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
@@ -520,7 +603,7 @@
       </div>
       <div class="stat-box">
         <span class="stat-label">Cruising Speed (Locked In)</span>
-        <span class="stat-value" id="speedDisplay">0.00 mph</span>
+        <span class="stat-value" id="speedDisplay">0 mph</span>
       </div>
       <div class="stat-box">
         <span class="stat-label">Distance Traveled</span>
@@ -576,6 +659,33 @@
         <button class="buy-btn" id="buyArrayBtn" type="button">Cost: 120 ⚡</button>
       </div>
     </div>
+
+    <details class="science-drawer">
+      <summary>
+        <span>🔬 How the Real Physics Works (Plain-English Guide)</span>
+        <span>Tap to Read ▾</span>
+      </summary>
+      <div class="science-content">
+        <h4>1. How We Know Light Can Push a Spaceship</h4>
+        <p>This comes straight from foundational, lab-verified physics:</p>
+        <ul>
+          <li><strong>Light Carries Momentum (Radiation Pressure):</strong> Even though light particles (photons) have zero rest weight, electromagnetic light waves carry real physical momentum. Laboratory instruments have measured the tiny push of light beams since the year 1900.</li>
+          <li><strong>Action &amp; Reaction (Newton’s Third Law):</strong> When an LED or flashlight shoots a stream of photons out one end, it creates an equal, opposite push in the other direction.</li>
+          <li><strong>Zero-Friction Coasting (Newton’s First Law):</strong> On Earth, air drag and gravity overpower that gentle light push. In the empty vacuum of deep space, there is no air resistance—so every tiny bit of speed your ship gains stays locked in permanently, even after the battery dies.</li>
+        </ul>
+
+        <h4>2. Why the Upgrades Are Based on Real Engineering</h4>
+        <ul>
+          <li><strong>Extra 5mm LED Bulbs:</strong> More light sources firing side-by-side emit more photons per second, directly increasing forward thrust.</li>
+          <li><strong>Foil Mirror Reflector:</strong> A bare LED spreads light outward in a wide cone, wasting sideways momentum. A shiny reflector aims stray photons straight backward along one direction—and reflecting light transfers up to twice the momentum of absorbing it.</li>
+          <li><strong>Deep-Space Solar Array:</strong> Real spacecraft use solar panels to turn sunlight into electric thruster power, or deploy giant reflective <em>solar sails</em> pushed directly by sunbeams.</li>
+        </ul>
+
+        <div class="honest-note">
+          <strong>⏱ Game Speed Transparency Note:</strong> In real life, a single tiny LED pushes with a force smaller than the weight of a speck of dust—so reaching Moon-crossing speeds takes months or years of continuous light. This simulator speeds up the clock so you can watch that steady momentum snowball in a couple of minutes!
+        </div>
+      </div>
+    </details>
 
     <div class="footer">
       Companion Interactive Lab for <strong>The 10-Second Space-Only Photon Rocket</strong><br>
@@ -667,7 +777,7 @@
         p.className = "photon-particle";
         const offset = (Math.random() - 0.5) * 26;
         p.style.left = `calc(50% + ${offset}px)`;
-        p.style.top = "122px";
+        p.style.top = "112px";
         viewportEl.appendChild(p);
         setTimeout(() => p.remove(), 550);
       }
@@ -755,7 +865,7 @@
         }
       }
 
-      if (distanceMiles >= milestones[0].dist && !moonUnlocked) {
+      if (distanceMiles >= milestones.dist && !moonUnlocked) {
         moonUnlocked = true;
         certBannerEl.style.display = "block";
         currentZoneEl.textContent = "Zone: Lunar & Deep Space";
