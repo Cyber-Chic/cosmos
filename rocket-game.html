@@ -826,22 +826,29 @@
       setTimeout(() => cone.remove(), 460);
     }
 
-    // Occasional Passing Space Object (Moon, Ringed Planet, Nebula Orb)
+     // Passing Space Objects (varied sizes, left/right positions & on-brand cosmic colors)
     let activeFlyby = null;
-    const flybyStyles = [
-      "width:38px; height:38px; background:radial-gradient(circle at 30% 30%, #e5e7eb, #6b7280); box-shadow: 0 0 14px rgba(255,255,255,0.25);",
-      "width:44px; height:44px; background:radial-gradient(circle at 30% 30%, #fdba74, #9a3412); box-shadow: 0 0 16px rgba(234,88,12,0.3);",
-      "width:36px; height:36px; background:radial-gradient(circle, rgba(251,191,36,0.35), transparent); border: 2px solid rgba(251,191,36,0.5);"
+    const flybyPalettes = [
+      "background:radial-gradient(circle at 30% 30%, #f3f4f6, #4b5563); box-shadow: 0 0 16px rgba(255,255,255,0.22);", // Lunar Silver
+      "background:radial-gradient(circle at 30% 30%, #fdba74, #9a3412); box-shadow: 0 0 18px rgba(234,88,12,0.32);",  // Mars Rust-Orange
+      "background:radial-gradient(circle at 30% 30%, #fde68a, #b45309); box-shadow: 0 0 18px rgba(251,191,36,0.32);", // Amber Gold Orb
+      "background:radial-gradient(circle, rgba(251,191,36,0.25), transparent); border: 2px solid rgba(251,191,36,0.55);", // Translucent Gold Ring
+      "background:radial-gradient(circle at 35% 35%, #fef3c7, #78350f); box-shadow: 0 0 14px rgba(254,243,199,0.2);"   // Cider Cream Dwarf
     ];
 
     function maybeSpawnFlyby() {
       if (activeFlyby || speedMph <= 0) return;
       const obj = document.createElement("div");
       obj.className = "passing-object";
-      obj.style.cssText += flybyStyles[Math.floor(Math.random() * flybyStyles.length)];
-      obj.style.left = (12 + Math.random() * 72) + "%";
+
+      const size = Math.round(22 + Math.random() * 36);
+      const onLeftSide = Math.random() < 0.5;
+      const leftPos = onLeftSide ? (6 + Math.random() * 24) : (64 + Math.random() * 22);
+      const palette = flybyPalettes[Math.floor(Math.random() * flybyPalettes.length)];
+
+      obj.style.cssText += `width:${size}px; height:${size}px; left:${leftPos}%; ${palette}`;
       viewportEl.appendChild(obj);
-      activeFlyby = { el: obj, y: -55 };
+      activeFlyby = { el: obj, y: -size - 10, speedFactor: 0.45 + (size / 90) };
     }
 
     function firePulse(amount, isManual) {
@@ -851,9 +858,9 @@
       if (isManual) {
         rocketEl.classList.add("pulse");
         setTimeout(() => rocketEl.classList.remove("pulse"), 90);
-        spawnPhotonParticles(amount);
+        spawnPhotonParticles();
       } else if (amount > 0) {
-        spawnPhotonParticles(1);
+        spawnPhotonParticles();
       }
       updateUI();
     }
@@ -906,6 +913,28 @@
       return Math.round(num).toString();
     }
 
+    // Floating Milestone Banner when passing major landmarks
+    const announcedMilestones = new Set();
+    function checkMilestoneBanner() {
+      milestones.forEach(m => {
+        if (distanceMiles >= m.dist && !announcedMilestones.has(m.name)) {
+          announcedMilestones.add(m.name);
+          const banner = document.createElement("div");
+          banner.textContent = `✦ PASSING: ${m.name.toUpperCase()} (${formatNumber(m.dist)} MI)`;
+          banner.style.cssText = `
+            position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+            background: rgba(15, 19, 28, 0.9); border: 1.5px solid #fbbf24;
+            color: #fbbf24; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em;
+            padding: 5px 12px; border-radius: 999px; z-index: 4; white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5); transition: opacity 0.5s ease;
+          `;
+          viewportEl.appendChild(banner);
+          setTimeout(() => { banner.style.opacity = "0"; }, 3200);
+          setTimeout(() => { banner.remove(); }, 3800);
+        }
+      });
+    }
+
     function updateUI() {
       photonCountEl.textContent = formatNumber(photons);
       speedDisplayEl.textContent = `${formatNumber(speedMph)} mph`;
@@ -946,6 +975,7 @@
       if (speedMph > 0) {
         distanceMiles += (speedMph * 1.5);
         updateUI();
+        checkMilestoneBanner();
 
         // Drift stars downward proportional to speed
         const drift = Math.min(14, 0.6 + Math.log10(speedMph + 1) * 2.2);
@@ -958,9 +988,9 @@
           s.el.style.top = s.y + "px";
         });
 
-        // Move any passing planet/ring object
+        // Move any passing planet/ring object with subtle parallax depth
         if (activeFlyby) {
-          activeFlyby.y += drift * 0.65;
+          activeFlyby.y += drift * activeFlyby.speedFactor;
           activeFlyby.el.style.top = activeFlyby.y + "px";
           if (activeFlyby.y > 240) {
             activeFlyby.el.remove();
@@ -968,7 +998,7 @@
           }
         } else {
           flybyTimer++;
-          if (flybyTimer > 180) {
+          if (flybyTimer > 140) {
             flybyTimer = 0;
             maybeSpawnFlyby();
           }
