@@ -6,7 +6,7 @@
 
 <br />
 
-**[ ✦ LAUNCH PHOTON ROCKET CLICKER ](https://cyber-chic.github.io/cosmos/rockets)** │ **[ ✦ 3D GALAXY & POETRY VISUALIZER ](https://cyber-chic.github.io/cosmos/universe)** │ **[ ✦ STUDIO HUB ](https://bio.site/mooresignal)**
+**[ ✦ LAUNCH PHOTON ROCKET CLICKER ]([https://cyber-chic.github.io/cosmos/rockets](https://cyber-chic.github.io/cosmos/rocket-game))** │ **[ ✦ 3D GALAXY & POETRY VISUALIZER ](https://cyber-chic.github.io/cosmos/universe)** │ **[ ✦ STUDIO HUB ](https://bio.site/mooresignal)**
 
 </div>
 
@@ -18,7 +18,7 @@
 ---
 
 ### 🚀 Featured Interactive Lab & Pocket Guide
-* **Photon Rocket Clicker (Free Web Simulator):** Tap to fire unblocked streams of light particles, unlock LED and mirror-reflector upgrades, and watch how tiny pushes build permanent cruising speed in zero-friction deep space → **[Play Live in Your Browser](https://cyber-chic.github.io/cosmos/rockets)**
+* **Photon Rocket Clicker (Free Web Simulator):** Tap to fire unblocked streams of light particles, unlock LED and mirror-reflector upgrades, and watch how tiny pushes build permanent cruising speed in zero-friction deep space → **[Play Live in Your Browser]([https://cyber-chic.github.io/cosmos/rockets](https://cyber-chic.github.io/cosmos/rocket-game))**
 * **The 10-Second Space-Only Photon Rocket (Companion Paperback — Coming Soon):** Our illustrated 24-page educator & parent pocket guide featuring step-by-step tabletop build diagrams, safety protocols, a Pioneer Flight Certificate, and ruled observation logs → **[Check Studio Hub for Release Updates](https://bio.site/mooresignal)**
 
 ---
