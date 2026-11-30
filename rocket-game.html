@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photon Rocket Clicker // The Moore Signal Archive</title>
+  <style>
+    :root {
+      --bg-void: #07090e;
+      --bg-card: #0f131c;
+      --bg-panel: #151b26;
+      --gold: #fbbf24;
+      --gold-dim: #b45309;
+      --orange-pop: #ea580c;
+      --text-main: #ffffff;
+      --text-muted: #9ca3af;
+      --border-subtle: #263042;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 40px;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      background-image:
+        radial-gradient(1px 1px at 15% 20%, rgba(255,255,255,0.6) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 75% 15%, rgba(251,191,36,0.7) 50%, transparent 100%),
+        radial-gradient(1px 1px at 40% 65%, rgba(255,255,255,0.5) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 85% 75%, rgba(234,88,12,0.6) 50%, transparent 100%),
+        radial-gradient(1px 1px at 25% 88%, rgba(255,255,255,0.4) 50%, transparent 100%);
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      background-color: var(--bg-card);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 22px 20px;
+      box-shadow: 0 0 30px rgba(251, 191, 36, 0.12);
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .badge-orange {
+      border: 1.5px solid var(--orange-pop);
+      background-color: #1f1108;
+      color: #fdba74;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .studio-tag {
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      margin: 0 0 4px 0;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin: 0 0 18px 0;
+    }
+
+    /* Fact Ticker Banner */
+    .fact-box {
+      background-color: var(--bg-panel);
+      border-left: 3px solid var(--gold);
+      border-top: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .fact-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .fact-text {
+      font-size: 0.88rem;
+      color: #e5e7eb;
+      margin: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .fact-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .fact-btn:hover {
+      border-color: var(--gold);
+      background-color: rgba(251, 191, 36, 0.08);
+    }
+
+    /* Space Viewport & Rocket Stage */
+    .viewport {
+      position: relative;
+      height: 190px;
+      background: radial-gradient(circle at center, #111827 0%, #05070b 100%);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .star-streak {
+      position: absolute;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7));
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    .rocket-wrapper {
+      position: relative;
+      z-index: 2;
+      transition: transform 0.08s ease-out;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .rocket-wrapper.pulse {
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .photon-particle {
+      position: absolute;
+      width: 4px;
+      height: 14px;
+      background: linear-gradient(to bottom, var(--gold), var(--orange-pop), transparent);
+      border-radius: 99px;
+      pointer-events: none;
+      z-index: 1;
+      animation: shootDown 0.55s linear forwards;
+    }
+
+    @keyframes shootDown {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scaleY(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(95px) scaleY(1.6);
+      }
+    }
+
+    .vacuum-tag {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      font-size: 0.72rem;
+      color: #a7f3d0;
+      background: rgba(6, 78, 59, 0.45);
+      border: 1px solid #059669;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .milestone-pill {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 0.72rem;
+      color: var(--gold);
+      background: rgba(180, 83, 9, 0.25);
+      border: 1px solid var(--gold-dim);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* Telemetry Readout Grid */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .stat-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-value.gold {
+      color: var(--gold);
+    }
+
+    /* Main Fire Button */
+    .fire-btn {
+      width: 100%;
+      padding: 16px 20px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #090b10;
+      background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 100%);
+      border: 2px solid #ffffff;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(245, 158, 11, 0.35);
+      transition: transform 0.06s ease, filter 0.15s ease;
+      margin-bottom: 10px;
+      user-select: none;
+    }
+
+    .fire-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .fire-btn:active {
+      transform: scale(0.98);
+    }
+
+    .coasting-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 0 0 18px 0;
+    }
+
+    /* Progress Bar to Next Landmark */
+    .progress-section {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: #07090e;
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--orange-pop), var(--gold));
+      transition: width 0.2s ease;
+    }
+
+    /* Upgrades */
+    .section-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin: 0 0 10px 0;
+      font-weight: 700;
+    }
+
+    .upgrades-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .upgrade-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    .upgrade-info h3 {
+      margin: 0 0 2px 0;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .upgrade-info p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .buy-btn {
+      background-color: #1f2937;
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .buy-btn:hover:not(:disabled) {
+      background-color: var(--gold);
+      color: #090b10;
+    }
+
+    .buy-btn:disabled {
+      opacity: 0.4;
+      border-color: var(--border-subtle);
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+
+    /* Pioneer Certificate Unlock */
+    .cert-unlock {
+      display: none;
+      background-color: #18120a;
+      border: 1.5px solid var(--orange-pop);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .cert-unlock h3 {
+      margin: 0 0 4px 0;
+      color: var(--gold);
+      font-size: 1rem;
+    }
+
+    .cert-unlock p {
+      margin: 0 0 10px 0;
+      font-size: 0.83rem;
+      color: #e5e7eb;
+    }
+
+    .cert-form {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cert-input {
+      background: #07090e;
+      border: 1px solid var(--gold);
+      color: #ffffff;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    .cert-btn {
+      background: var(--orange-pop);
+      color: #ffffff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 14px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 500px) {
+      .telemetry-grid {
+        grid-template-columns: 1fr;
+      }
+      .fact-box {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="top-bar">
+      <span class="badge-orange">Zero-Fuel Space Simulator</span>
+      <span class="studio-tag">THE MOORE SIGNAL ARCHIVE™</span>
+    </div>
+
+    <h1>The 10-Second <span>Photon Rocket</span></h1>
+    <p class="subtitle">Tap to fire unblocked streams of light particles—watch tiny pushes build permanent speed in zero-friction deep space!</p>
+
+    <div class="fact-box">
+      <div>
+        <span class="fact-label">✦ Deep-Space Physics Note</span>
+        <p class="fact-text" id="factDisplay">Even though light particles (photons) have zero weight, they carry real physical momentum—giving a tiny push whenever they stream out of an LED.</p>
+      </div>
+      <button class="fact-btn" id="nextFactBtn" type="button">Next Fact ↻</button>
+    </div>
+
+    <div class="viewport" id="viewport">
+      <span class="vacuum-tag">● DEEP SPACE VACUUM: 0% AIR FRICTION</span>
+      <span class="milestone-pill" id="currentZone">Zone: Earth Orbit</span>
+
+      <div class="rocket-wrapper" id="rocket">
+        <svg width="64" height="96" viewBox="0 0 64 96" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 6 C22 22 18 42 18 68 L46 68 C46 42 42 22 32 6 Z" fill="#ffffff" stroke="#fbbf24" stroke-width="2.5"/>
+          <path d="M32 6 C27 15 24 23 23 30 L41 30 C40 23 37 15 32 6 Z" fill="#ea580c"/>
+          <polygon points="18,52 6,72 18,68" fill="#ea580c"/>
+          <polygon points="46,52 58,72 46,68" fill="#ea580c"/>
+          <rect x="24" y="68" width="16" height="6" rx="2" fill="#9ca3af"/>
+          <circle cx="32" cy="44" r="7" fill="#0f131c" stroke="#fbbf24" stroke-width="2"/>
+          <circle cx="30" cy="42" r="2" fill="#ffffff" opacity="0.7"/>
+          <line x1="27" y1="76" x2="21" y2="90" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+          <line x1="32" y1="76" x2="32" y2="92" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="37" y1="76" x2="43" y2="90" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="telemetry-grid">
+      <div class="stat-box">
+        <span class="stat-label">Photon Energy (Clicks)</span>
+        <span class="stat-value gold" id="photonCount">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Cruising Speed (Locked In)</span>
+        <span class="stat-value" id="speedDisplay">0.00 mph</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Distance Traveled</span>
+        <span class="stat-value" id="distanceDisplay">0 mi</span>
+      </div>
+    </div>
+
+    <button class="fire-btn" id="fireBtn" type="button">⚡ FIRE PHOTON PULSE (+1)</button>
+    <p class="coasting-note" id="coastingStatus">Notice: Because space has no air drag, your speed never drops back to zero when you pause!</p>
+
+    <div class="progress-section">
+      <div class="progress-header">
+        <span id="nextTargetLabel">Next Target: <strong>The Moon (238,855 mi)</strong></span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="cert-unlock" id="certBanner">
+      <h3>🏅 Lunar Milestone Reached!</h3>
+      <p>Your photon stream crossed the distance to the Moon! Enter your name to generate a printable Pioneer Pass:</p>
+      <div class="cert-form">
+        <input type="text" id="pioneerName" class="cert-input" placeholder="Your Name or Class Group" maxlength="40">
+        <button type="button" class="cert-btn" id="printCertBtn">Print Pioneer Pass 🖨</button>
+      </div>
+    </div>
+
+    <h2 class="section-title">✦ Upgrade Your Light Thruster</h2>
+    <div class="upgrades-grid">
+      <div class="upgrade-card">
+        <div class="upgrade-info">
+          <h3>Extra 5mm LED Bulb <span id="ledCount" style="color:#fbbf24;">(0)</span></h3>
+          <p>Adds +1 automatic photon pulse every second while you coast.</p>
+        </div>
+        <button class="buy-btn" id="buyLedBtn" type="button">Cost: 15 ⚡</button>
+      </div>
+
+      <div class="upgrade-card">
+        <div class="upgrade-info">
+          <h3>Foil Mirror Reflector <span id="mirrorCount" style="color:#fbbf24;">(0)</span></h3>
+          <p>Focuses scattered light—doubles (+2) photons per manual click!</p>
+        </div>
+        <button class="buy-btn" id="buyMirrorBtn" type="button">Cost: 40 ⚡</button>
+      </div>
+
+      <div class="upgrade-card">
+        <div class="upgrade-info">
+          <h3>Deep-Space Solar Array <span id="arrayCount" style="color:#fbbf24;">(0)</span></h3>
+          <p>Harvests starlight to fire +8 automatic photon pulses per second.</p>
+        </div>
+        <button class="buy-btn" id="buyArrayBtn" type="button">Cost: 120 ⚡</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      Companion Interactive Lab for <strong>The 10-Second Space-Only Photon Rocket</strong><br>
+      Published by <strong>The Moore Signal Archive LLC</strong> • <a href="https://bio.site/mooresignal" target="_blank" rel="noopener">Explore Studio Hub &amp; Pocket Guides →</a>
+    </div>
+  </div>
+
+  <script>
+    const spaceFacts = [
+      "Even though light particles (photons) have zero weight, they carry real physical momentum—giving a tiny push whenever they stream out of an LED.",
+      "On Earth, heavy gravity and air friction overpower an LED's gentle push. In empty space, there is zero air drag to hold it back!",
+      "Newton's First Law in action: Once your light beam accelerates a ship in deep space, it keeps coasting forward forever even after the battery runs out.",
+      "Light is the fastest thing in the universe, racing at 186,282 miles per second—crossing the gap from Earth to the Moon in just 1.3 seconds.",
+      "Real spacecraft engineers use this exact principle—called radiation pressure—to design giant, ultra-thin solar sails pushed by sunlight.",
+      "Because an LED emits an expanding cone of light, unblocked photons spread wider and wider as they travel across trillions of miles of space.",
+      "Sunlight takes about 8 minutes and 20 seconds to reach Earth, and roughly 4.3 years to reach our nearest neighboring star system, Alpha Centauri."
+    ];
+
+    let factIndex = 0;
+    const factDisplay = document.getElementById("factDisplay");
+    const nextFactBtn = document.getElementById("nextFactBtn");
+
+    function showNextFact() {
+      factIndex = (factIndex + 1) % spaceFacts.length;
+      factDisplay.style.opacity = 0;
+      setTimeout(() => {
+        factDisplay.textContent = spaceFacts[factIndex];
+        factDisplay.style.opacity = 1;
+      }, 200);
+    }
+
+    nextFactBtn.addEventListener("click", showNextFact);
+    setInterval(showNextFact, 9500);
+
+    let photons = 0;
+    let speedMph = 0;
+    let distanceMiles = 0;
+    let clickPower = 1;
+    let autoPhotonsPerSec = 0;
+
+    let ledOwned = 0;
+    let ledCost = 15;
+
+    let mirrorOwned = 0;
+    let mirrorCost = 40;
+
+    let arrayOwned = 0;
+    let arrayCost = 120;
+
+    let moonUnlocked = false;
+
+    const milestones = [
+      { name: "The Moon", dist: 238855 },
+      { name: "Mars (Closest Approach)", dist: 33900000 },
+      { name: "The Sun's Orbit Distance", dist: 93000000 },
+      { name: "Deep Interstellar Space", dist: 1000000000 }
+    ];
+
+    const photonCountEl = document.getElementById("photonCount");
+    const speedDisplayEl = document.getElementById("speedDisplay");
+    const distanceDisplayEl = document.getElementById("distanceDisplay");
+    const fireBtn = document.getElementById("fireBtn");
+    const rocketEl = document.getElementById("rocket");
+    const viewportEl = document.getElementById("viewport");
+    const currentZoneEl = document.getElementById("currentZone");
+    const nextTargetLabelEl = document.getElementById("nextTargetLabel");
+    const progressPercentEl = document.getElementById("progressPercent");
+    const progressFillEl = document.getElementById("progressFill");
+    const certBannerEl = document.getElementById("certBanner");
+
+    const buyLedBtn = document.getElementById("buyLedBtn");
+    const buyMirrorBtn = document.getElementById("buyMirrorBtn");
+    const buyArrayBtn = document.getElementById("buyArrayBtn");
+
+    for (let i = 0; i < 22; i++) {
+      const star = document.createElement("div");
+      star.className = "star-streak";
+      star.style.left = Math.random() * 100 + "%";
+      star.style.top = Math.random() * 100 + "%";
+      star.style.width = (2 + Math.random() * 4) + "px";
+      star.style.opacity = 0.25 + Math.random() * 0.6;
+      viewportEl.appendChild(star);
+    }
+
+    function spawnPhotonParticles(count) {
+      const burst = Math.min(count, 6);
+      for (let i = 0; i < burst; i++) {
+        const p = document.createElement("div");
+        p.className = "photon-particle";
+        const offset = (Math.random() - 0.5) * 26;
+        p.style.left = `calc(50% + ${offset}px)`;
+        p.style.top = "122px";
+        viewportEl.appendChild(p);
+        setTimeout(() => p.remove(), 550);
+      }
+    }
+
+    function firePulse(amount, isManual) {
+      photons += amount;
+      speedMph += amount * 145;
+
+      if (isManual) {
+        rocketEl.classList.add("pulse");
+        setTimeout(() => rocketEl.classList.remove("pulse"), 90);
+        spawnPhotonParticles(amount);
+      } else if (amount > 0) {
+        spawnPhotonParticles(1);
+      }
+      updateUI();
+    }
+
+    fireBtn.addEventListener("click", () => {
+      firePulse(clickPower, true);
+    });
+
+    buyLedBtn.addEventListener("click", () => {
+      if (photons >= ledCost) {
+        photons -= ledCost;
+        ledOwned++;
+        autoPhotonsPerSec += 1;
+        ledCost = Math.round(ledCost * 1.45);
+        document.getElementById("ledCount").textContent = `(${ledOwned})`;
+        buyLedBtn.textContent = `Cost: ${ledCost} ⚡`;
+        updateUI();
+      }
+    });
+
+    buyMirrorBtn.addEventListener("click", () => {
+      if (photons >= mirrorCost) {
+        photons -= mirrorCost;
+        mirrorOwned++;
+        clickPower += 2;
+        mirrorCost = Math.round(mirrorCost * 1.55);
+        document.getElementById("mirrorCount").textContent = `(${mirrorOwned})`;
+        buyMirrorBtn.textContent = `Cost: ${mirrorCost} ⚡`;
+        fireBtn.textContent = `⚡ FIRE PHOTON PULSE (+${clickPower})`;
+        updateUI();
+      }
+    });
+
+    buyArrayBtn.addEventListener("click", () => {
+      if (photons >= arrayCost) {
+        photons -= arrayCost;
+        arrayOwned++;
+        autoPhotonsPerSec += 8;
+        arrayCost = Math.round(arrayCost * 1.5);
+        document.getElementById("arrayCount").textContent = `(${arrayOwned})`;
+        buyArrayBtn.textContent = `Cost: ${arrayCost} ⚡`;
+        updateUI();
+      }
+    });
+
+    function formatNumber(num) {
+      if (num >= 1e9) return (num / 1e9).toFixed(2) + "B";
+      if (num >= 1e6) return (num / 1e6).toFixed(2) + "M";
+      if (num >= 1e3) return Math.round(num).toLocaleString();
+      return Math.round(num).toString();
+    }
+
+    function updateUI() {
+      photonCountEl.textContent = formatNumber(photons);
+      speedDisplayEl.textContent = `${formatNumber(speedMph)} mph`;
+      distanceDisplayEl.textContent = `${formatNumber(distanceMiles)} mi`;
+
+      buyLedBtn.disabled = photons < ledCost;
+      buyMirrorBtn.disabled = photons < mirrorCost;
+      buyArrayBtn.disabled = photons < arrayCost;
+
+      let activeMilestone = milestones[milestones.length - 1];
+      let prevDist = 0;
+
+      for (let i = 0; i < milestones.length; i++) {
+        if (distanceMiles < milestones[i].dist) {
+          activeMilestone = milestones[i];
+          prevDist = i === 0 ? 0 : milestones[i - 1].dist;
+          break;
+        }
+      }
+
+      if (distanceMiles >= milestones[0].dist && !moonUnlocked) {
+        moonUnlocked = true;
+        certBannerEl.style.display = "block";
+        currentZoneEl.textContent = "Zone: Lunar & Deep Space";
+      }
+
+      const span = activeMilestone.dist - prevDist;
+      const pct = Math.min(100, Math.max(0, ((distanceMiles - prevDist) / span) * 100));
+
+      nextTargetLabelEl.innerHTML = `Next Target: <strong>${activeMilestone.name} (${formatNumber(activeMilestone.dist)} mi)</strong>`;
+      progressPercentEl.textContent = `${pct.toFixed(1)}%`;
+      progressFillEl.style.width = `${pct}%`;
+    }
+
+    setInterval(() => {
+      if (speedMph > 0) {
+        distanceMiles += (speedMph * 4.5);
+        updateUI();
+      }
+    }, 100);
+
+    setInterval(() => {
+      if (autoPhotonsPerSec > 0) {
+        firePulse(autoPhotonsPerSec, false);
+      }
+    }, 1000);
+
+    document.getElementById("printCertBtn").addEventListener("click", () => {
+      const name = document.getElementById("pioneerName").value.trim() || "Photon Pioneer";
+      const today = new Date().toLocaleDateString();
+      const win = window.open("", "_blank", "width=650,height=480");
+      win.document.write(`
+        <html>
+        <head><title>Photon Pioneer Pass</title></head>
+        <body style="font-family:sans-serif;background:#07090e;color:#fff;padding:30px;text-align:center;">
+          <div style="border:3px double #fbbf24;border-radius:14px;padding:28px;max-width:520px;margin:0 auto;background:#0f131c;">
+            <div style="color:#ea580c;font-weight:bold;font-size:12px;letter-spacing:2px;">THE MOORE SIGNAL ARCHIVE™</div>
+            <h1 style="color:#fbbf24;margin:10px 0;">Photon Pioneer Flight Pass</h1>
+            <p style="color:#d1d5db;font-size:14px;">This certifies that</p>
+            <h2 style="border-bottom:1px solid #fbbf24;display:inline-block;padding:4px 24px;margin:6px 0 14px;">${name}</h2>
+            <p style="color:#d1d5db;font-size:14px;">successfully accelerated a zero-fuel Photon Rocket past the Moon's distance (${formatNumber(distanceMiles)} miles logged at ${formatNumber(speedMph)} mph).</p>
+            <p style="color:#9ca3af;font-size:12px;margin-top:20px;">Mission Date: ${today} • Kindness is Currency</p>
+            <button onclick="window.print()" style="margin-top:14px;padding:8px 18px;background:#fbbf24;color:#000;border:none;border-radius:6px;font-weight:bold;cursor:pointer;">Print / Save PDF</button>
+          </div>
+        </body>
+        </html>
+      `);
+      win.document.close();
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>
