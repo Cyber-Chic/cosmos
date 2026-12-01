@@ -585,137 +585,142 @@
 </head>
 <body>
 
-  <div class="container">
-    <div class="top-bar">
-      <span class="badge-orange">Zero-Fuel Space Simulator</span>
-      <span class="studio-tag">THE MOORE SIGNAL ARCHIVE™</span>
+<div class="container">
+  <div class="top-bar">
+    <span class="badge-orange">Zero-Fuel Simulator</span>
+    <span class="studio-tag">THE MOORE SIGNAL ARCHIVE™</span>
+  </div>
+
+  <h1 style="line-height: 1.15; margin-bottom: 8px;">
+    The 10-Second <span style="display: inline-block; white-space: nowrap;">Photon Rocket</span>
+  </h1>
+  <p class="subtitle" style="margin-bottom: 16px;">
+    Tap to blast zero-mass light particles out of a tiny LED and push your craft across empty space!
+  </p>
+
+  <div class="status-strip" style="margin-bottom: 10px;">
+    <span class="vacuum-tag">● DEEP SPACE: ZERO AIR DRAG</span>
+    <span class="milestone-pill" id="currentZone">Zone: Earth Orbit</span>
+  </div>
+
+  <div class="viewport" id="viewport" style="margin-bottom: 14px;">
+    <div class="rocket-wrapper" id="rocket">
+      <svg width="64" height="96" viewBox="0 0 64 96" fill="none" xmlns="http://w3.org" aria-label="Photon Rocket">
+        <path d="M32 6 C21 22 18 42 18 68 L46 68 C46 42 43 22 32 6 Z" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/>
+        <path d="M32 6 C27 14 25 20 24 26 L40 26 C39 20 37 14 32 6 Z" fill="#fbbf24"/>
+        <polygon points="18,52 6,72 18,68" fill="#ea580c"/>
+        <polygon points="46,52 58,72 46,68" fill="#ea580c"/>
+        <circle cx="32" cy="40" r="7" fill="#0f131c" stroke="#fbbf24" stroke-width="2"/>
+        <circle cx="30" cy="38" r="2" fill="#ffffff" opacity="0.7"/>
+        <line x1="27" y1="76" x2="21" y2="90" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+        <line x1="32" y1="76" x2="32" y2="92" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="37" y1="76" x2="43" y2="90" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="telemetry-grid" style="margin-bottom: 14px;">
+    <div class="stat-box">
+      <span class="stat-label">Photon Pulses</span>
+      <span class="stat-value gold" id="photonCount">0</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-label">Cruising Speed</span>
+      <span class="stat-value" id="speedDisplay">0 mph</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-label">Distance</span>
+      <span class="stat-value" id="distanceDisplay">0 mi</span>
+    </div>
+  </div>
+
+  <button class="fire-btn" id="fireBtn" type="button">⚡ FIRE PHOTON PULSE (+1)</button>
+  <p class="coasting-note" id="coastingStatus" style="margin: 10px 0 18px 0;">
+    No air drag in space: your rocket keeps coasting even when you stop tapping!
+  </p>
+
+  <div class="progress-section" style="margin-bottom: 20px;">
+    <div class="progress-header">
+      <span id="nextTargetLabel">Next Target: <strong>The Moon (238,855 mi)</strong></span>
+      <span id="progressPercent">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="cert-unlock" id="certBanner">
+    <h3>🏅 Lunar Milestone Reached!</h3>
+    <p>Your rocket traveled the distance to the Moon! Enter your name to print a Pioneer Pass:</p>
+    <div class="cert-form">
+      <input type="text" id="pioneerName" class="cert-input" placeholder="Your Name or Class Group" maxlength="40">
+      <button type="button" class="cert-btn" id="printCertBtn">Print Pioneer Pass 🖨</button>
+    </div>
+  </div>
+
+  <div class="fact-box" style="margin-bottom: 22px;">
+    <div>
+      <span class="fact-label">✦ Deep-Space Physics Note</span>
+      <p class="fact-text" id="factDisplay">Light particles (photons) have zero weight, yet moving light carries real momentum—giving a tiny push backward whenever it shines out of an LED.</p>
+    </div>
+    <button class="fact-btn" id="nextFactBtn" type="button">Next Fact ↻</button>
+  </div>
+
+  <h2 class="section-title" style="margin-bottom: 12px;">✦ Upgrade Your Light Thruster</h2>
+  <div class="upgrades-grid" style="margin-bottom: 20px;">
+    <div class="upgrade-card">
+      <div class="upgrade-info">
+        <h3>5mm LED Bulb <span id="ledCount" style="color:#fbbf24;">(0)</span></h3>
+        <p>Adds another LED bulb—firing +1 automatic photon push every second.</p>
+      </div>
+      <button class="buy-btn" id="buyLedBtn" type="button">Cost: 15 ⚡</button>
     </div>
 
-    <h1>The 10-Second <span>Photon Rocket</span></h1>
-    <p class="subtitle">A fast-forward model showing a tiny LED flashlight pushing a craft through empty space—tap to fire light pulses without burning fuel!</p>
-
-    <div class="fact-box" style="margin-bottom: 14px;">
-      <div>
-        <span class="fact-label">✦ Deep-Space Physics Note</span>
-        <p class="fact-text" id="factDisplay">Light particles (photons) have zero weight, yet moving light carries real momentum—giving a tiny push backward whenever it shines out of an LED.</p>
+    <div class="upgrade-card">
+      <div class="upgrade-info">
+        <h3>3V Coin Battery <span id="mirrorCount" style="color:#fbbf24;">(0)</span></h3>
+        <p>Stacks extra battery power—blasting a brighter light pulse every tap (+2 per click!).</p>
       </div>
-      <button class="fact-btn" id="nextFactBtn" type="button">Next Fact ↻</button>
+      <button class="buy-btn" id="buyMirrorBtn" type="button">Cost: 40 ⚡</button>
     </div>
 
-    <div class="status-strip" style="margin-bottom: 10px;">
-      <span class="vacuum-tag">● DEEP SPACE: NEAR-ZERO AIR DRAG</span>
-      <span class="milestone-pill" id="currentZone">Zone: Earth Orbit</span>
+    <div class="upgrade-card">
+      <div class="upgrade-info">
+        <h3>Orbital Solar Array <span id="arrayCount" style="color:#fbbf24;">(0)</span></h3>
+        <p>Unfolds solar wings in orbit to catch sunlight—adding +8 automatic pushes per second.</p>
+      </div>
+      <button class="buy-btn" id="buyArrayBtn" type="button">Cost: 120 ⚡</button>
     </div>
+  </div>
 
-    <div class="viewport" id="viewport" style="margin-bottom: 14px;">
-      <div class="rocket-wrapper" id="rocket">
-        <svg width="64" height="96" viewBox="0 0 64 96" fill="none" xmlns="http://w3.org" aria-label="Photon Rocket">
-          <path d="M32 6 C21 22 18 42 18 68 L46 68 C46 42 43 22 32 6 Z" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/>
-          <path d="M32 6 C27 14 25 20 24 26 L40 26 C39 20 37 14 32 6 Z" fill="#fbbf24"/>
-          <polygon points="18,52 6,72 18,68" fill="#ea580c"/>
-          <polygon points="46,52 58,72 46,68" fill="#ea580c"/>
-          <circle cx="32" cy="40" r="7" fill="#0f131c" stroke="#fbbf24" stroke-width="2"/>
-          <circle cx="30" cy="38" r="2" fill="#ffffff" opacity="0.7"/>
-          <line x1="27" y1="76" x2="21" y2="90" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
-          <line x1="32" y1="76" x2="32" y2="92" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="37" y1="76" x2="43" y2="90" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </div> <!-- closes .rocket-wrapper -->
-    </div> <!-- closes .viewport -->
-
-    <div class="telemetry-grid" style="margin-bottom: 14px;">
-      <div class="stat-box">
-        <span class="stat-label">Photon Pulses (Clicks)</span>
-        <span class="stat-value gold" id="photonCount">0</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-label">Cruising Speed</span>
-        <span class="stat-value" id="speedDisplay">0 mph</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-label">Distance Traveled</span>
-        <span class="stat-value" id="distanceDisplay">0 mi</span>
-      </div>
-    </div>
-
-    <button class="fire-btn" id="fireBtn" type="button">⚡ FIRE PHOTON PULSE (+1)</button>
-    <p class="coasting-note" id="coastingStatus" style="margin: 10px 0 18px 0;">Notice: Without air drag to slow you down, your rocket keeps coasting at its current speed when you pause!</p>
-
-
-    <div class="progress-section">
-      <div class="progress-header">
-        <span id="nextTargetLabel">Next Target: <strong>The Moon (238,855 mi)</strong></span>
-        <span id="progressPercent">0%</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-    </div>
-
-    <div class="cert-unlock" id="certBanner">
-      <h3>🏅 Lunar Milestone Reached!</h3>
-      <p>Your rocket traveled the distance to the Moon! Enter your name to print a Pioneer Pass:</p>
-      <div class="cert-form">
-        <input type="text" id="pioneerName" class="cert-input" placeholder="Your Name or Class Group" maxlength="40">
-        <button type="button" class="cert-btn" id="printCertBtn">Print Pioneer Pass 🖨</button>
-      </div>
-    </div>
-
-    <h2 class="section-title">✦ Upgrade Your Light Thruster</h2>
-    <div class="upgrades-grid">
-      <div class="upgrade-card">
-        <div class="upgrade-info">
-          <h3>Upgrade 5mm LED Bulb <span id="ledCount" style="color:#fbbf24;">(0)</span></h3>
-          <p>Boosts your LED output—giving +1 automatic photon push every second.</p>
+  <details class="science-drawer" style="margin-bottom: 20px;">
+    <summary>
+      <span>🔬 How the Real Physics Works (Plain-English Guide)</span>
+      <span>Tap to Read ▾</span>
+    </summary>
+    <div class="science-content">
+      <div style="background: rgba(234, 88, 12, 0.08); border: 1px solid rgba(251, 191, 36, 0.35); border-left: 3px solid #ea580c; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; font-size: 0.84rem; line-height: 1.55; color: #e5e7eb;">
+        <div style="color: #fbbf24; font-weight: 800; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;">
+          ⏱ Reality Check: Game Speed &amp; Scale
         </div>
-        <button class="buy-btn" id="buyLedBtn" type="button">Cost: 15 ⚡</button>
+        In real life, one coin battery couldn’t power hundreds of LEDs at once, and a single LED pushes gently—we scale up the numbers here so you can watch tiny light pushes build real speed in seconds!
       </div>
 
-      <div class="upgrade-card">
-        <div class="upgrade-info">
-          <h3>Upgrade 3V Coin Battery <span id="mirrorCount" style="color:#fbbf24;">(0)</span></h3>
-          <p>Strengthens your battery power—blasting a brighter light pulse every time you tap (+2 per click!).</p>
-        </div>
-        <button class="buy-btn" id="buyMirrorBtn" type="button">Cost: 40 ⚡</button>
-      </div>
+      <h4>1. Three Simple Rules That Explain How This Flies</h4>
+      <ul>
+        <li><strong>Light Has Momentum:</strong> Photons have zero weight, yet moving light carries real push.</li>
+        <li><strong>Action &amp; Reaction (Newton’s 3rd Law):</strong> Light shooting out the back pushes your rocket forward.</li>
+        <li><strong>Coasting in Space (Newton’s 1st Law):</strong> Without air drag, your rocket keeps gliding even after batteries die.</li>
+      </ul>
 
-      <div class="upgrade-card">
-        <div class="upgrade-info">
-          <h3>Upgrade Solar Array <span id="arrayCount" style="color:#fbbf24;">(0)</span></h3>
-          <p>Space Bonus: Unfolds solar wings in orbit to catch starlight—adding +8 automatic pushes per second.</p>
-        </div>
-        <button class="buy-btn" id="buyArrayBtn" type="button">Cost: 120 ⚡</button>
-      </div>
+      <h4>2. Why Each Upgrade Makes Sense</h4>
+      <ul>
+        <li><strong>5mm LED Bulb:</strong> More bulbs shoot out more photons every second.</li>
+        <li><strong>3V Coin Battery:</strong> Extra battery power sends a stronger jolt of light with every tap.</li>
+        <li><strong>Orbital Solar Array:</strong> Solar wings catch sunlight to keep your LEDs shining automatically.</li>
+      </ul>
     </div>
-
-      <details class="science-drawer">
-      <summary>
-        <span>🔬 How the Real Physics Works (Plain-English Guide)</span>
-        <span>Tap to Read ▾</span>
-      </summary>
-      <div class="science-content">
-        <div style="background: rgba(234, 88, 12, 0.08); border: 1px solid rgba(251, 191, 36, 0.35); border-left: 3px solid #ea580c; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; font-size: 0.84rem; line-height: 1.55; color: #e5e7eb;">
-          <div style="color: #fbbf24; font-weight: 800; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;">
-            ⏱ Reality Check: Game Speed &amp; Scale
-          </div>
-          In real life, a single LED pushes with minimal force—we use scaled multipliers here so you can watch tiny light pushes build real speed in seconds.
-        </div>
-
-        <h4>1. Three Simple Rules That Explain How This Flies</h4>
-        <ul>
-          <li><strong>Light Has Momentum:</strong> Photons have zero weight, yet moving light carries real push.</li>
-          <li><strong>Action &amp; Reaction (Newton’s 3rd Law):</strong> Light shooting out the back pushes your rocket forward.</li>
-          <li><strong>Coasting in Space (Newton’s 1st Law):</strong> Without air drag, your rocket keeps gliding even after batteries die.</li>
-        </ul>
-
-        <h4>2. Why Each Upgrade Makes Sense</h4>
-        <ul>
-          <li><strong>Upgrade 5mm LED Bulb:</strong> Better bulbs produce more powerful light beams.</li>
-          <li><strong>Upgrade 3V Coin Battery:</strong> Sends more energy to your LED to increase its output.</li>
-          <li><strong>Upgrade Solar Array:</strong> Space Bonus—solar wings catch starlight to keep your LEDs shining.</li>
-        </ul>
-      </div>
-    </details>
+  </details>
 
 
 
