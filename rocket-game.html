@@ -591,20 +591,19 @@
       <span class="studio-tag">THE MOORE SIGNAL ARCHIVE™</span>
     </div>
 
-    <h1>The 10-Second <span>Photon Rocket</span></h1>
-        <p class="subtitle">Simulate how a tiny 5mm LED light beam pushes a spacecraft in zero-friction deep space—tap to fire unblocked photon pulses and build permanent speed!</p>
-
+      <h1>The 10-Second <span>Photon Rocket</span></h1>
+    <p class="subtitle">See how a tiny beam of light pushes a spacecraft in deep space—tap to fire photon pulses and build speed without burning fuel!</p>
 
     <div class="fact-box">
       <div>
         <span class="fact-label">✦ Deep-Space Physics Note</span>
-        <p class="fact-text" id="factDisplay">Even though light particles (photons) have zero weight, they carry real physical momentum—giving a tiny push whenever they stream out of an LED.</p>
+        <p class="fact-text" id="factDisplay">Light particles (photons) have zero weight, yet moving light carries real momentum—giving a tiny push backward whenever it shines out of an LED.</p>
       </div>
       <button class="fact-btn" id="nextFactBtn" type="button">Next Fact ↻</button>
     </div>
 
     <div class="status-strip">
-      <span class="vacuum-tag">● DEEP SPACE VACUUM: 0% AIR FRICTION</span>
+      <span class="vacuum-tag">● DEEP SPACE: NEAR-ZERO AIR DRAG</span>
       <span class="milestone-pill" id="currentZone">Zone: Earth Orbit</span>
     </div>
 
@@ -620,22 +619,22 @@
           <line x1="27" y1="76" x2="21" y2="90" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
           <line x1="32" y1="76" x2="32" y2="92" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/>
           <line x1="37" y1="76" x2="43" y2="90" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
-               </svg>
+        </svg>
       </div> <!-- closes .rocket-wrapper -->
     </div> <!-- closes .viewport -->
 
-    <!-- Simulation Caption (sits cleanly outside .viewport) -->
+    <!-- Simulation Caption -->
     <div style="text-align: center; font-size: 0.76rem; color: #9ca3af; margin: -6px 0 14px 0; line-height: 1.45;">
-      🛰 <strong style="color: #fbbf24;">Simulation View (Sped-Up Dramatization):</strong> Modeling how one of our tabletop photon rockets accelerates if released into outer space—check the physics notes above and below to see how it works!
+      🛰 <strong style="color: #fbbf24;">Fast-Forward Model:</strong> Real photon thrust is tiny, so this simulation speeds up time to show how a light beam pushes a craft in empty space.
     </div>
 
     <div class="telemetry-grid">
       <div class="stat-box">
-        <span class="stat-label">Photon Energy (Clicks)</span>
+        <span class="stat-label">Photon Pulses (Clicks)</span>
         <span class="stat-value gold" id="photonCount">0</span>
       </div>
       <div class="stat-box">
-        <span class="stat-label">Cruising Speed (Locked In)</span>
+        <span class="stat-label">Cruising Speed</span>
         <span class="stat-value" id="speedDisplay">0 mph</span>
       </div>
       <div class="stat-box">
@@ -644,9 +643,8 @@
       </div>
     </div>
 
-
     <button class="fire-btn" id="fireBtn" type="button">⚡ FIRE PHOTON PULSE (+1)</button>
-    <p class="coasting-note" id="coastingStatus">Notice: Because space has no air drag, your speed never drops back to zero when you pause!</p>
+    <p class="coasting-note" id="coastingStatus">Notice: Without air drag to slow you down, your rocket keeps coasting at its current speed when you pause!</p>
 
     <div class="progress-section">
       <div class="progress-header">
@@ -660,19 +658,19 @@
 
     <div class="cert-unlock" id="certBanner">
       <h3>🏅 Lunar Milestone Reached!</h3>
-      <p>Your photon stream crossed the distance to the Moon! Enter your name to generate a printable Pioneer Pass:</p>
+      <p>Your rocket traveled the distance to the Moon! Enter your name to print a Pioneer Pass:</p>
       <div class="cert-form">
         <input type="text" id="pioneerName" class="cert-input" placeholder="Your Name or Class Group" maxlength="40">
         <button type="button" class="cert-btn" id="printCertBtn">Print Pioneer Pass 🖨</button>
       </div>
     </div>
 
-        <h2 class="section-title">✦ Upgrade Your Light Thruster</h2>
+    <h2 class="section-title">✦ Upgrade Your Light Thruster</h2>
     <div class="upgrades-grid">
       <div class="upgrade-card">
         <div class="upgrade-info">
           <h3>Extra 5mm LED Bulb <span id="ledCount" style="color:#fbbf24;">(0)</span></h3>
-          <p>Mounts an extra LED onto your hull—adding +1 automatic photon push every second.</p>
+          <p>Adds a second light beam—giving +1 automatic photon push every second.</p>
         </div>
         <button class="buy-btn" id="buyLedBtn" type="button">Cost: 15 ⚡</button>
       </div>
@@ -680,7 +678,7 @@
       <div class="upgrade-card">
         <div class="upgrade-info">
           <h3>Foil Mirror Reflector <span id="mirrorCount" style="color:#fbbf24;">(0)</span></h3>
-          <p>Focuses stray light rays straight backward—doubling (+2) forward thrust per click!</p>
+          <p>Focuses scattered light straight backward—doubling (+2) forward push per click!</p>
         </div>
         <button class="buy-btn" id="buyMirrorBtn" type="button">Cost: 40 ⚡</button>
       </div>
@@ -688,42 +686,41 @@
       <div class="upgrade-card">
         <div class="upgrade-info">
           <h3>Deep-Space Solar Array <span id="arrayCount" style="color:#fbbf24;">(0)</span></h3>
-          <p>Powers a continuous high-output beam—adding +8 automatic photon pushes per second.</p>
+          <p>Powers a brighter continuous beam—adding +8 automatic photon pushes per second.</p>
         </div>
         <button class="buy-btn" id="buyArrayBtn" type="button">Cost: 120 ⚡</button>
       </div>
     </div>
 
-      <details class="science-drawer">
+    <details class="science-drawer">
       <summary>
         <span>🔬 How the Real Physics Works (Plain-English Guide)</span>
         <span>Tap to Read ▾</span>
       </summary>
-            <div class="science-content">
+      <div class="science-content">
         <div style="background: rgba(234, 88, 12, 0.08); border: 1px solid rgba(251, 191, 36, 0.35); border-left: 3px solid #ea580c; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; font-size: 0.84rem; line-height: 1.55; color: #e5e7eb;">
           <div style="color: #fbbf24; font-weight: 800; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;">
             ⏱ Reality Check: Game Speed &amp; Scale
           </div>
-          In reality, a single LED produces microscopic thrust and limited battery life, meaning actual space travel would take millennia. This simulator accelerates time and assumes continuous power so you can observe photon momentum accumulating in a frictionless vacuum.
+          In real life, a single LED pushes with less force than a dust speck landing on your hand, and a coin battery runs out in hours. This simulator fast-forwards time and assumes steady power so you can watch tiny light pushes add up in space.
         </div>
 
-        <h4>1. How We Know Light Can Push a Spaceship</h4>
-        <p>Grounded in established, lab-verified physics principles:</p>
+        <h4>1. Three Simple Rules That Prove Light Can Push</h4>
         <ul>
-          <li><strong>Radiation Pressure:</strong> Photons carry physical momentum and exert measurable pressure, a phenomenon verified in laboratories since 1900.</li>
-          <li><strong>Newton’s Third Law:</strong> Emitting a stream of photons provides an equal and opposite thrust reaction.</li>
-          <li><strong>Newton’s First Law:</strong> Without atmospheric drag or gravity in deep space, momentum accumulates permanently.</li>
-          <li><strong>Light Speed vs. Ship Speed:</strong> Photons travel at 186,282 miles per second while the spacecraft gradually accelerates from zero.</li>
+          <li><strong>Light Has Momentum:</strong> Photons have zero mass, yet moving light carries real physical push—proven in physics labs since 1900.</li>
+          <li><strong>Action &amp; Reaction (Newton’s 3rd Law):</strong> Shooting a beam of light backward pushes the flashlight gently forward.</li>
+          <li><strong>Coasting in Space (Newton’s 1st Law):</strong> Without thick air drag, a spacecraft keeps its speed when the light turns off (unless pulled by gravity or stray space dust).</li>
         </ul>
 
-        <h4>2. Why the Upgrades Are Based on Real Engineering</h4>
+        <h4>2. Why Each Upgrade Makes Sense</h4>
         <ul>
-          <li><strong>Extra LED Bulbs:</strong> Additional light sources increase photon output and forward thrust.</li>
-          <li><strong>Foil Mirror Reflector:</strong> Directs divergent light backward, leveraging the doubled momentum transfer of reflection versus absorption.</li>
-          <li><strong>Solar Array:</strong> Emulates real-world solar panels and reflective solar sails powered by radiation.</li>
+          <li><strong>Extra LED Bulbs:</strong> More bulbs shine more photons per second, increasing total thrust.</li>
+          <li><strong>Foil Mirror Reflector:</strong> Aims stray side-light straight behind the ship so none of the push is wasted.</li>
+          <li><strong>Solar Array:</strong> Uses sunlight for steady electrical power—just like real solar-powered spacecraft and solar sails.</li>
         </ul>
       </div>
     </details>
+
 
     <div style="background:#18120a; border:1.5px solid #fbbf24; border-radius:12px; padding:14px 16px; margin-bottom:16px; text-align:center;">
       <div style="color:#ea580c; font-size:0.72rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:4px;">✦ Companion Pocket Guide • Coming Soon</div>
