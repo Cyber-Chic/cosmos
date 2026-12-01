@@ -24,11 +24,11 @@
 
     body {
       margin: 0;
-      padding: 20px 14px 40px;
+      padding: 28px 16px 56px;
       background-color: var(--bg-void);
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.5;
+      line-height: 1.55;
       touch-action: manipulation;
       background-image:
         radial-gradient(1px 1px at 15% 20%, rgba(255,255,255,0.6) 50%, transparent 100%),
@@ -43,9 +43,9 @@
       margin: 0 auto;
       background-color: var(--bg-card);
       border: 2px solid var(--gold);
-      border-radius: 16px;
-      padding: 22px 20px;
-      box-shadow: 0 0 30px rgba(251, 191, 36, 0.12);
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: 0 0 36px rgba(251, 191, 36, 0.14);
     }
 
     /* Header */
@@ -54,10 +54,10 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
     }
 
     .badge-orange {
@@ -68,7 +68,7 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
     }
 
@@ -76,12 +76,12 @@
       font-size: 0.75rem;
       color: var(--gold);
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
     }
 
     h1 {
-      font-size: 1.65rem;
-      margin: 0 0 4px 0;
+      font-size: 1.75rem;
+      margin: 0 0 6px 0;
       text-align: center;
       letter-spacing: 0.02em;
     }
@@ -93,60 +93,9 @@
     .subtitle {
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.9rem;
-      margin: 0 0 18px 0;
-    }
-
-    /* Fact Ticker Banner */
-    .fact-box {
-      background-color: var(--bg-panel);
-      border-left: 3px solid var(--gold);
-      border-top: 1px solid var(--border-subtle);
-      border-right: 1px solid var(--border-subtle);
-      border-bottom: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .fact-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold);
-      display: block;
-      margin-bottom: 3px;
-    }
-
-    .fact-text {
-      font-size: 0.88rem;
-      color: #e5e7eb;
-      margin: 0;
-      transition: opacity 0.25s ease;
-    }
-
-    .fact-btn {
-      background: transparent;
-      border: 1px solid var(--border-subtle);
-      color: var(--gold);
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      touch-action: manipulation;
-    }
-
-    .fact-btn:hover {
-      border-color: var(--gold);
-      background-color: rgba(251, 191, 36, 0.08);
+      font-size: 0.92rem;
+      max-width: 540px;
+      margin: 0 auto 24px auto;
     }
 
     /* Dedicated Status Strip Above Viewport */
@@ -155,8 +104,8 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .vacuum-tag {
@@ -164,7 +113,7 @@
       color: #a7f3d0;
       background: rgba(6, 78, 59, 0.45);
       border: 1px solid #059669;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 6px;
       font-weight: 600;
     }
@@ -174,7 +123,7 @@
       color: var(--gold);
       background: rgba(180, 83, 9, 0.25);
       border: 1px solid var(--gold-dim);
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 6px;
       font-weight: 600;
     }
@@ -182,12 +131,12 @@
     /* Unobstructed Space Viewport */
     .viewport {
       position: relative;
-      height: 175px;
+      height: 185px;
       background: radial-gradient(circle at center, #111827 0%, #05070b 100%);
       border: 1.5px solid var(--border-subtle);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -214,7 +163,7 @@
       transform: translateY(-4px) scale(1.03);
     }
 
-     /* Glowing Translucent Light-Cone Beam (replaces falling pellets) */
+    /* Glowing Translucent Light-Cone Beam */
     .photon-beam-cone {
       position: absolute;
       top: 120px;
@@ -235,24 +184,11 @@
     }
 
     @keyframes beamFlash {
-      0% {
-        opacity: 0.95;
-        height: 15px;
-        width: 14px;
-      }
-      50% {
-        opacity: 0.75;
-        height: 85px;
-        width: 58px;
-      }
-      100% {
-        opacity: 0;
-        height: 110px;
-        width: 76px;
-      }
+      0% { opacity: 0.95; height: 15px; width: 14px; }
+      50% { opacity: 0.75; height: 85px; width: 58px; }
+      100% { opacity: 0; height: 110px; width: 76px; }
     }
 
-    /* Passing Cosmic Objects (Moon, Mars, Rings) */
     .passing-object {
       position: absolute;
       top: -60px;
@@ -267,15 +203,15 @@
     .telemetry-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin-bottom: 20px;
     }
 
     .stat-box {
       background-color: var(--bg-panel);
       border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 10px 8px;
+      border-radius: 12px;
+      padding: 14px 10px;
       text-align: center;
     }
 
@@ -285,11 +221,11 @@
       letter-spacing: 0.06em;
       color: var(--text-muted);
       display: block;
-      margin-bottom: 2px;
+      margin-bottom: 4px;
     }
 
     .stat-value {
-      font-size: 1.05rem;
+      font-size: 1.12rem;
       font-weight: 800;
       color: var(--text-main);
       font-variant-numeric: tabular-nums;
@@ -299,10 +235,48 @@
       color: var(--gold);
     }
 
+    .buy-btn {
+      min-width: 112px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.14) 0%, rgba(251, 191, 36, 0.04) 100%);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: all 0.18s ease;
+      touch-action: manipulation;
+    }
+
+    .buy-btn:hover:not(:disabled) {
+      background: var(--gold);
+      color: #090b10;
+      border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .buy-btn:disabled {
+      opacity: 0.35;
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--border-subtle);
+      color: var(--text-muted);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+
     /* Main Fire Button */
     .fire-btn {
       width: 100%;
-      padding: 16px 20px;
+      padding: 17px 20px;
       font-size: 1.12rem;
       font-weight: 800;
       letter-spacing: 0.04em;
@@ -311,9 +285,9 @@
       border: 2px solid #ffffff;
       border-radius: 12px;
       cursor: pointer;
-      box-shadow: 0 4px 18px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 4px 20px rgba(245, 158, 11, 0.35);
       transition: transform 0.06s ease, filter 0.15s ease;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       user-select: none;
       touch-action: manipulation;
     }
@@ -328,30 +302,82 @@
 
     .coasting-note {
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
-      margin: 0 0 18px 0;
+      margin: 0 0 24px 0;
+    }
+
+    /* Fact Ticker Banner (Positioned directly under controls so it stays visible without crowding top) */
+    .fact-box {
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.07) 0%, var(--bg-panel) 100%);
+      border-left: 3.5px solid var(--gold);
+      border-top: 1px solid rgba(251, 191, 36, 0.3);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .fact-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .fact-text {
+      font-size: 0.88rem;
+      color: #f3f4f6;
+      margin: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .fact-btn {
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--gold);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      touch-action: manipulation;
+      transition: background 0.15s ease;
+    }
+
+    .fact-btn:hover {
+      background-color: rgba(251, 191, 36, 0.2);
     }
 
     /* Progress Bar to Next Landmark */
     .progress-section {
       background-color: var(--bg-panel);
       border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 18px;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 26px;
     }
 
     .progress-header {
       display: flex;
       justify-content: space-between;
-      font-size: 0.8rem;
-      margin-bottom: 6px;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
     }
 
     .progress-track {
       width: 100%;
-      height: 10px;
+      height: 11px;
       background-color: #07090e;
       border-radius: 99px;
       overflow: hidden;
@@ -367,68 +393,57 @@
 
     /* Upgrades */
     .section-title {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--gold);
-      margin: 0 0 10px 0;
+      margin: 0 0 12px 0;
       font-weight: 700;
     }
 
     .upgrades-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 8px;
-      margin-bottom: 18px;
+      gap: 12px;
+      margin-bottom: 26px;
     }
 
     .upgrade-card {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 16px;
       background-color: var(--bg-panel);
       border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 10px 14px;
+      border-radius: 12px;
+      padding: 15px 18px;
     }
 
     .upgrade-info h3 {
-      margin: 0 0 2px 0;
-      font-size: 0.92rem;
+      margin: 0 0 4px 0;
+      font-size: 0.95rem;
       color: var(--text-main);
     }
 
     .upgrade-info p {
       margin: 0;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
+      line-height: 1.45;
     }
 
-    .buy-btn {
-      background-color: #1f2937;
-      color: var(--gold);
-      border: 1.5px solid var(--gold);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-      touch-action: manipulation;
-    }
-
-    .buy-btn:hover:not(:disabled) {
-      background-color: var(--gold);
-      color: #090b10;
-    }
-
-    .buy-btn:disabled {
-      opacity: 0.4;
-      border-color: var(--border-subtle);
-      color: var(--text-muted);
-      cursor: not-allowed;
+    .bonus-pill {
+      display: inline-block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(234, 88, 12, 0.18);
+      color: #fdba74;
+      border: 1px solid rgba(234, 88, 12, 0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
     }
 
     /* Plain-English Physics & Credibility Accordion */
@@ -436,8 +451,8 @@
       background-color: var(--bg-panel);
       border: 1.5px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 18px;
+      padding: 15px 18px;
+      margin-bottom: 22px;
     }
 
     details.science-drawer[open] {
@@ -461,15 +476,15 @@
     }
 
     .science-content {
-      margin-top: 12px;
-      padding-top: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
       border-top: 1px dashed var(--border-subtle);
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: #e5e7eb;
     }
 
     .science-content h4 {
-      margin: 12px 0 4px 0;
+      margin: 14px 0 6px 0;
       color: var(--gold);
       font-size: 0.86rem;
     }
@@ -479,28 +494,31 @@
     }
 
     .science-content p {
-      margin: 0 0 8px 0;
+      margin: 0 0 10px 0;
       color: #d1d5db;
     }
 
     .science-content ul {
-      margin: 4px 0 10px 0;
+      margin: 6px 0 12px 0;
       padding-left: 18px;
       color: #d1d5db;
     }
 
     .science-content li {
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+      line-height: 1.55;
     }
 
     .honest-note {
       background-color: #1f1108;
       border: 1px solid var(--orange-pop);
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 0.8rem;
+      border-left: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 0.82rem;
+      line-height: 1.55;
       color: #fed7aa;
-      margin-top: 10px;
+      margin-bottom: 14px;
     }
 
     /* Pioneer Certificate Unlock */
@@ -509,26 +527,26 @@
       background-color: #18120a;
       border: 1.5px solid var(--orange-pop);
       border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
       text-align: center;
     }
 
     .cert-unlock h3 {
-      margin: 0 0 4px 0;
+      margin: 0 0 6px 0;
       color: var(--gold);
-      font-size: 1rem;
+      font-size: 1.02rem;
     }
 
     .cert-unlock p {
-      margin: 0 0 10px 0;
-      font-size: 0.83rem;
+      margin: 0 0 12px 0;
+      font-size: 0.84rem;
       color: #e5e7eb;
     }
 
     .cert-form {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       justify-content: center;
       flex-wrap: wrap;
     }
@@ -537,8 +555,8 @@
       background: #07090e;
       border: 1px solid var(--gold);
       color: #ffffff;
-      padding: 7px 12px;
-      border-radius: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
       font-size: 0.85rem;
     }
 
@@ -546,21 +564,66 @@
       background: var(--orange-pop);
       color: #ffffff;
       border: none;
-      padding: 7px 14px;
-      border-radius: 6px;
+      padding: 9px 16px;
+      border-radius: 8px;
       font-weight: 700;
       font-size: 0.85rem;
       cursor: pointer;
       touch-action: manipulation;
     }
 
+    /* Companion Pocket Guide Card */
+    .guide-card {
+      background-color: #18120a;
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .guide-eyebrow {
+      color: var(--orange-pop);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .guide-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .guide-desc {
+      font-size: 0.83rem;
+      color: #d1d5db;
+      line-height: 1.55;
+      margin: 0 0 14px 0;
+    }
+
+    .guide-cta {
+      display: inline-block;
+      background: var(--gold);
+      color: #090b10;
+      font-weight: 700;
+      font-size: 0.83rem;
+      padding: 9px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
     /* Footer */
     .footer {
       border-top: 1px solid var(--border-subtle);
-      padding-top: 14px;
+      padding-top: 16px;
       text-align: center;
       font-size: 0.78rem;
       color: var(--text-muted);
+      line-height: 1.6;
     }
 
     .footer a {
@@ -582,6 +645,7 @@
       }
     }
   </style>
+
 </head>
 <body>
 
@@ -666,61 +730,66 @@
     <button class="fact-btn" id="nextFactBtn" type="button">Next Fact ↻</button>
   </div>
 
-  <h2 class="section-title" style="margin-bottom: 12px;">✦ Upgrade Your Light Thruster</h2>
-  <div class="upgrades-grid" style="margin-bottom: 20px;">
-    <div class="upgrade-card">
-      <div class="upgrade-info">
-        <h3>5mm LED Bulb <span id="ledCount" style="color:#fbbf24;">(0)</span></h3>
-        <p>Adds another LED bulb—firing +1 automatic photon push every second.</p>
-      </div>
-      <button class="buy-btn" id="buyLedBtn" type="button">Cost: 15 ⚡</button>
-    </div>
 
-    <div class="upgrade-card">
-      <div class="upgrade-info">
-        <h3>3V Coin Battery <span id="mirrorCount" style="color:#fbbf24;">(0)</span></h3>
-        <p>Stacks extra battery power—blasting a brighter light pulse every tap (+2 per click!).</p>
-      </div>
-      <button class="buy-btn" id="buyMirrorBtn" type="button">Cost: 40 ⚡</button>
-    </div>
-
-    <div class="upgrade-card">
-      <div class="upgrade-info">
-        <h3>Orbital Solar Array <span id="arrayCount" style="color:#fbbf24;">(0)</span></h3>
-        <p>Unfolds solar wings in orbit to catch sunlight—adding +8 automatic pushes per second.</p>
-      </div>
-      <button class="buy-btn" id="buyArrayBtn" type="button">Cost: 120 ⚡</button>
-    </div>
-  </div>
-
-  <details class="science-drawer" style="margin-bottom: 20px;">
-    <summary>
-      <span>🔬 How the Real Physics Works (Plain-English Guide)</span>
-      <span>Tap to Read ▾</span>
-    </summary>
-    <div class="science-content">
-      <div style="background: rgba(234, 88, 12, 0.08); border: 1px solid rgba(251, 191, 36, 0.35); border-left: 3px solid #ea580c; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; font-size: 0.84rem; line-height: 1.55; color: #e5e7eb;">
-        <div style="color: #fbbf24; font-weight: 800; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;">
-          ⏱ Reality Check: Game Speed &amp; Scale
+    <h2 class="section-title">✦ Upgrade Your Light Thruster</h2>
+    <div class="upgrades-grid">
+      <div class="upgrade-card">
+        <div class="upgrade-info">
+          <h3>High-Output 5mm LED <span id="ledCount" style="color:#fbbf24;">(0)</span></h3>
+          <p>Increases beam luminosity—delivering +1 continuous photon push every second.</p>
         </div>
-        In real life, one coin battery couldn’t power hundreds of LEDs at once, and a single LED pushes gently—we scale up the numbers here so you can watch tiny light pushes build real speed in seconds!
+        <button class="buy-btn" id="buyLedBtn" type="button">15 ⚡</button>
       </div>
 
-      <h4>1. Three Simple Rules That Explain How This Flies</h4>
-      <ul>
-        <li><strong>Light Has Momentum:</strong> Photons have zero weight, yet moving light carries real push.</li>
-        <li><strong>Action &amp; Reaction (Newton’s 3rd Law):</strong> Light shooting out the back pushes your rocket forward.</li>
-        <li><strong>Coasting in Space (Newton’s 1st Law):</strong> Without air drag, your rocket keeps gliding even after batteries die.</li>
-      </ul>
+      <div class="upgrade-card">
+        <div class="upgrade-info">
+          <h3>High-Drain 3V Coin Cell <span id="mirrorCount" style="color:#fbbf24;">(0)</span></h3>
+          <p>Delivers stronger electrical current—firing a brighter pulse every time you tap (+2 per click).</p>
+        </div>
+        <button class="buy-btn" id="buyMirrorBtn" type="button">40 ⚡</button>
+      </div>
 
-      <h4>2. Why Each Upgrade Makes Sense</h4>
-      <ul>
-        <li><strong>5mm LED Bulb:</strong> More bulbs shoot out more photons every second.</li>
-        <li><strong>3V Coin Battery:</strong> Extra battery power sends a stronger jolt of light with every tap.</li>
-        <li><strong>Orbital Solar Array:</strong> Solar wings catch sunlight to keep your LEDs shining automatically.</li>
-      </ul>
+      <div class="upgrade-card">
+        <div class="upgrade-info">
+          <h3>
+            Deployable Light Sail 
+            <span class="bonus-pill" style="color:#fdba74; border:1px solid rgba(234,88,12,0.45); padding:2px 7px; border-radius:999px; margin-left:4px;">Space-Only Bonus</span>
+            <span id="arrayCount" style="color:#fbbf24;">(0)</span>
+          </h3>
+          <p>Unfurls reflective wings in orbit to catch ambient starlight—adding +8 automatic pushes per second.</p>
+        </div>
+        <button class="buy-btn" id="buyArrayBtn" type="button">120 ⚡</button>
+      </div>
     </div>
-  </details>
+
+    <details class="science-drawer">
+      <summary>
+        <span>🔬 How the Real Physics Works (Plain-English Guide)</span>
+        <span>Tap to Read ▾</span>
+      </summary>
+      <div class="science-content">
+        <div class="honest-note" style="margin-top: 0; margin-bottom: 14px;">
+          <strong style="color: #fbbf24; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.74rem; display: block; margin-bottom: 3px;">
+            ⏱ Simulation Scale &amp; Telemetry Note
+          </strong>
+          In physical deep space, a single 5mm LED produces microscopic thrust—taking months to build noticeable speed. Time and propulsion multipliers are accelerated in this simulation so you can observe Newtonian momentum in real time.
+        </div>
+
+        <h4>1. Three Simple Rules That Explain How This Flies</h4>
+        <ul>
+          <li><strong>Light Has Momentum:</strong> Photons have zero mass, yet moving light carries real physical push.</li>
+          <li><strong>Action &amp; Reaction (Newton’s 3rd Law):</strong> Light beaming out the nozzle pushes your craft forward.</li>
+          <li><strong>Coasting in Space (Newton’s 1st Law):</strong> Without air drag, your rocket keeps gliding even after the battery depletes.</li>
+        </ul>
+
+        <h4>2. Why Each Upgrade Makes Sense</h4>
+        <ul>
+          <li><strong>High-Output 5mm LED:</strong> Brighter diodes emit denser streams of photons for steadier thrust.</li>
+          <li><strong>High-Drain 3V Coin Cell:</strong> Higher electrical output powers stronger, more energetic light pulses.</li>
+          <li><strong>Deployable Light Sail (Space-Only Bonus):</strong> Unlike our tabletop DIY build, orbital craft can unfurl ultra-thin sails to capture free momentum from passing starlight.</li>
+        </ul>
+      </div>
+    </details>
 
 
 
