@@ -592,7 +592,8 @@
     </div>
 
     <h1>The 10-Second <span>Photon Rocket</span></h1>
-    <p class="subtitle">Tap to fire unblocked streams of light particles—watch tiny pushes build permanent speed in zero-friction deep space!</p>
+        <p class="subtitle">Simulate how a tiny 5mm LED light beam pushes a spacecraft in zero-friction deep space—tap to fire unblocked photon pulses and build permanent speed!</p>
+
 
     <div class="fact-box">
       <div>
@@ -619,8 +620,13 @@
           <line x1="27" y1="76" x2="21" y2="90" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
           <line x1="32" y1="76" x2="32" y2="92" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/>
           <line x1="37" y1="76" x2="43" y2="90" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </div>
+               </svg>
+      </div> <!-- closes .rocket-wrapper -->
+    </div> <!-- closes .viewport -->
+
+    <!-- Simulation Caption (sits cleanly outside .viewport) -->
+    <div style="text-align: center; font-size: 0.76rem; color: #9ca3af; margin: -6px 0 14px 0; line-height: 1.45;">
+      🛰 <strong style="color: #fbbf24;">Simulation View (Sped-Up Dramatization):</strong> Modeling how one of our tabletop photon rockets accelerates if released into outer space—check the physics notes above and below to see how it works!
     </div>
 
     <div class="telemetry-grid">
@@ -637,6 +643,7 @@
         <span class="stat-value" id="distanceDisplay">0 mi</span>
       </div>
     </div>
+
 
     <button class="fire-btn" id="fireBtn" type="button">⚡ FIRE PHOTON PULSE (+1)</button>
     <p class="coasting-note" id="coastingStatus">Notice: Because space has no air drag, your speed never drops back to zero when you pause!</p>
@@ -660,12 +667,12 @@
       </div>
     </div>
 
-    <h2 class="section-title">✦ Upgrade Your Light Thruster</h2>
+        <h2 class="section-title">✦ Upgrade Your Light Thruster</h2>
     <div class="upgrades-grid">
       <div class="upgrade-card">
         <div class="upgrade-info">
           <h3>Extra 5mm LED Bulb <span id="ledCount" style="color:#fbbf24;">(0)</span></h3>
-          <p>Adds +1 automatic photon pulse every second while you coast.</p>
+          <p>Mounts an extra LED onto your hull—adding +1 automatic photon push every second.</p>
         </div>
         <button class="buy-btn" id="buyLedBtn" type="button">Cost: 15 ⚡</button>
       </div>
@@ -673,7 +680,7 @@
       <div class="upgrade-card">
         <div class="upgrade-info">
           <h3>Foil Mirror Reflector <span id="mirrorCount" style="color:#fbbf24;">(0)</span></h3>
-          <p>Focuses scattered light—doubles (+2) photons per manual click!</p>
+          <p>Focuses stray light rays straight backward—doubling (+2) forward thrust per click!</p>
         </div>
         <button class="buy-btn" id="buyMirrorBtn" type="button">Cost: 40 ⚡</button>
       </div>
@@ -681,7 +688,7 @@
       <div class="upgrade-card">
         <div class="upgrade-info">
           <h3>Deep-Space Solar Array <span id="arrayCount" style="color:#fbbf24;">(0)</span></h3>
-          <p>Harvests starlight to fire +8 automatic photon pulses per second.</p>
+          <p>Powers a continuous high-output beam—adding +8 automatic photon pushes per second.</p>
         </div>
         <button class="buy-btn" id="buyArrayBtn" type="button">Cost: 120 ⚡</button>
       </div>
