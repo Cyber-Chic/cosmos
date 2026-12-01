@@ -670,17 +670,29 @@
 
   <div class="viewport" id="viewport" style="margin-bottom: 14px;">
     <div class="rocket-wrapper" id="rocket">
-      <svg width="64" height="96" viewBox="0 0 64 96" fill="none" xmlns="http://w3.org" aria-label="Photon Rocket">
-        <path d="M32 6 C21 22 18 42 18 68 L46 68 C46 42 43 22 32 6 Z" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/>
-        <path d="M32 6 C27 14 25 20 24 26 L40 26 C39 20 37 14 32 6 Z" fill="#fbbf24"/>
-        <polygon points="18,52 6,72 18,68" fill="#ea580c"/>
-        <polygon points="46,52 58,72 46,68" fill="#ea580c"/>
-        <circle cx="32" cy="40" r="7" fill="#0f131c" stroke="#fbbf24" stroke-width="2"/>
-        <circle cx="30" cy="38" r="2" fill="#ffffff" opacity="0.7"/>
-        <line x1="27" y1="76" x2="21" y2="90" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
-        <line x1="32" y1="76" x2="32" y2="92" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="37" y1="76" x2="43" y2="90" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+      <svg width="88" height="96" viewBox="0 0 88 96" fill="none" xmlns="http://w3.org" aria-label="Photon Rocket">
+        <!-- Hull Reflector Panels (Hidden until Upgrade 3 is purchased) -->
+        <g id="hullReflectors" style="opacity: 0; transition: opacity 0.5s ease;">
+          <!-- Left Reflector Panel -->
+          <polygon points="30,36 10,30 10,48 30,46" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+          <line x1="20" y1="33" x2="20" y2="47" stroke="#fbbf24" stroke-width="1" opacity="0.6"/>
+          <!-- Right Reflector Panel -->
+          <polygon points="58,36 78,30 78,48 58,46" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+          <line x1="68" y1="33" x2="68" y2="47" stroke="#fbbf24" stroke-width="1" opacity="0.6"/>
+        </g>
+
+        <!-- Main Rocket Hull (Shifted +12px horizontally to stay centered in 88px width) -->
+        <path d="M44 6 C33 22 30 42 30 68 L58 68 C58 42 55 22 44 6 Z" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/>
+        <path d="M44 6 C39 14 37 20 36 26 L52 26 C51 20 49 14 44 6 Z" fill="#fbbf24"/>
+        <polygon points="30,52 18,72 30,68" fill="#ea580c"/>
+        <polygon points="58,52 70,72 58,68" fill="#ea580c"/>
+        <circle cx="44" cy="40" r="7" fill="#0f131c" stroke="#fbbf24" stroke-width="2"/>
+        <circle cx="42" cy="38" r="2" fill="#ffffff" opacity="0.7"/>
+        <line x1="39" y1="76" x2="33" y2="90" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+        <line x1="44" y1="76" x2="44" y2="92" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="49" y1="76" x2="55" y2="90" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
       </svg>
+
     </div>
   </div>
 
@@ -961,8 +973,8 @@
         ledOwned++;
         autoPhotonsPerSec += 1;
         ledCost = Math.round(ledCost * 1.45);
-        document.getElementById("ledCount").textContent = `(${ledOwned})`;
-        buyLedBtn.textContent = `Cost: ${ledCost} ⚡`;
+        document.getElementById("ledCount").textContent = `(Lv. ${ledOwned})`;
+        buyLedBtn.textContent = `${ledCost} ⚡`;
         updateUI();
       }
     });
@@ -973,8 +985,8 @@
         mirrorOwned++;
         clickPower += 2;
         mirrorCost = Math.round(mirrorCost * 1.55);
-        document.getElementById("mirrorCount").textContent = `(${mirrorOwned})`;
-        buyMirrorBtn.textContent = `Cost: ${mirrorCost} ⚡`;
+        document.getElementById("mirrorCount").textContent = `(Lv. ${mirrorOwned})`;
+        buyMirrorBtn.textContent = `${mirrorCost} ⚡`;
         fireBtn.textContent = `⚡ FIRE PHOTON PULSE (+${clickPower})`;
         updateUI();
       }
@@ -986,11 +998,17 @@
         arrayOwned++;
         autoPhotonsPerSec += 8;
         arrayCost = Math.round(arrayCost * 1.5);
-        document.getElementById("arrayCount").textContent = `(${arrayOwned})`;
-        buyArrayBtn.textContent = `Cost: ${arrayCost} ⚡`;
+        document.getElementById("arrayCount").textContent = `(Lv. ${arrayOwned})`;
+        buyArrayBtn.textContent = `${arrayCost} ⚡`;
+        
+        const reflectors = document.getElementById("hullReflectors");
+        if (reflectors) reflectors.style.opacity = "1";
+        
         updateUI();
       }
     });
+
+
 
     function formatNumber(num) {
       if (num >= 1e9) return (num / 1e9).toFixed(2) + "B";
