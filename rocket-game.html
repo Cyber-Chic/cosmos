@@ -738,9 +738,9 @@
   </div>
 
   <div class="fact-box" style="margin-bottom: 22px;">
-    <div>
+    <div style="flex: 1;">
       <span class="fact-label">✦ Deep-Space Physics Note</span>
-      <p class="fact-text" id="factDisplay">Light particles (photons) have zero weight, yet moving light carries real momentum—giving a tiny push backward whenever it shines out of an LED.</p>
+      <p class="fact-text" id="factDisplay" style="min-height: 4.5em; display: flex; align-items: center;">Light particles (photons) have zero weight, yet moving light carries real momentum—giving a tiny push backward whenever it beams out.</p>
     </div>
     <button class="fact-btn" id="nextFactBtn" type="button">Next Fact ↻</button>
   </div>
@@ -870,16 +870,19 @@
 
 
   <script>
+  <script>
     const spaceFacts = [
-      "Even though light particles (photons) have zero weight, they carry real physical momentum—giving a tiny push whenever they stream out of an LED.",
-      "On Earth, heavy gravity and air friction overpower an LED's gentle push. In empty space, there is zero air drag to hold it back!",
-      "Newton's First Law in action: Once your light beam accelerates a ship in deep space, it keeps coasting forward forever even after the battery runs out.",
-      "Light is the fastest thing in the universe, racing at 186,282 miles per second—crossing the gap from Earth to the Moon in just 1.3 seconds.",
-      "Real spacecraft engineers use this exact principle—called radiation pressure—to design giant, ultra-thin solar sails pushed by sunlight.",
-      "Because an LED emits an expanding cone of light, unblocked photons spread wider and wider as they travel across trillions of miles of space.",
+      "Light particles (photons) have zero weight, yet moving light carries real momentum—giving a tiny push backward whenever it beams out.",
+      "On Earth, heavy gravity and air drag overpower a light beam's gentle push. In empty deep space, zero air friction holds your ship back!",
+      "Newton's First Law in action: Once a light beam accelerates your spacecraft in deep space, it keeps coasting forward even after power stops.",
+      "Light is the fastest thing in the universe, racing at nearly 186,000 miles per second—crossing from Earth to the Moon in just 1.3 seconds.",
+      "Real aerospace engineers use this exact principle—radiation pressure—to propel ultra-thin solar sails across space using pure sunlight.",
+      "Even a tiny pocket LED emits trillions of photons every second—and pointed at a clear night sky, unblocked light beams out toward the stars.",
       "Sunlight takes about 8 minutes and 20 seconds to reach Earth, and roughly 4.3 years to reach our nearest neighboring star system, Alpha Centauri.",
-      "Your Ship vs. Your Light Beam: The photons shooting out the back race past the Moon in 1.3 seconds—while your ship starts at 0 mph and slowly builds speed from their tiny push!"
+      "Why Patience Wins in Space: A photon engine may push gently at first, but continuous blasts of light can add up and build steady speed over long voyages!"
     ];
+
+
 
     let factIndex = 0;
     const factDisplay = document.getElementById("factDisplay");
