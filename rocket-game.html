@@ -742,32 +742,51 @@
     </div>
   </div>
 
-  <!-- ZERO-SCROLL UPGRADES: Right below Fire Button so players never have to scroll during play! -->
-  <h2 class="section-title" style="margin-bottom: 10px;">✦ Upgrade Your Photon Engine</h2>
-  <div class="upgrades-grid" style="margin-bottom: 20px;">
-    <div class="upgrade-card">
-      <div class="upgrade-info">
-        <h3>Amplify Light Beam <span id="ledCount" style="color:#fbbf24;">(Lv. 0)</span></h3>
-        <p>Intensifies your spacecraft's photon stream—delivering +1 continuous boost every second.</p>
-      </div>
-      <button class="buy-btn" id="buyLedBtn" type="button">15 ⚡</button>
+ <!-- ZERO-SCROLL COMPACT 3-COLUMN UPGRADE BAR (Fits on 1 Mobile Screen!) -->
+  <div style="margin-bottom: 18px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+      <span style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fbbf24;">✦ Engine Upgrades</span>
+      <span style="font-size: 0.72rem; color: #9ca3af;">Tap to boost thrust</span>
     </div>
 
-    <div class="upgrade-card">
-      <div class="upgrade-info">
-        <h3>Increase Engine Power <span id="mirrorCount" style="color:#fbbf24;">(Lv. 0)</span></h3>
-        <p>Channels stronger electrical output into each burst—firing a brighter pulse every tap (+2 per click).</p>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+      <!-- Upgrade 1 -->
+      <div style="background: #141923; border: 1px solid #263042; border-radius: 10px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;">
+        <div>
+          <div style="font-size: 0.74rem; font-weight: 800; color: #ffffff; line-height: 1.2;">Light Beam</div>
+          <div style="font-size: 0.68rem; color: #fbbf24; font-weight: 700; margin-top: 2px;"><span id="ledCount">(Lv. 0)</span> • +1/s</div>
+        </div>
+        <button class="buy-btn" id="buyLedBtn" type="button" style="width: 100%; padding: 7px 4px; font-size: 0.78rem;">15 ⚡</button>
       </div>
-      <button class="buy-btn" id="buyMirrorBtn" type="button">40 ⚡</button>
+
+      <!-- Upgrade 2 -->
+      <div style="background: #141923; border: 1px solid #263042; border-radius: 10px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;">
+        <div>
+          <div style="font-size: 0.74rem; font-weight: 800; color: #ffffff; line-height: 1.2;">Engine Power</div>
+          <div style="font-size: 0.68rem; color: #fbbf24; font-weight: 700; margin-top: 2px;"><span id="mirrorCount">(Lv. 0)</span> • +2/tap</div>
+        </div>
+        <button class="buy-btn" id="buyMirrorBtn" type="button" style="width: 100%; padding: 7px 4px; font-size: 0.78rem;">40 ⚡</button>
+      </div>
+
+      <!-- Upgrade 3 -->
+      <div style="background: #141923; border: 1px solid #263042; border-radius: 10px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;">
+        <div>
+          <div style="font-size: 0.74rem; font-weight: 800; color: #ffffff; line-height: 1.2;">Solar Array</div>
+          <div style="font-size: 0.68rem; color: #fbbf24; font-weight: 700; margin-top: 2px;"><span id="arrayCount">(Lv. 0)</span> • +8/s</div>
+        </div>
+        <button class="buy-btn" id="buyArrayBtn" type="button" style="width: 100%; padding: 7px 4px; font-size: 0.78rem;">120 ⚡</button>
+      </div>
     </div>
 
-    <div class="upgrade-card">
-      <div class="upgrade-info">
-        <h3>Harvest Stellar Energy <span id="arrayCount" style="color:#fbbf24;">(Lv. 0)</span></h3>
-        <p>Upgrades reflectors to harness more light from the Sun and other stars—adding +8 boosts per second.</p>
+    <!-- Optional Plain-English Upgrade Guide (Keeps all educational descriptions 1 tap away!) -->
+    <details style="margin-top: 8px; font-size: 0.75rem; color: #9ca3af;">
+      <summary style="cursor: pointer; color: #9ca3af; font-weight: 600; text-align: right; list-style: none;">ℹ️ What do these upgrades do? ▾</summary>
+      <div style="background: #10141d; border: 1px solid #263042; border-radius: 8px; padding: 10px 12px; margin-top: 6px; line-height: 1.5; color: #d1d5db;">
+        <p style="margin: 0 0 6px 0;"><strong style="color: #fbbf24;">Amplify Light Beam (+1/s):</strong> Intensifies your spacecraft's photon stream—delivering +1 continuous boost every second.</p>
+        <p style="margin: 0 0 6px 0;"><strong style="color: #fbbf24;">Increase Engine Power (+2/tap):</strong> Channels stronger electrical output into each burst—firing a brighter pulse every tap.</p>
+        <p style="margin: 0;"><strong style="color: #fbbf24;">Harvest Stellar Energy (+8/s):</strong> Upgrades reflectors to harness more light from the Sun and other stars.</p>
       </div>
-      <button class="buy-btn" id="buyArrayBtn" type="button">120 ⚡</button>
-    </div>
+    </details>
   </div>
 
   <!-- Mission Progress Bar -->
