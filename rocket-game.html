@@ -742,43 +742,43 @@
     </div>
   </div>
 
- <!-- ZERO-SCROLL COMPACT 3-COLUMN UPGRADE BAR (Fits on 1 Mobile Screen!) -->
-  <div style="margin-bottom: 18px;">
+ <!-- ZERO-SCROLL COMPACT 3-COLUMN UPGRADE BAR (Locked to Fit 100% Inside Any Mobile Screen!) -->
+  <div style="margin-bottom: 18px; width: 100%; box-sizing: border-box;">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
       <span style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fbbf24;">✦ Engine Upgrades</span>
       <span style="font-size: 0.72rem; color: #9ca3af;">Tap to boost thrust</span>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; box-sizing: border-box;">
       <!-- Upgrade 1 -->
-      <div style="background: #141923; border: 1px solid #263042; border-radius: 10px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;">
+      <div style="min-width: 0; box-sizing: border-box; background: #141923; border: 1px solid #263042; border-radius: 10px; padding: 9px 5px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;">
         <div>
-          <div style="font-size: 0.74rem; font-weight: 800; color: #ffffff; line-height: 1.2;">Light Beam</div>
-          <div style="font-size: 0.68rem; color: #fbbf24; font-weight: 700; margin-top: 2px;"><span id="ledCount">(Lv. 0)</span> • +1/s</div>
+          <div style="font-size: 0.72rem; font-weight: 800; color: #ffffff; line-height: 1.2;">Light Beam</div>
+          <div style="font-size: 0.65rem; color: #fbbf24; font-weight: 700; margin-top: 2px;"><span id="ledCount">(Lv. 0)</span> • +1/s</div>
         </div>
-        <button class="buy-btn" id="buyLedBtn" type="button" style="width: 100%; padding: 7px 4px; font-size: 0.78rem;">15 ⚡</button>
+        <button class="buy-btn" id="buyLedBtn" type="button" style="width: 100%; min-width: 0 !important; max-width: 100%; box-sizing: border-box; padding: 7px 2px; font-size: 0.75rem;">15 ⚡</button>
       </div>
 
       <!-- Upgrade 2 -->
-      <div style="background: #141923; border: 1px solid #263042; border-radius: 10px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;">
+      <div style="min-width: 0; box-sizing: border-box; background: #141923; border: 1px solid #263042; border-radius: 10px; padding: 9px 5px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;">
         <div>
-          <div style="font-size: 0.74rem; font-weight: 800; color: #ffffff; line-height: 1.2;">Engine Power</div>
-          <div style="font-size: 0.68rem; color: #fbbf24; font-weight: 700; margin-top: 2px;"><span id="mirrorCount">(Lv. 0)</span> • +2/tap</div>
+          <div style="font-size: 0.72rem; font-weight: 800; color: #ffffff; line-height: 1.2;">Engine Power</div>
+          <div style="font-size: 0.65rem; color: #fbbf24; font-weight: 700; margin-top: 2px;"><span id="mirrorCount">(Lv. 0)</span> • +2/tap</div>
         </div>
-        <button class="buy-btn" id="buyMirrorBtn" type="button" style="width: 100%; padding: 7px 4px; font-size: 0.78rem;">40 ⚡</button>
+        <button class="buy-btn" id="buyMirrorBtn" type="button" style="width: 100%; min-width: 0 !important; max-width: 100%; box-sizing: border-box; padding: 7px 2px; font-size: 0.75rem;">40 ⚡</button>
       </div>
 
       <!-- Upgrade 3 -->
-      <div style="background: #141923; border: 1px solid #263042; border-radius: 10px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;">
+      <div style="min-width: 0; box-sizing: border-box; background: #141923; border: 1px solid #263042; border-radius: 10px; padding: 9px 5px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;">
         <div>
-          <div style="font-size: 0.74rem; font-weight: 800; color: #ffffff; line-height: 1.2;">Solar Array</div>
-          <div style="font-size: 0.68rem; color: #fbbf24; font-weight: 700; margin-top: 2px;"><span id="arrayCount">(Lv. 0)</span> • +8/s</div>
+          <div style="font-size: 0.72rem; font-weight: 800; color: #ffffff; line-height: 1.2;">Solar Array</div>
+          <div style="font-size: 0.65rem; color: #fbbf24; font-weight: 700; margin-top: 2px;"><span id="arrayCount">(Lv. 0)</span> • +8/s</div>
         </div>
-        <button class="buy-btn" id="buyArrayBtn" type="button" style="width: 100%; padding: 7px 4px; font-size: 0.78rem;">120 ⚡</button>
+        <button class="buy-btn" id="buyArrayBtn" type="button" style="width: 100%; min-width: 0 !important; max-width: 100%; box-sizing: border-box; padding: 7px 2px; font-size: 0.75rem;">120 ⚡</button>
       </div>
     </div>
 
-    <!-- Optional Plain-English Upgrade Guide (Keeps all educational descriptions 1 tap away!) -->
+    <!-- Optional Plain-English Upgrade Guide -->
     <details style="margin-top: 8px; font-size: 0.75rem; color: #9ca3af;">
       <summary style="cursor: pointer; color: #9ca3af; font-weight: 600; text-align: right; list-style: none;">ℹ️ What do these upgrades do? ▾</summary>
       <div style="background: #10141d; border: 1px solid #263042; border-radius: 8px; padding: 10px 12px; margin-top: 6px; line-height: 1.5; color: #d1d5db;">
