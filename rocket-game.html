@@ -1124,12 +1124,13 @@
         }
       });
 
-      // Endless Interstellar Sector announcements every 1B miles past the final target
+      // Endless Interstellar Sector announcements (Sectors 1–10 individually, then every 10th sector)
       const lastDist = milestones[milestones.length - 1].dist;
       if (distanceMiles > lastDist) {
         const sectorNum = Math.floor((distanceMiles - lastDist) / 1e9) + 1;
+        const shouldAnnounce = sectorNum <= 10 || sectorNum % 10 === 0;
         const sectorKey = `Sector-${sectorNum}`;
-        if (sectorNum >= 1 && !announcedMilestones.has(sectorKey)) {
+        if (shouldAnnounce && !announcedMilestones.has(sectorKey)) {
           announcedMilestones.add(sectorKey);
           const sectorMiles = lastDist + (sectorNum * 1e9);
           triggerMilestoneBanner(`✦ ENTERING INTERSTELLAR SECTOR ${sectorNum} (${formatNumber(sectorMiles)} MI)`);
