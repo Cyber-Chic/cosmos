@@ -650,16 +650,31 @@
 <body>
 
 <div class="container">
- <!-- Clean, Punchy Header -->
-  <div class="top-bar">
-    <span class="badge-orange">Zero-Fuel Simulator</span>
-    <span class="studio-tag">THE MOORE SIGNAL ARCHIVE™</span>
+  <!-- Top Studio Navigation Bar (Connects Studio Hub, 3D Cosmos & Companion Book) -->
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #1e293b; font-size: 0.74rem;">
+    <a href="https://cyber-chic.github.io/themoorearchive/studio" target="_blank" rel="noopener" style="color: #fbbf24; text-decoration: none; font-weight: 700;">
+      ← The Moore Signal Archive™
+    </a>
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <a href="https://cyber-chic.github.io/cosmos/universe" target="_blank" rel="noopener" style="color: #9ca3af; text-decoration: none; font-weight: 600;">
+        🌌 3D Cosmos ↗
+      </a>
+      <a href="#pocket-guide" style="color: #fdba74; background: rgba(234, 88, 12, 0.16); border: 1px solid rgba(234, 88, 12, 0.4); padding: 2px 8px; border-radius: 999px; text-decoration: none; font-weight: 700;">
+        📖 Companion Book ↓
+      </a>
+    </div>
   </div>
 
-  <h1 style="line-height: 1.15; margin: 6px 0 10px 0;">
+  <!-- Clean, Punchy Header -->
+  <div class="top-bar">
+    <span class="badge-orange">Zero-Fuel Simulator</span>
+    <span class="studio-tag">PHYSICS &amp; SPACE LAB</span>
+  </div>
+
+  <h1 style="line-height: 1.15; margin: 6px 0 8px 0;">
     <span style="color: #fbbf24;">Photon Engine</span> <span style="display: inline-block; white-space: nowrap; color: #ffffff;">Space Lab</span>
   </h1>
-  <p class="subtitle" style="margin-bottom: 24px;">
+  <p class="subtitle" style="margin-bottom: 16px;">
     Fire blasts of light to propel this craft across the cosmos.
   </p>
 
@@ -668,7 +683,7 @@
     <span class="milestone-pill" id="currentZone">Zone: Earth Orbit</span>
   </div>
 
-  <div class="viewport" id="viewport" style="margin-bottom: 14px;">
+  <div class="viewport" id="viewport" style="margin-bottom: 12px;">
     <div class="rocket-wrapper" id="rocket">
       <svg width="88" height="96" viewBox="0 0 88 96" fill="none" xmlns="http://w3.org" aria-label="Photon Rocket">
         <!-- Hull Reflector Panels (Hidden until Upgrade 3 is purchased) -->
@@ -681,7 +696,7 @@
           <line x1="68" y1="33" x2="68" y2="47" stroke="#fbbf24" stroke-width="1" opacity="0.6"/>
         </g>
 
-        <!-- Main Rocket Hull (Shifted +12px horizontally to stay centered in 88px width) -->
+        <!-- Main Rocket Hull -->
         <path d="M44 6 C33 22 30 42 30 68 L58 68 C58 42 55 22 44 6 Z" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/>
         <path d="M44 6 C39 14 37 20 36 26 L52 26 C51 20 49 14 44 6 Z" fill="#fbbf24"/>
         <polygon points="30,52 18,72 30,68" fill="#ea580c"/>
@@ -692,12 +707,11 @@
         <line x1="44" y1="76" x2="44" y2="92" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/>
         <line x1="49" y1="76" x2="55" y2="90" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
       </svg>
-
     </div>
   </div>
 
-
-  <div class="telemetry-grid" style="margin-bottom: 14px;">
+  <!-- Live Telemetry -->
+  <div class="telemetry-grid" style="margin-bottom: 12px;">
     <div class="stat-box">
       <span class="stat-label">Photon Pulses</span>
       <span class="stat-value gold" id="photonCount">0</span>
@@ -712,23 +726,14 @@
     </div>
   </div>
 
-  <!-- Fire Button + Dramatization / Scale Note -->
+  <!-- Primary Fire Button -->
   <button class="fire-btn" id="fireBtn" type="button">⚡ FIRE PHOTON PULSE (+1)</button>
-  <p class="coasting-note" id="coastingStatus" style="margin: 10px 0 20px 0;">
+  <p class="coasting-note" id="coastingStatus" style="margin: 8px 0 16px 0;">
     Simulated scale: all elements are dramatized to allow for infinite cosmic exploration.
   </p>
 
-  <div class="progress-section" style="margin-bottom: 20px;">
-    <div class="progress-header">
-      <span id="nextTargetLabel">Next Target: <strong>The Moon (238,855 mi)</strong></span>
-      <span id="progressPercent">0%</span>
-    </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
-  </div>
-
-  <div class="cert-unlock" id="certBanner">
+  <!-- Lunar Milestone Certificate Banner (Appears right below Fire button when unlocked!) -->
+  <div class="cert-unlock" id="certBanner" style="margin-bottom: 16px;">
     <h3>🏅 Lunar Milestone Reached!</h3>
     <p>Your rocket traveled the distance to the Moon! Enter your name to print a Pioneer Pass:</p>
     <div class="cert-form">
@@ -737,18 +742,9 @@
     </div>
   </div>
 
-  <div class="fact-box" style="margin-bottom: 22px;">
-    <div style="flex: 1;">
-      <span class="fact-label">✦ Deep-Space Physics Note</span>
-      <p class="fact-text" id="factDisplay" style="min-height: 4.5em; display: flex; align-items: center;">Light particles (photons) have zero weight, yet moving light carries real momentum—giving a tiny push backward whenever it beams out.</p>
-    </div>
-    <button class="fact-btn" id="nextFactBtn" type="button">Next Fact ↻</button>
-  </div>
-
-
-  <!-- Cohesive Photon-Engine Upgrades -->
-  <h2 class="section-title">✦ Upgrade Your Photon Engine</h2>
-  <div class="upgrades-grid">
+  <!-- ZERO-SCROLL UPGRADES: Right below Fire Button so players never have to scroll during play! -->
+  <h2 class="section-title" style="margin-bottom: 10px;">✦ Upgrade Your Photon Engine</h2>
+  <div class="upgrades-grid" style="margin-bottom: 20px;">
     <div class="upgrade-card">
       <div class="upgrade-info">
         <h3>Amplify Light Beam <span id="ledCount" style="color:#fbbf24;">(Lv. 0)</span></h3>
@@ -774,100 +770,112 @@
     </div>
   </div>
 
+  <!-- Mission Progress Bar -->
+  <div class="progress-section" style="margin-bottom: 18px;">
+    <div class="progress-header">
+      <span id="nextTargetLabel">Next Target: <strong>The Moon (238,855 mi)</strong></span>
+      <span id="progressPercent">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
 
+  <!-- Rotating Physics Fact Box -->
+  <div class="fact-box" style="margin-bottom: 20px;">
+    <div style="flex: 1;">
+      <span class="fact-label">✦ Deep-Space Physics Note</span>
+      <p class="fact-text" id="factDisplay" style="min-height: 4.5em; display: flex; align-items: center;">Light particles (photons) have zero weight, yet moving light carries real momentum—giving a tiny push backward whenever it beams out.</p>
+    </div>
+    <button class="fact-btn" id="nextFactBtn" type="button">Next Fact ↻</button>
+  </div>
 
-
-        <details class="science-drawer" style="padding: 16px 20px; margin-bottom: 24px;">
-      <summary style="padding: 2px 0;">
-        <span>🔬 How the Real Physics Works (Plain-English Guide)</span>
-        <span>Tap to Read ▾</span>
-      </summary>
-      
-      <div class="science-content" style="margin-top: 16px; padding-top: 16px;">
-        <!-- Exciting "Did You Know?" Spotlight (Timeless & Video-Verified) -->
-        <div class="honest-note" style="margin: 0 0 20px 0; padding: 14px 16px; line-height: 1.55;">
-          <strong style="color: #fbbf24; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.74rem; display: block; margin-bottom: 5px;">
-            ✦ Did You Know? Spacecraft Really Can Fly on Light!
-          </strong>
-          Real missions—like The Planetary Society’s <em>LightSail 2</em> and Japan’s <em>IKAROS</em> spacecraft—have already proved that sunlight alone can propel ships through space, and aerospace researchers have studied ways to propel different spacecraft through space using beams of light:
-        </div>
-
-        <h4 style="margin: 0 0 12px 0; font-size: 0.88rem; letter-spacing: 0.03em;">
-          Three Simple Rules That Make Light Propulsion Work
-        </h4>
-        <ul style="margin: 0 0 22px 0; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; line-height: 1.55;">
-          <li>
-            <strong>Light Has Real Push:</strong> Light particles (photons) have zero weight, yet moving light carries real physical force—so shining a beam out the back of a spacecraft gives it a gentle push forward (Newton’s 3rd Law).
-          </li>
-          <li>
-            <strong>Bounce It or Beam It:</strong> Solar sails catch and bounce sunlight off giant mirrors, while special spacecraft can shine their own beam of light backward—both use the exact same physics to move.
-          </li>
-          <li>
-            <strong>Infinite Coasting:</strong> Because deep space has no air to slow things down, even the tiniest push locks in forever—letting a spacecraft keep gliding long after its light turns off (Newton’s 1st Law).
-          </li>
-        </ul>
-
-        <h4 style="margin: 0 0 12px 0; font-size: 0.88rem; letter-spacing: 0.03em;">
-          Explore the Real Aerospace Science
-        </h4>
-        <ul style="list-style: none; padding: 0; margin: 0 0 16px 0; display: flex; flex-direction: column; gap: 10px;">
-          <li>
-            🚀 <a href="https://howthingsfly.si.edu/ask-an-explainer/how-does-rocket-relate-newtons-three-laws-motion" target="_blank" rel="noopener" style="color: #fbbf24; text-decoration: none; font-weight: 600;">Smithsonian Air &amp; Space: Newton’s Laws of Rocket Motion ↗</a>
-          </li>
-          <li>
-            🔦 <a href="https://www.youtube.com/watch?v=DJJXHynotJY" target="_blank" rel="noopener" style="color: #fbbf24; text-decoration: none; font-weight: 600;">Aerospace Explainer: Can a Flashlight Propel a Spacecraft? ↗</a>
-          </li>
-          <li>
-            ☀️ <a href="https://thekidshouldseethis.com/post/can-you-push-a-spacecraft-with-light-physics-girl" target="_blank" rel="noopener" style="color: #fbbf24; text-decoration: none; font-weight: 600;">Physics Girl: Pushing a Spacecraft with Sunlight ↗</a>
-          </li>
-        </ul>
-
-        <p style="font-size: 0.74rem; color: #9ca3af; margin: 12px 0 0 0; line-height: 1.45;">
-          External links are shared for educational reference only; The Moore Signal Archive LLC is not affiliated with these creators or institutions.
-        </p>
-      </div>
-    </details>
-
-
-  
-
-    <!-- Sleek Companion Pocket Guide Card -->
-    <div style="background: linear-gradient(180deg, #161b26 0%, #10141d 100%); border: 1.5px solid rgba(251, 191, 36, 0.45); border-left: 4px solid #fbbf24; border-radius: 14px; padding: 20px 22px; margin-bottom: 22px; text-align: left; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
-        <span style="color: #fdba74; background: rgba(234, 88, 12, 0.16); border: 1px solid rgba(234, 88, 12, 0.45); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px;">
-          ✦ Companion Pocket Guide • Coming Soon
-        </span>
-        <span style="color: #9ca3af; font-size: 0.75rem; font-weight: 600;">
-          24-Page Activity Book
-        </span>
+  <!-- Expandable Physics Guide -->
+  <details class="science-drawer" style="padding: 16px 20px; margin-bottom: 22px;">
+    <summary style="padding: 2px 0;">
+      <span>🔬 How the Real Physics Works (Plain-English Guide)</span>
+      <span>Tap to Read ▾</span>
+    </summary>
+    
+    <div class="science-content" style="margin-top: 16px; padding-top: 16px;">
+      <div class="honest-note" style="margin: 0 0 20px 0; padding: 14px 16px; line-height: 1.55;">
+        <strong style="color: #fbbf24; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.74rem; display: block; margin-bottom: 5px;">
+          ✦ Did You Know? Spacecraft Really Can Fly on Light!
+        </strong>
+        Real missions—like The Planetary Society’s <em>LightSail 2</em> and Japan’s <em>IKAROS</em> spacecraft—have already proved that sunlight alone can propel ships through space, and aerospace researchers have studied ways to propel different spacecraft through space using beams of light:
       </div>
 
-      <h3 style="font-size: 1.08rem; font-weight: 800; color: #ffffff; margin: 0 0 8px 0; line-height: 1.3;">
-        Build a Mini Photon Rocket
-      </h3>
+      <h4 style="margin: 0 0 12px 0; font-size: 0.88rem; letter-spacing: 0.03em;">
+        Three Simple Rules That Make Light Propulsion Work
+      </h4>
+      <ul style="margin: 0 0 22px 0; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; line-height: 1.55;">
+        <li>
+          <strong>Light Has Real Push:</strong> Light particles (photons) have zero weight, yet moving light carries real physical force—so shining a beam out the back of a spacecraft gives it a gentle push forward (Newton’s 3rd Law).
+        </li>
+        <li>
+          <strong>Bounce It or Beam It:</strong> Solar sails catch and bounce sunlight off giant mirrors, while special spacecraft can shine their own beam of light backward—both use the exact same physics to move.
+        </li>
+        <li>
+          <strong>Infinite Coasting:</strong> Because deep space has no air to slow things down, even the tiniest push locks in forever—letting a spacecraft keep gliding long after its light turns off (Newton’s 1st Law).
+        </li>
+      </ul>
 
-      <p style="font-size: 0.85rem; color: #d1d5db; margin: 0 0 16px 0; line-height: 1.55;">
-        Want to test light-beam physics off-screen? Our upcoming pocket guide, <strong style="color: #fbbf24;">The 10-Second Space-Only Photon Rocket</strong>, walks you through assembling a simple tabletop model from 3 everyday household parts—complete with a custom Pioneer Flight Certificate and observation logs.
+      <h4 style="margin: 0 0 12px 0; font-size: 0.88rem; letter-spacing: 0.03em;">
+        Explore the Real Aerospace Science
+      </h4>
+      <ul style="list-style: none; padding: 0; margin: 0 0 16px 0; display: flex; flex-direction: column; gap: 10px;">
+        <li>
+          🚀 <a href="https://howthingsfly.si.edu/ask-an-explainer/how-does-rocket-relate-newtons-three-laws-motion" target="_blank" rel="noopener" style="color: #fbbf24; text-decoration: none; font-weight: 600;">Smithsonian Air &amp; Space: Newton’s Laws of Rocket Motion ↗</a>
+        </li>
+        <li>
+          🔦 <a href="https://www.youtube.com/watch?v=DJJXHynotJY" target="_blank" rel="noopener" style="color: #fbbf24; text-decoration: none; font-weight: 600;">Aerospace Explainer: Can a Flashlight Propel a Spacecraft? ↗</a>
+        </li>
+        <li>
+          ☀️ <a href="https://thekidshouldseethis.com/post/can-you-push-a-spacecraft-with-light-physics-girl" target="_blank" rel="noopener" style="color: #fbbf24; text-decoration: none; font-weight: 600;">Physics Girl: Pushing a Spacecraft with Sunlight ↗</a>
+        </li>
+      </ul>
+
+      <p style="font-size: 0.74rem; color: #9ca3af; margin: 12px 0 0 0; line-height: 1.45;">
+        External links are shared for educational reference only; The Moore Signal Archive LLC is not affiliated with these creators or institutions.
       </p>
+    </div>
+  </details>
 
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 14px; border-top: 1px solid #263042;">
-        <span style="font-size: 0.76rem; color: #9ca3af; font-weight: 600;">
-          ⚡ 3 Household Parts • Educator &amp; Family Friendly
-        </span>
-        <a href="https://cyber-chic.github.io/themoorearchive/studio" target="_blank" rel="noopener" style="display: inline-block; background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 100%); color: #090b10; font-weight: 800; font-size: 0.82rem; padding: 9px 16px; border-radius: 8px; text-decoration: none; box-shadow: 0 3px 12px rgba(245, 158, 11, 0.25);">
-          Get Release Updates →
-        </a>
-      </div>
+  <!-- Companion Pocket Guide Card (Linked directly from Top Nav's "Companion Book ↓") -->
+  <div id="pocket-guide" style="background: linear-gradient(180deg, #161b26 0%, #10141d 100%); border: 1.5px solid rgba(251, 191, 36, 0.45); border-left: 4px solid #fbbf24; border-radius: 14px; padding: 20px 22px; margin-bottom: 22px; text-align: left; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+      <span style="color: #fdba74; background: rgba(234, 88, 12, 0.16); border: 1px solid rgba(234, 88, 12, 0.45); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px;">
+        ✦ Companion Pocket Guide • Coming Soon
+      </span>
+      <span style="color: #9ca3af; font-size: 0.75rem; font-weight: 600;">
+        24-Page Activity Book
+      </span>
     </div>
 
-    <!-- Sleek Studio Footer (Place right after your Companion Pocket Guide Card) -->
-    <div style="text-align: center; font-size: 0.78rem; color: #9ca3af; padding-top: 8px; border-top: 1px solid #263042; line-height: 1.5;">
-      <strong style="color: #ffffff;">© 2026 The Moore Signal Archive LLC • All Rights Reserved.</strong><br>
-      Conceived by Angela N. Moore • Co-Engineered with Google Gemini • <a href="https://cyber-chic.github.io/themoorearchive/studio" style="color: #fbbf24; text-decoration: none; font-weight: 600;">Studio Portal →</a>
+    <h3 style="font-size: 1.08rem; font-weight: 800; color: #ffffff; margin: 0 0 8px 0; line-height: 1.3;">
+      Build a Mini Photon Rocket
+    </h3>
+
+    <p style="font-size: 0.85rem; color: #d1d5db; margin: 0 0 16px 0; line-height: 1.55;">
+      Want to test light-beam physics off-screen? Our upcoming pocket guide, <strong style="color: #fbbf24;">The 10-Second Space-Only Photon Rocket</strong>, walks you through assembling a simple tabletop model from 3 everyday household parts—complete with a custom Pioneer Flight Certificate and observation logs.
+    </p>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 14px; border-top: 1px solid #263042;">
+      <span style="font-size: 0.76rem; color: #9ca3af; font-weight: 600;">
+        ⚡ 3 Household Parts • Educator &amp; Family Friendly
+      </span>
+      <a href="https://cyber-chic.github.io/themoorearchive/studio" target="_blank" rel="noopener" style="display: inline-block; background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 100%); color: #090b10; font-weight: 800; font-size: 0.82rem; padding: 9px 16px; border-radius: 8px; text-decoration: none; box-shadow: 0 3px 12px rgba(245, 158, 11, 0.25);">
+        Get Release Updates →
+      </a>
     </div>
+  </div>
 
-
-
+  <!-- Sleek Studio Footer -->
+  <div style="text-align: center; font-size: 0.78rem; color: #9ca3af; padding-top: 8px; border-top: 1px solid #263042; line-height: 1.5;">
+    <strong style="color: #ffffff;">© 2026 The Moore Signal Archive LLC • All Rights Reserved.</strong><br>
+    Conceived by Angela N. Moore • Co-Engineered with Google Gemini • <a href="https://cyber-chic.github.io/themoorearchive/studio" style="color: #fbbf24; text-decoration: none; font-weight: 600;">Studio Portal →</a>
+  </div>
+</div>
 
   <script>
     const spaceFacts = [
