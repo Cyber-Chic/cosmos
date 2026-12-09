@@ -637,13 +637,61 @@
     }
 
     @media (max-width: 500px) {
+      body {
+        padding: 10px 10px 40px;
+      }
+      .container {
+        padding: 14px 12px;
+        border-radius: 14px;
+      }
+      .top-bar {
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+      }
+      h1 {
+        font-size: 1.35rem !important;
+        margin: 2px 0 4px 0 !important;
+      }
+      .subtitle {
+        font-size: 0.8rem;
+        margin-bottom: 10px !important;
+      }
+      .viewport {
+        height: 130px;
+        margin-bottom: 10px !important;
+      }
+      .rocket-wrapper svg {
+        width: 68px;
+        height: 74px;
+      }
       .telemetry-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin-bottom: 10px !important;
+      }
+      .stat-box {
+        padding: 8px 4px;
+      }
+      .stat-label {
+        font-size: 0.6rem;
+      }
+      .stat-value {
+        font-size: 0.92rem;
+      }
+      .fire-btn {
+        padding: 13px 14px;
+        font-size: 1rem;
+        margin-bottom: 6px;
+      }
+      .coasting-note {
+        font-size: 0.72rem;
+        margin: 4px 0 10px 0 !important;
       }
       .fact-box {
         flex-direction: column;
       }
     }
+
   </style>
 
 </head>
@@ -732,15 +780,6 @@
     Simulated scale: all elements are dramatized to allow for infinite cosmic exploration.
   </p>
 
-  <!-- Lunar Milestone Certificate Banner (Appears right below Fire button when unlocked!) -->
-  <div class="cert-unlock" id="certBanner" style="margin-bottom: 16px;">
-    <h3>🏅 Lunar Milestone Reached!</h3>
-    <p>Your rocket traveled the distance to the Moon! Enter your name to print a Pioneer Pass:</p>
-    <div class="cert-form">
-      <input type="text" id="pioneerName" class="cert-input" placeholder="Your Name or Class Group" maxlength="40">
-      <button type="button" class="cert-btn" id="printCertBtn">Print Pioneer Pass 🖨</button>
-    </div>
-  </div>
 
  <!-- ZERO-SCROLL COMPACT 3-COLUMN UPGRADE BAR (Locked to Fit 100% Inside Any Mobile Screen!) -->
   <div style="margin-bottom: 18px; width: 100%; box-sizing: border-box;">
@@ -799,6 +838,19 @@
       <div class="progress-fill" id="progressFill"></div>
     </div>
   </div>
+
+  <!-- Lunar Milestone Certificate Banner -->
+  <div class="cert-unlock" id="certBanner" style="margin-bottom: 18px; position: relative;">
+    <button type="button" id="closeCertBtn" aria-label="Close" style="position: absolute; top: 10px; right: 12px; background: none; border: none; color: #9ca3af; font-size: 1.1rem; cursor: pointer;">✕</button>
+    <h3>🏅 Lunar Milestone Reached!</h3>
+    <p style="text-wrap: balance; max-width: 440px; margin: 0 auto 12px auto;">You beamed a simulated photon spacecraft past the Moon's orbit! Print your Pioneer Pass:</p>
+    <div class="cert-form">
+      <input type="text" id="pioneerName" class="cert-input" placeholder="First Name, Nickname, or Team" maxlength="32" autocomplete="off">
+      <button type="button" class="cert-btn" id="printCertBtn">Print Pioneer Pass 🖨</button>
+    </div>
+    <p style="font-size: 0.72rem; color: #9ca3af; margin: 8px 0 0 0;">Optional: Leave blank to print and write in a name by hand. Entered text is not saved by this app.</p>
+  </div>
+
 
   <!-- Rotating Physics Fact Box -->
   <div class="fact-box" style="margin-bottom: 20px;">
@@ -908,8 +960,6 @@
       "Why Patience Wins in Space: A photon engine may push gently at first, but continuous blasts of light can add up and build steady speed over long voyages!"
     ];
 
-
-
     let factIndex = 0;
     const factDisplay = document.getElementById("factDisplay");
     const nextFactBtn = document.getElementById("nextFactBtn");
@@ -946,9 +996,10 @@
     const milestones = [
       { name: "The Moon", dist: 238855 },
       { name: "Mars (Closest Approach)", dist: 33900000 },
-      { name: "The Sun's Orbit Distance", dist: 93000000 },
+      { name: "Distance of the Sun", dist: 93000000 },
       { name: "Deep Interstellar Space", dist: 1000000000 }
     ];
+
 
     const photonCountEl = document.getElementById("photonCount");
     const speedDisplayEl = document.getElementById("speedDisplay");
@@ -962,7 +1013,7 @@
     const progressFillEl = document.getElementById("progressFill");
     const certBannerEl = document.getElementById("certBanner");
 
-       // Moving Starfield (drifts downward based on your ship's locked-in speed!)
+    // Moving Starfield
     const stars = [];
     for (let i = 0; i < 28; i++) {
       const star = document.createElement("div");
@@ -984,7 +1035,7 @@
       });
     }
 
-    // Translucent Light-Cone Flash (replaces pellet drops)
+    // Translucent Light-Cone Flash
     function spawnPhotonParticles() {
       const cone = document.createElement("div");
       cone.className = "photon-beam-cone";
@@ -992,14 +1043,14 @@
       setTimeout(() => cone.remove(), 460);
     }
 
-     // Passing Space Objects (varied sizes, left/right positions & on-brand cosmic colors)
+    // Passing Space Objects
     let activeFlyby = null;
     const flybyPalettes = [
-      "background:radial-gradient(circle at 30% 30%, #f3f4f6, #4b5563); box-shadow: 0 0 16px rgba(255,255,255,0.22);", // Lunar Silver
-      "background:radial-gradient(circle at 30% 30%, #fdba74, #9a3412); box-shadow: 0 0 18px rgba(234,88,12,0.32);",  // Mars Rust-Orange
-      "background:radial-gradient(circle at 30% 30%, #fde68a, #b45309); box-shadow: 0 0 18px rgba(251,191,36,0.32);", // Amber Gold Orb
-      "background:radial-gradient(circle, rgba(251,191,36,0.25), transparent); border: 2px solid rgba(251,191,36,0.55);", // Translucent Gold Ring
-      "background:radial-gradient(circle at 35% 35%, #fef3c7, #78350f); box-shadow: 0 0 14px rgba(254,243,199,0.2);"   // Cider Cream Dwarf
+      "background:radial-gradient(circle at 30% 30%, #f3f4f6, #4b5563); box-shadow: 0 0 16px rgba(255,255,255,0.22);",
+      "background:radial-gradient(circle at 30% 30%, #fdba74, #9a3412); box-shadow: 0 0 18px rgba(234,88,12,0.32);",
+      "background:radial-gradient(circle at 30% 30%, #fde68a, #b45309); box-shadow: 0 0 18px rgba(251,191,36,0.32);",
+      "background:radial-gradient(circle, rgba(251,191,36,0.25), transparent); border: 2px solid rgba(251,191,36,0.55);",
+      "background:radial-gradient(circle at 35% 35%, #fef3c7, #78350f); box-shadow: 0 0 14px rgba(254,243,199,0.2);"
     ];
 
     function maybeSpawnFlyby() {
@@ -1076,8 +1127,6 @@
       }
     });
 
-
-
     function formatNumber(num) {
       if (num >= 1e9) return (num / 1e9).toFixed(2) + "B";
       if (num >= 1e6) return (num / 1e6).toFixed(2) + "M";
@@ -1085,7 +1134,7 @@
       return Math.round(num).toString();
     }
 
-      // Floating Milestone Banner (mobile-safe wrapping + triggers a featured golden flyby!)
+    // Floating Milestone Banner
     const announcedMilestones = new Set();
     function triggerMilestoneBanner(labelText) {
       const banner = document.createElement("div");
@@ -1102,7 +1151,6 @@
       setTimeout(() => { banner.style.opacity = "0"; }, 3400);
       setTimeout(() => { banner.remove(); }, 4000);
 
-      // Spawn a special featured golden planet/ring if nothing is currently flying by
       if (!activeFlyby) {
         const landmark = document.createElement("div");
         landmark.className = "passing-object";
@@ -1124,7 +1172,7 @@
         }
       });
 
-      // Endless Interstellar Sector announcements (Sectors 1–10 individually, then every 10th sector)
+      // Endless Interstellar Sector announcements
       const lastDist = milestones[milestones.length - 1].dist;
       if (distanceMiles > lastDist) {
         const sectorNum = Math.floor((distanceMiles - lastDist) / 1e9) + 1;
@@ -1132,7 +1180,7 @@
         const sectorKey = `Sector-${sectorNum}`;
         if (shouldAnnounce && !announcedMilestones.has(sectorKey)) {
           announcedMilestones.add(sectorKey);
-          const sectorMiles = lastDist + (sectorNum * 1e9);
+          const sectorMiles = lastDist + ((sectorNum - 1) * 1e9);
           triggerMilestoneBanner(`✦ ENTERING INTERSTELLAR SECTOR ${sectorNum} (${formatNumber(sectorMiles)} MI)`);
         }
       }
@@ -1147,7 +1195,7 @@
       buyMirrorBtn.disabled = photons < mirrorCost;
       buyArrayBtn.disabled = photons < arrayCost;
 
-      if (distanceMiles >= milestones.dist && !moonUnlocked) {
+      if (distanceMiles >= milestones[0].dist && !moonUnlocked) {
         moonUnlocked = true;
         certBannerEl.style.display = "block";
         currentZoneEl.textContent = "Zone: Lunar & Deep Space";
@@ -1168,7 +1216,6 @@
           }
         }
       } else {
-        // Endless mode: generate repeating 1B-mile deep-space sectors
         const sectorIndex = Math.floor((distanceMiles - lastDist) / 1e9) + 1;
         prevDist = lastDist + (sectorIndex - 1) * 1e9;
         targetDist = lastDist + sectorIndex * 1e9;
@@ -1184,7 +1231,6 @@
       progressFillEl.style.width = `${pct}%`;
     }
 
-
     // Smooth Starfield & Coasting Physics Loop
     let flybyTimer = 0;
     setInterval(() => {
@@ -1193,7 +1239,6 @@
         updateUI();
         checkMilestoneBanner();
 
-        // Drift stars downward proportional to speed
         const drift = Math.min(14, 0.6 + Math.log10(speedMph + 1) * 2.2);
         stars.forEach(s => {
           s.y += drift * s.depth;
@@ -1204,7 +1249,6 @@
           s.el.style.top = s.y + "px";
         });
 
-        // Move any passing planet/ring object with subtle parallax depth
         if (activeFlyby) {
           activeFlyby.y += drift * activeFlyby.speedFactor;
           activeFlyby.el.style.top = activeFlyby.y + "px";
@@ -1222,7 +1266,6 @@
       }
     }, 33);
 
-
     setInterval(() => {
       if (autoPhotonsPerSec > 0) {
         firePulse(autoPhotonsPerSec, false);
@@ -1230,7 +1273,10 @@
     }, 1000);
 
     document.getElementById("printCertBtn").addEventListener("click", () => {
-      const name = document.getElementById("pioneerName").value.trim() || "Photon Pioneer";
+      const rawName = document.getElementById("pioneerName").value.trim() || "Photon Pioneer";
+      const safeName = rawName.replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
       const today = new Date().toLocaleDateString();
       const win = window.open("", "_blank", "width=650,height=480");
       win.document.write(`
@@ -1241,8 +1287,8 @@
             <div style="color:#ea580c;font-weight:bold;font-size:12px;letter-spacing:2px;">THE MOORE SIGNAL ARCHIVE™</div>
             <h1 style="color:#fbbf24;margin:10px 0;">Photon Pioneer Flight Pass</h1>
             <p style="color:#d1d5db;font-size:14px;">This certifies that</p>
-            <h2 style="border-bottom:1px solid #fbbf24;display:inline-block;padding:4px 24px;margin:6px 0 14px;">${name}</h2>
-            <p style="color:#d1d5db;font-size:14px;">successfully accelerated a zero-fuel Photon Rocket past the Moon's distance (${formatNumber(distanceMiles)} miles logged at ${formatNumber(speedMph)} mph).</p>
+            <h2 style="border-bottom:1px solid #fbbf24;display:inline-block;padding:4px 24px;margin:6px 0 14px;">${safeName}</h2>
+            <p style="color:#d1d5db;font-size:14px;">successfully piloted a simulated photon-engine spacecraft past the Moon's distance (${formatNumber(distanceMiles)} virtual miles logged at ${formatNumber(speedMph)} mph).</p>
             <p style="color:#9ca3af;font-size:12px;margin-top:20px;">Mission Date: ${today} • Kindness is Currency</p>
             <button onclick="window.print()" style="margin-top:14px;padding:8px 18px;background:#fbbf24;color:#000;border:none;border-radius:6px;font-weight:bold;cursor:pointer;">Print / Save PDF</button>
           </div>
@@ -1250,6 +1296,13 @@
         </html>
       `);
       win.document.close();
+      document.getElementById("pioneerName").value = "";
+    });
+
+
+    document.getElementById("closeCertBtn").addEventListener("click", () => {
+      document.getElementById("pioneerName").value = "";
+      certBannerEl.style.display = "none";
     });
 
     updateUI();
