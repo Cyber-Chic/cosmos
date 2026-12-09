@@ -624,7 +624,7 @@
           <div class="frame">
             <img src="images.css/IMG_9495.jpeg" alt="Flagship Mixed-Media Artifact. Backend metadata code securely logs a community shout-out to thank active participants: J. & S." />
           </div>
-          <span class="tap-cue">↗ Tap Artwork to Track Satellite Over Giza in Real Time</span>
+          <span class="tap-cue">↗ Tap Artwork to Track Satellite in Real Time</span>
         </a>
         <figcaption>
           <span class="verse-quote">Archival Artifacts (Full Composition)</span>
@@ -633,34 +633,74 @@
       </figure>
     </article>
 
-    <!-- PART III -->
+    <!-- PART III // ARCHIVAL NOTES (AUTO-RENDERED) -->
     <div class="section-header">
       <span class="section-num">Part III // Archival Notes</span>
       <h2>Digital Editions &amp; Compliance</h2>
     </div>
 
     <details>
-      <summary>From Sirius to the Sun™ — Extended Series</summary>
-      <div class="drawer-content" style="color: var(--text-main);">
-        <p style="margin-bottom: 1rem;">
-          <strong>VIS-001 &bull; <a href="https://science.nasa.gov/citizen-science/exoplanet-watch/exoplanet-watch-overview/" rel="noopener">Exoplanet <span class="nowrap">TrES-5b <span class="arrow">↗</span></span></a></strong> (Digital-Only Edition)
-        </p>
-        <div class="frame" style="max-width: 520px; margin: 0 auto 1rem;">
-          <div class="broadside">
-            <span class="broadside-serial">Digital Edition &bull; VIS-001</span>
-            <div class="broadside-poem">
-              Scorching frozen skies!<br />
-              Blazing through a cool abyss,<br />
-              buried light-years high...
-            </div>
-            <span class="broadside-seal">From Sirius to the Sun™</span>
-          </div>
-        </div>
-        <p>
-          Explore the <a href="https://en.wikipedia.org/wiki/TrES-5b" rel="noopener">Target <span class="nowrap">Profile <span class="arrow">↗</span></span></a> or experience the interactive anthology in <a href="https://cyber-chic.github.io/cosmos/universe"><em>From Sirius to the Sun™</em></a>.
-        </p>
-      </div>
+      <summary id="digitalEditionsSummary">From Sirius to the Sun™ — Extended Series</summary>
+      <div class="drawer-content" style="color: var(--text-main);" id="digitalEditionsList"></div>
     </details>
+
+    <script>
+      // =========================================================================
+      // ✦ EASY DIGITAL-ONLY EDITIONS LOG (Add VIS-002, VIS-003... to the TOP!)
+      // =========================================================================
+      const DIGITAL_EDITIONS = [
+        {
+          id: "VIS-001",
+          titlePrefix: "Exoplanet",
+          titleLastWord: "TrES-5b",
+          programUrl: "https://science.nasa.gov/citizen-science/exoplanet-watch/exoplanet-watch-overview/",
+          targetUrl: "https://en.wikipedia.org/wiki/TrES-5b",
+          lines: [
+            "Scorching frozen skies!",
+            "Blazing through a cool abyss,",
+            "buried light-years high..."
+          ]
+        }
+      ];
+
+      // Auto-renders Digital-Only Editions inside the drawer with zero HTML editing
+      (function renderDigitalEditions() {
+        const listEl = document.getElementById("digitalEditionsList");
+        const summaryEl = document.getElementById("digitalEditionsSummary");
+
+        if (DIGITAL_EDITIONS.length > 1) {
+          summaryEl.textContent = `From Sirius to the Sun™ — Extended Series (${DIGITAL_EDITIONS.length} Editions)`;
+        }
+
+        listEl.innerHTML = DIGITAL_EDITIONS.map((item, idx) => {
+          const divider = idx < DIGITAL_EDITIONS.length - 1
+            ? ' style="padding-bottom: 1.75rem; margin-bottom: 1.75rem; border-bottom: 1px solid var(--border);"'
+            : "";
+
+          return `
+            <div${divider}>
+              <p style="margin-bottom: 1rem;">
+                <strong>${item.id} &bull; <a href="${item.programUrl}" rel="noopener">${item.titlePrefix} <span class="nowrap">${item.titleLastWord} <span class="arrow">↗</span></span></a></strong> (Digital-Only Edition)
+              </p>
+              <div class="frame" style="max-width: 520px; margin: 0 auto 1rem;">
+                <div class="broadside">
+                  <span class="broadside-serial">Digital Edition &bull; ${item.id}</span>
+                  <div class="broadside-poem">
+                    ${item.lines[0]}<br />
+                    ${item.lines[1]}<br />
+                    ${item.lines[2]}
+                  </div>
+                  <span class="broadside-seal">From Sirius to the Sun™</span>
+                </div>
+              </div>
+              <p>
+                Explore the <a href="${item.targetUrl}" rel="noopener">Target <span class="nowrap">Profile <span class="arrow">↗</span></span></a> or experience the interactive anthology in <a href="https://cyber-chic.github.io/cosmos/universe"><em>From Sirius to the Sun™</em></a>.
+              </p>
+            </div>
+          `;
+        }).join("");
+      })();
+    </script>
 
 
 
