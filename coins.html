@@ -135,6 +135,16 @@
       transition: border-color 0.2s ease;
     }
 
+    h3 a, .drawer-content h3 a {
+      color: var(--text-main);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(214, 184, 124, 0.5);
+      padding-bottom: 1px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    h3 a:hover, .drawer-content h3 a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    
     .programme a:hover, .plate-meta a:hover, .drawer-content a:hover, figcaption a:hover {
       border-bottom-color: var(--accent);
     }
