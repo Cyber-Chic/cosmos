@@ -636,7 +636,7 @@
     </div>
 
 
-    <!-- PHASE III -->
+    <!-- PHASE III (AUTO-RENDERED) -->
     <div class="section-header">
       <span class="section-num">Part III // Spacebound Postcard Editions</span>
       <h2>Celestial Plates &amp; Verse</h2>
@@ -645,8 +645,7 @@
     <div class="programme" style="margin: 0 0 2.25rem;">
       <span class="programme-label">From Sirius to the Sun™</span>
       <ul class="highlight-list">
-        <li>Original haiku inspired by real citizen-science astronomy observations, captured from <a href="https://cyber-chic.github.io/cosmos/universe"><em>From Sirius to the Sun™</em></a> and printed as physical postcards for <a href="https://www.clubforfuture.org/postcards" rel="noopener">Blue Origin</a>
- spaceflight.</li>
+        <li>Original haiku inspired by real citizen-science astronomy observations, captured from <a href="https://cyber-chic.github.io/cosmos/universe"><em>From Sirius to the Sun™</em></a> and printed as physical postcards for <a href="https://www.clubforfuture.org/postcards" rel="noopener">Blue Origin</a> spaceflight.</li>
       </ul>
       <details>
         <summary>About the Research &amp; Visual Method</summary>
@@ -659,80 +658,107 @@
           </p>
         </div>
       </details>
-
-
     </div>
 
-    <article class="plate">
-      <div class="plate-header">
-        <h3><a href="https://en.wikipedia.org/wiki/TrES-3b" rel="noopener">Exoplanet TrES-3b</a></h3>
-        <a href="https://www.clubforfuture.org/postcards" rel="noopener" class="status-pill">Spacebound Postcard ↗</a>
-      </div>
-      <ul class="plate-meta">
-        <li><strong>Published In:</strong> <a href="https://cyber-chic.github.io/cosmos/universe"><em>From Sirius to the Sun™</em> (Interactive Anthology)</a></li>
-        <li><strong>Verse Inspired By:</strong> <a href="https://science.nasa.gov/citizen-science/exoplanet-watch/exoplanet-watch-overview/" rel="noopener">Exoplanet Watch ↗</a> &middot; <a href="https://apps.aavso.org/exosite/g/11122/" rel="noopener">Light Curve Observation ↗</a></li>
-      </ul>
-      <figure>
-        <a href="https://cyber-chic.github.io/cosmos/universe" class="frame-link" aria-label="Explore TrES-3b in From Sirius to the Sun interactive anthology">
-          <div class="frame">
-            <img src="images.css/deep-space-capture-silver-exoplanet.jpg" alt="TrES-3b Visualizer Capture" />
-          </div>
-          <span class="tap-cue">↗ Tap Plate to Launch Interactive Anthology</span>
-        </a>
-        <figcaption>
-          <span class="verse-quote">“Spinning at top speeds....”</span>
-          Digital capture queued for physical postcard printing and Blue Origin spaceflight.
-        </figcaption>
-      </figure>
-    </article>
+    <!-- Auto-populated Postcards (Latest 3 stay visible; 4th+ auto-archive into drawer below!) -->
+    <div id="activePostcardsList"></div>
 
+    <details id="archivedPostcardsDrawer" style="display: none; margin-bottom: 2.25rem;">
+      <summary id="archivedPostcardsSummary" style="cursor: pointer; padding: 1rem 1.25rem; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);">
+        View Earlier Spacebound Postcards
+      </summary>
+      <div style="padding: 1.25rem 1.25rem 0;" id="archivedPostcardsList"></div>
+    </details>
 
-    <article class="plate">
-      <div class="plate-header">
-        <h3><a href="https://simple.wikipedia.org/wiki/WASP-12b" rel="noopener">Exoplanet WASP-12b</a></h3>
-        <a href="https://www.clubforfuture.org/postcards" rel="noopener" class="status-pill">Spacebound Postcard ↗</a>
-      </div>
-      <ul class="plate-meta">
-        <li><strong>Published In:</strong> <a href="https://cyber-chic.github.io/cosmos/universe"><em>From Sirius to the Sun™</em> (Interactive Anthology)</a></li>
-        <li><strong>Verse Inspired By:</strong> <a href="https://science.nasa.gov/citizen-science/exoplanet-watch/exoplanet-watch-overview/" rel="noopener">Exoplanet Watch ↗</a> &middot; <a href="https://apps.aavso.org/exosite/g/11335/" rel="noopener">Light Curve Observation ↗</a></li>
-      </ul>
-      <figure>
-        <a href="https://cyber-chic.github.io/cosmos/universe" class="frame-link" aria-label="Explore WASP-12b in From Sirius to the Sun interactive anthology">
-          <div class="frame">
-            <img src="images.css/deep-space-capture.jpg" alt="WASP-12b Visualizer Capture" />
-          </div>
-          <span class="tap-cue">↗ Tap Plate to Launch Interactive Anthology</span>
-        </a>
-        <figcaption>
-          <span class="verse-quote">“Raging hot flames reign....”</span>
-          Digital capture queued for physical postcard printing and Blue Origin spaceflight.
-        </figcaption>
-      </figure>
-    </article>
+    <script>
+      // =========================================================================
+      // ✦ EASY SPACEBOUND POSTCARD LOG (Add new spaceflight postcards to the TOP!)
+      // =========================================================================
+      const SPACEBOUND_POSTCARDS = [
+        {
+          title: "Exoplanet TrES-3b",
+          titleUrl: "https://en.wikipedia.org/wiki/TrES-3b",
+          programName: "Exoplanet Watch",
+          programUrl: "https://science.nasa.gov/citizen-science/exoplanet-watch/exoplanet-watch-overview/",
+          obsLabel: "Light Curve Observation",
+          obsUrl: "https://apps.aavso.org/exosite/g/11122/",
+          image: "images.css/deep-space-capture-silver-exoplanet.jpg",
+          alt: "TrES-3b Visualizer Capture",
+          quote: "“Spinning at top speeds....”",
+          caption: "Digital capture queued for physical postcard printing and Blue Origin spaceflight."
+        },
+        {
+          title: "Exoplanet WASP-12b",
+          titleUrl: "https://simple.wikipedia.org/wiki/WASP-12b",
+          programName: "Exoplanet Watch",
+          programUrl: "https://science.nasa.gov/citizen-science/exoplanet-watch/exoplanet-watch-overview/",
+          obsLabel: "Light Curve Observation",
+          obsUrl: "https://apps.aavso.org/exosite/g/11335/",
+          image: "images.css/deep-space-capture.jpg",
+          alt: "WASP-12b Visualizer Capture",
+          quote: "“Raging hot flames reign....”",
+          caption: "Digital capture queued for physical postcard printing and Blue Origin spaceflight."
+        },
+        {
+          title: "Daily Minor Planet",
+          titleUrl: "https://www.zooniverse.org/projects/fulsdavid/the-daily-minor-planet/about/research",
+          programName: "Zooniverse Research",
+          programUrl: "https://www.zooniverse.org/about",
+          obsLabel: "Sky-Data Observation",
+          obsUrl: "https://www.zooniverse.org/projects/fulsdavid/the-daily-minor-planet/talk/subjects/105418882",
+          image: "images.css/deep-space-crazy-light.jpg",
+          alt: "Daily Minor Planet Visualizer Capture",
+          quote: "“Crazy light flashes....”",
+          caption: "Digital capture queued for physical postcard printing and Blue Origin spaceflight."
+        }
+      ];
 
-    <article class="plate">
-      <div class="plate-header">
-        <h3><a href="https://www.zooniverse.org/projects/fulsdavid/the-daily-minor-planet/about/research" rel="noopener">Daily Minor Planet</a></h3>
-        <a href="https://www.clubforfuture.org/postcards" rel="noopener" class="status-pill">Spacebound Postcard ↗</a>
-      </div>
-      <ul class="plate-meta">
-        <li><strong>Published In:</strong> <a href="https://cyber-chic.github.io/cosmos/universe"><em>From Sirius to the Sun™</em> (Interactive Anthology)</a></li>
-        <li><strong>Verse Inspired By:</strong> <a href="https://www.zooniverse.org/about" rel="noopener">Zooniverse Research ↗</a> &middot; <a href="https://www.zooniverse.org/projects/fulsdavid/the-daily-minor-planet/talk/subjects/105418882" rel="noopener">Sky-Data Observation ↗</a></li>
-      </ul>
-      <figure>
-        <a href="https://cyber-chic.github.io/cosmos/universe" class="frame-link" aria-label="Explore Daily Minor Planet in From Sirius to the Sun interactive anthology">
-          <div class="frame">
-            <img src="images.css/deep-space-crazy-light.jpg" alt="Daily Minor Planet Visualizer Capture" />
-          </div>
-          <span class="tap-cue">↗ Tap Plate to Launch Interactive Anthology</span>
-        </a>
-        <figcaption>
-          <span class="verse-quote">“Crazy light flashes....”</span>
-          Digital capture queued for physical postcard printing and Blue Origin spaceflight.
-        </figcaption>
-      </figure>
-    </article>
+      // Auto-renders Spacebound Postcard plates with zero HTML editing needed
+      (function renderSpaceboundPostcards() {
+        const activeList = document.getElementById("activePostcardsList");
+        const archivedDrawer = document.getElementById("archivedPostcardsDrawer");
+        const archivedList = document.getElementById("archivedPostcardsList");
+        const archivedSummary = document.getElementById("archivedPostcardsSummary");
 
+        function buildPostcardHTML(item) {
+          return `
+            <article class="plate">
+              <div class="plate-header">
+                <h3><a href="${item.titleUrl}" rel="noopener">${item.title}</a></h3>
+                <a href="https://www.clubforfuture.org/postcards" rel="noopener" class="status-pill">Spacebound Postcard ↗</a>
+              </div>
+              <ul class="plate-meta">
+                <li><strong>Published In:</strong> <a href="https://cyber-chic.github.io/cosmos/universe"><em>From Sirius to the Sun™</em> (Interactive Anthology)</a></li>
+                <li><strong>Verse Inspired By:</strong> <a href="${item.programUrl}" rel="noopener">${item.programName} ↗</a> &middot; <a href="${item.obsUrl}" rel="noopener">${item.obsLabel} ↗</a></li>
+              </ul>
+              <figure>
+                <a href="https://cyber-chic.github.io/cosmos/universe" class="frame-link" aria-label="Explore ${item.title} in From Sirius to the Sun interactive anthology">
+                  <div class="frame">
+                    <img src="${item.image}" alt="${item.alt}" />
+                  </div>
+                  <span class="tap-cue">↗ Tap Plate to Launch Interactive Anthology</span>
+                </a>
+                <figcaption>
+                  <span class="verse-quote">${item.quote}</span>
+                  ${item.caption}
+                </figcaption>
+              </figure>
+            </article>
+          `;
+        }
+
+        const latestThree = SPACEBOUND_POSTCARDS.slice(0, 3);
+        const olderCards = SPACEBOUND_POSTCARDS.slice(3);
+
+        activeList.innerHTML = latestThree.map(buildPostcardHTML).join("");
+
+        if (olderCards.length > 0) {
+          archivedDrawer.style.display = "block";
+          archivedSummary.textContent = `View Earlier Spacebound Postcards (${olderCards.length} Archived) ▾`;
+          archivedList.innerHTML = olderCards.map(buildPostcardHTML).join("");
+        }
+      })();
+    </script>
 
 <!-- PART IV // CITIZEN-SCIENCE MILESTONE PLATES (AUTO-RENDERED) -->
 <section>
