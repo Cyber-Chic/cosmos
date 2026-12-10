@@ -225,31 +225,39 @@ canvas {
         padding: 40px 20px !important; 
       }
     }
-        @media (max-width: 600px) {
+    @media (max-width: 600px) {
       .container {
-        padding: 18px 14px !important;
+        padding: 20px 16px !important;
       }
       .main-title {
-        line-height: 1.9 !important;
+        line-height: 1.85 !important;
         margin-bottom: 18px !important;
+        text-wrap: balance;
       }
       .canvas-wrapper {
-        margin: 16px 0 20px 0 !important;
+        margin: 18px 0 22px 0 !important;
       }
       #spaceCanvas {
-        height: 360px !important; /* Gives a tall, immersive window without squishing */
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 650 / 500; /* Preserves exact 3D proportions without stretching */
       }
       .telemetry-box {
-        padding: 14px 12px !important;
-        line-height: 1.85 !important;
+        padding: 16px 14px !important;
+        text-align: center;
       }
       .mobile-scroll-row {
-        white-space: normal !important; /* Lets links wrap cleanly instead of cramping horizontally */
-        margin-bottom: 8px !important;
+        white-space: normal !important;
+        text-wrap: balance; /* Stops single orphan words on wrapped lines */
+        line-height: 1.65 !important;
+        padding: 7px 0 !important;
+        margin-bottom: 4px !important;
       }
       .footer-box {
         margin-top: 22px !important;
+        padding: 0 16px !important;
         line-height: 1.75 !important;
+        text-wrap: balance;
       }
     }
   </style>
