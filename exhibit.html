@@ -776,6 +776,66 @@
     To mark every <strong style="color: var(--text-main); font-weight: 500;">1,000 citizen-science astronomy classifications</strong> logged on Zooniverse, one original haiku from <em style="color: var(--text-main);">From Sirius to the Sun™</em> is preserved as a signed commemorative plate.
   </p>
 
+<!-- VERIFIED ZOONIVERSE MILESTONE COUNTER -->
+<div class="programme" style="margin: 0 0 2rem; padding: 1.25rem 1.5rem;">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
+    <span class="programme-label" style="margin: 0;">Verified Citizen-Science Telemetry</span>
+    <span id="zoo-next" style="font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);">
+      Next Plate: 5,000
+    </span>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem;">
+    <span style="font-size: 1.35rem; font-weight: 500; color: var(--text-main);">
+      <span id="zoo-count">4,250</span> <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 400;">classifications logged</span>
+    </span>
+    <span id="zoo-percent" style="font-size: 0.85rem; color: var(--accent); font-weight: 500;">25.0%</span>
+  </div>
+
+  <div style="width: 100%; height: 6px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; margin-bottom: 0.65rem;">
+    <div id="zoo-bar" style="height: 100%; width: 0%; background: var(--accent, #d4af37); transition: width 0.7s ease;"></div>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+    <p id="zoo-status" style="margin: 0; font-size: 0.84rem; color: var(--text-muted);"></p>
+    <span id="zoo-date" style="font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); opacity: 0.75;"></span>
+  </div>
+</div>
+
+<script>
+  // =========================================================================
+  // ✦ EASY ZOONIVERSE TELEMETRY (Update this single number after a session!)
+  // =========================================================================
+  const ZOONIVERSE_CLASSIFICATIONS = 4900;
+
+  (function updateZooniverseCounter() {
+    const step = 1000;
+    const prevMilestone = Math.floor(ZOONIVERSE_CLASSIFICATIONS / step) * step;
+    const nextMilestone = prevMilestone + step;
+    const progressIn1K = ZOONIVERSE_CLASSIFICATIONS - prevMilestone;
+    const pct = Math.min(100, (progressIn1K / step) * 100).toFixed(1);
+    const remaining = nextMilestone - ZOONIVERSE_CLASSIFICATIONS;
+    const nextPlateNum = nextMilestone / step;
+
+    // Automatically formats current Month + Year (e.g., "Dec 2026")
+    const autoMonthYear = new Date().toLocaleDateString("en-US", {
+      month: "short",
+      year: "numeric"
+    });
+
+    document.getElementById("zoo-count").textContent = ZOONIVERSE_CLASSIFICATIONS.toLocaleString();
+    document.getElementById("zoo-next").textContent = `Next Plate: ${nextMilestone.toLocaleString()}`;
+    document.getElementById("zoo-percent").textContent = `${pct}%`;
+    document.getElementById("zoo-bar").style.width = `${pct}%`;
+    document.getElementById("zoo-status").textContent =
+      `${progressIn1K.toLocaleString()} / 1,000 observations toward Plate #${nextPlateNum} (${remaining.toLocaleString()} remaining)`;
+    document.getElementById("zoo-date").textContent = `Log Active • ${autoMonthYear}`;
+  })();
+</script>
+
+ 
+  
+
   <!-- Auto-populated grids (Latest 4 stay visible; older plates auto-archive below!) -->
   <div class="grid-two" id="activeMilestoneGrid"></div>
 
