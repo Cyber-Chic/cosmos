@@ -382,6 +382,54 @@
       text-decoration: none;
       border-bottom: 1px dashed rgba(252, 211, 77, 0.45);
     }
+
+    /* Prevent awkward word splits inside pills & badges */
+    nav a,
+    .filter-btn,
+    .edition-badge {
+      white-space: nowrap;
+    }
+
+    /* Mobile Portrait Polish (< 560px) */
+    @media (max-width: 560px) {
+      body {
+        padding: 2rem 1rem 3.5rem;
+      }
+
+      .entry-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.45rem;
+      }
+
+      .cosmic-plate-inner {
+        padding: 1.25rem 1.15rem 1.15rem;
+        min-height: 235px;
+      }
+
+      .plate-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+        font-size: 0.65rem;
+        margin-bottom: 1rem;
+      }
+
+      .plate-poem {
+        font-size: 1.12rem;
+        line-height: 1.72;
+      }
+
+      .plate-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+        font-size: 0.62rem;
+        margin-top: 1rem;
+      }
+    }
+
+
   </style>
 </head>
 <body>
@@ -544,12 +592,13 @@
     function buildPoemCard(item) {
       let footerHtml = "";
       if (item.category === "apod") {
-        footerHtml = `Inspired by a <a href="${item.sourceUrl}" target="_blank" rel="noopener">Celestial <span class="nowrap">Glimpse ↗</span></a> of phenomena explored in <a href="${STUDIO_ARCHIVE_URL}" target="_blank" rel="noopener">The Moore Signal <span class="nowrap">Archive ↗</span></a>.`;
+        footerHtml = `Inspired by a <a href="${item.sourceUrl}" target="_blank" rel="noopener" class="nowrap">Celestial Glimpse ↗</a> of phenomena explored in <a href="${STUDIO_ARCHIVE_URL}" target="_blank" rel="noopener" class="nowrap">The Moore Signal Archive ↗</a>.`;
       } else if (item.category === "target") {
-        footerHtml = `Inspired by <a href="${item.sourceUrl}" target="_blank" rel="noopener">Cosmic <span class="nowrap">Subjects ↗</span></a> and observations in <a href="${STUDIO_ARCHIVE_URL}" target="_blank" rel="noopener">The Moore Signal <span class="nowrap">Archive ↗</span></a>.`;
+        footerHtml = `Inspired by <a href="${item.sourceUrl}" target="_blank" rel="noopener" class="nowrap">Cosmic Subjects ↗</a> and observations in <a href="${STUDIO_ARCHIVE_URL}" target="_blank" rel="noopener" class="nowrap">The Moore Signal Archive ↗</a>.`;
       } else {
-        footerHtml = `Inspired by <a href="${item.sourceUrl}" target="_blank" rel="noopener">Skywatch <span class="nowrap">Data ↗</span></a> logged in <a href="${STUDIO_ARCHIVE_URL}" target="_blank" rel="noopener">The Moore Signal <span class="nowrap">Archive ↗</span></a>.`;
+        footerHtml = `Inspired by <a href="${item.sourceUrl}" target="_blank" rel="noopener" class="nowrap">Skywatch Data ↗</a> logged in <a href="${STUDIO_ARCHIVE_URL}" target="_blank" rel="noopener" class="nowrap">The Moore Signal Archive ↗</a>.`;
       }
+
 
       const badgeHtml = item.editionUrl
         ? `<a href="${item.editionUrl}" class="edition-badge">${item.editionLabel} ↗</a>`
