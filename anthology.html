@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>From Sirius to the Sun™ — Complete Poetry Anthology | The Moore Signal Archive™</title>
+  <style>
+    :root {
+      --bg: #06080d;
+      --surface: #0d111a;
+      --surface-soft: rgba(16, 21, 34, 0.72);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #e2c285;
+      --accent-bright: #fbbf24;
+      --crimson-glow: rgba(239, 68, 68, 0.14);
+      --gold-glow: rgba(251, 191, 36, 0.14);
+      --border: rgba(226, 194, 133, 0.22);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 18% 8%, var(--crimson-glow) 0%, transparent 42%),
+        radial-gradient(circle at 82% 18%, var(--gold-glow) 0%, transparent 45%),
+        var(--bg);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      padding: 2.5rem 1.25rem 4rem;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* Curatorial Header */
+    header {
+      text-align: center;
+      padding-bottom: 2rem;
+      margin-bottom: 2.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-family: monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 0.45rem;
+    }
+
+    .subtitle {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 1.35rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
+    }
+
+    nav a {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      text-decoration: none;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    nav a:hover, nav a.active {
+      border-color: var(--accent-bright);
+      background: rgba(226, 194, 133, 0.14);
+      color: var(--accent-bright);
+    }
+
+    /* Intro Box */
+    .programme {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 2.25rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .programme-label {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .programme p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .programme a, .poem-entry a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(226, 194, 133, 0.45);
+    }
+
+    .programme a:hover, .poem-entry a:hover {
+      color: var(--accent-bright);
+      border-bottom-color: var(--accent-bright);
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-main);
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: rgba(226, 194, 133, 0.16);
+      color: var(--accent-bright);
+      border-color: var(--accent-bright);
+    }
+
+    /* Poem Entry Wrapper */
+    .poem-entry {
+      padding-bottom: 2.25rem;
+      margin-bottom: 2.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .poem-entry:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .edition-badge {
+      font-family: monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(226, 194, 133, 0.07);
+    }
+
+    /* STATIC DEEP-SPACE COSMIC PLATE (Zero Clutter, No Odd Hover Highlight) */
+    .cosmic-plate {
+      position: relative;
+      max-width: 580px;
+      margin: 0 auto 1.05rem;
+      border-radius: 14px;
+      padding: 6px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.42), rgba(239, 68, 68, 0.22), rgba(226, 194, 133, 0.45));
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+    }
+
+    .cosmic-plate-inner {
+      position: relative;
+      border-radius: 10px;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      background:
+        radial-gradient(circle at 22% 24%, rgba(251, 191, 36, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 80% 76%, rgba(239, 68, 68, 0.15) 0%, transparent 52%),
+        linear-gradient(155deg, #0b101d 0%, #06080e 58%, #101524 100%);
+      padding: 1.5rem 1.65rem 1.35rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 255px;
+    }
+
+    .plate-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    .plate-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      margin-bottom: 1.25rem;
+    }
+
+    .plate-poem {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: clamp(1.15rem, 2.8vw, 1.42rem);
+      line-height: 1.72;
+      color: #ffffff;
+      text-shadow: 0 0 18px rgba(255, 255, 255, 0.18);
+      margin: auto 0;
+      padding: 0.5rem 0;
+    }
+
+    .plate-bottom {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: monospace;
+      font-size: 0.64rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #9ca3af;
+    }
+
+    .entry-caption {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Native Collapsible Drawer */
+    details {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 1.75rem;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 1rem 1.25rem;
+      font-family: monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .drawer-content {
+      padding: 1.5rem 1.25rem 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .nowrap { white-space: nowrap; }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+      font-family: monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(226, 194, 133, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Complete Verse Archive &amp; Research Log</div>
+      <h1>From Sirius to the Sun™</h1>
+      <p class="subtitle">Original Celestial Haiku • Earthbound Coins • Spacebound Captures</p>
+      <nav aria-label="Primary">
+        <a href="https://github.io">3D Cosmos</a>
+        <a href="https://github.io" class="active">Complete Anthology</a>
+        <a href="https://github.io">Space Exhibition</a>
+        <a href="https://github.io">Coin Registry</a>
+        <a href="https://bio.site">Studio Hub</a>
+      </nav>
+    </header>
+
+    <section class="programme" aria-label="About This Anthology">
+      <span class="programme-label">Curatorial Note</span>
+      <p>
+        Named after founder Angela N. Moore’s 2021 poem <a href="https://literaryyard.com" target="_blank" rel="noopener"><em>“From Sirius to The Sun”</em></a> in <em>The Literary Yard</em>, this complete archive brings together every original haiku from <a href="https://github.io"><em>From Sirius to the Sun™</em></a>—spanning citizen-science sky observations, exoplanet transits, and archival NASA Astronomy Picture of the Day (APOD) glimpses.
+      </p>
+    </section>
+
+    <!-- Category Filter Pills -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-cat="all" onclick="setFilter('all')">All Poems</button>
+      <button class="filter-btn" data-cat="zooniverse" onclick="setFilter('zooniverse')">Skywatch Data</button>
+      <button class="filter-btn" data-cat="target" onclick="setFilter('target')">Cosmic Targets</button>
+      <button class="filter-btn" data-cat="apod" onclick="setFilter('apod')">Celestial Glimpses</button>
+    </div>
+
+    <!-- Top 4 Poems Stay Visible Automatically -->
+    <div id="featuredPoemsList"></div>
+
+    <!-- 5th+ Poems Auto-Archive Into Collapsible Drawer Below -->
+    <details id="morePoemsDrawer" style="display: none;">
+      <summary id="morePoemsSummary">Explore Full Anthology</summary>
+      <div class="drawer-content" id="remainingPoemsList"></div>
+    </details>
+
+    <footer>
+      <div><strong>THE MOORE SIGNAL ARCHIVE LLC</strong> • Glastonbury, CT • <a href="https://bio.site" target="_blank" rel="noopener">Studio Hub</a></div>
+      <div style="margin-top: 0.35rem;">Conceived by Angela N. Moore • Kindness is Currency</div>
+      <div style="font-size: 0.68rem; opacity: 0.75; margin-top: 0.45rem;">Independent data art and literary press utilizing open public domain assets. Not affiliated with, funded by, or endorsed by NASA, Zooniverse, SAT GUS, or Blue Origin.</div>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ✦ MASTER LINKS (Set once — used automatically on every card)
+    // =========================================================================
+    const STUDIO_ARCHIVE_URL = "https://zooniverse.org";
+    const SIRIUS_UNIVERSE_URL = "https://github.io";
+    const VISIBLE_LIMIT = 4; // Shows top 4 poems immediately; tucks 5th+ into drawer
+
+    // =========================================================================
+    // ✦ MASTER POEM REGISTRY (Add new poems to the TOP — zero HTML needed!)
+    // Categories:
+    //   "zooniverse" -> Inspired by [Cosmic Sky Data ↗]
+    //   "target"     -> Inspired by [Cosmic Targets ↗]
+    //   "apod"       -> Inspired by an [APOD glimpse ↗]
+    // =========================================================================
+    const MASTER_ANTHOLOGY = [
+      {
+        id: "VIS-002",
+        category: "apod",
+        editionLabel: "Digital Edition",
+        sourceUrl: "https://nasa.gov",
+        lines: [
+          "Silent spiral arms,",
+          "drifting through an ancient dark,",
+          "starlight finds our lens."
+        ]
+      },
+      {
+        id: "VIS-001",
+        category: "target",
+        editionLabel: "Digital Edition",
+        sourceUrl: "https://wikipedia.org",
+        lines: [
+          "Scorching frozen skies!",
+          "Blazing through a cool abyss,",
+          "buried light-years high..."
+        ]
+      },
+      {
+        id: "COIN-005",
+        category: "zooniverse",
+        editionLabel: "Coin & Spacebound Edition",
+        editionUrl: "https://github.io",
+        sourceUrl: "https://zooniverse.org",
+        lines: [
+          "A frosted scape looms.",
+          "Searing an ice cold beauty—",
+          "On the eye's canvas..."
+        ]
+      },
+      {
+        id: "COIN-004",
+        category: "target",
+        editionLabel: "Coin & Spacebound Edition",
+        editionUrl: "https://github.io",
+        sourceUrl: "https://wikipedia.org",
+        lines: [
+          "Spinning at top speeds.",
+          "Hurling round the galaxy.",
+          "Transcending time's sand."
+        ]
+      },
+      {
+        id: "COIN-003",
+        category: "target",
+        editionLabel: "Coin & Spacebound Edition",
+        editionUrl: "https://github.io",
+        sourceUrl: "https://wikipedia.org",
+        lines: [
+          "Raging hot flames reign.",
+          "Furiously scorching airs.",
+          "Ruled by pure chaos."
+        ]
+      },
+      {
+        id: "COIN-002",
+        category: "target",
+        editionLabel: "Coin & Spacebound Edition",
+        editionUrl: "https://github.io",
+        sourceUrl: "https://wikipedia.org",
+        lines: [
+          "A void drenched by night.",
+          "Darker than the mind's shadows.",
+          "With lifeless coal pulse."
+        ]
+      },
+      {
+        id: "COIN-001",
+        category: "zooniverse",
+        editionLabel: "Coin & Spacebound Edition",
+        editionUrl: "https://github.io",
+        sourceUrl: "https://zooniverse.org",
+        lines: [
+          "Crazy light flashes!",
+          "With rays bursting round the core—",
+          "Eclipsing the scene..."
+        ]
+      }
+    ];
+    let activeCategory = "all";
+
+    function buildCosmicSvg() {
+      return `
+        <svg class="plate-svg" viewBox="0 0 600 280" preserveAspectRatio="none" aria-hidden="true">
+          <circle cx="300" cy="140" r="108" fill="none" stroke="rgba(251, 191, 36, 0.14)" stroke-width="0.9" stroke-dasharray="3 5" />
+          <ellipse cx="300" cy="140" rx="195" ry="52" transform="rotate(-14 300 140)" fill="none" stroke="rgba(239, 68, 68, 0.16)" stroke-width="1.1" />
+          <circle cx="82" cy="54" r="1.5" fill="#ffffff" opacity="0.85" />
+          <circle cx="148" cy="218" r="1.2" fill="#fde68a" opacity="0.8" />
+          <circle cx="235" cy="42" r="1.8" fill="#fde68a" opacity="0.9" />
+          <circle cx="395" cy="68" r="1.2" fill="#ffffff" opacity="0.7" />
+          <circle cx="486" cy="48" r="1.6" fill="#ffffff" opacity="0.85" />
+          <circle cx="524" cy="196" r="1.5" fill="#fde68a" opacity="0.85" />
+          <circle cx="110" cy="150" r="1.1" fill="#ffffff" opacity="0.65" />
+          <circle cx="458" cy="235" r="1.4" fill="#ffffff" opacity="0.75" />
+          <path d="M518 72 L519.5 76.5 L524 78 L519.5 79.5 L518 84 L516.5 79.5 L512 78 L516.5 76.5 Z" fill="#fde68a" opacity="0.85" />
+          <path d="M74 212 L75.2 215.5 L78.8 216.8 L75.2 218 L74 221.5 L72.8 218 L69.2 216.8 L72.8 215.5 Z" fill="#ffffff" opacity="0.75" />
+        </svg>
+      `;
+    }
+
+    function buildPoemCard(item) {
+      let categoryLinkHtml = "";
+      if (item.category === "apod") {
+        categoryLinkHtml = `Inspired by an <a href="${item.sourceUrl}" target="_blank" rel="noopener">APOD <span class="nowrap">glimpse ↗</span></a> of celestial phenomena`;
+      } else if (item.category === "target") {
+        categoryLinkHtml = `Inspired by <a href="${item.sourceUrl}" target="_blank" rel="noopener">Cosmic <span class="nowrap">Targets ↗</span></a> and celestial phenomena`;
+      } else {
+        categoryLinkHtml = `Inspired by <a href="${item.sourceUrl}" target="_blank" rel="noopener">Cosmic Sky <span class="nowrap">Data ↗</span></a> and celestial phenomena`;
+      }
+
+      let footerHtml = "";
+      if (item.category === "apod") {
+        footerHtml = `Inspired by a <a href="${item.sourceUrl}" target="_blank" rel="noopener">Celestial <span class="nowrap">Glimpse ↗</span></a> of phenomena explored in <a href="${STUDIO_ARCHIVE_URL}" target="_blank" rel="noopener">The Moore Signal <span class="nowrap">Archive ↗</span></a>.`;
+      } else if (item.category === "target") {
+        footerHtml = `Inspired by <a href="${item.sourceUrl}" target="_blank" rel="noopener">Cosmic <span class="nowrap">Targets ↗</span></a> and observations in <a href="${STUDIO_ARCHIVE_URL}" target="_blank" rel="noopener">The Moore Signal <span class="nowrap">Archive ↗</span></a>.`;
+      } else {
+        footerHtml = `Inspired by <a href="${item.sourceUrl}" target="_blank" rel="noopener">Skywatch <span class="nowrap">Data ↗</span></a> logged in <a href="${STUDIO_ARCHIVE_URL}" target="_blank" rel="noopener">The Moore Signal <span class="nowrap">Archive ↗</span></a>.`;
+      }
+
+
+
+
+      const badgeHtml = item.editionUrl
+        ? `<a href="${item.editionUrl}" class="edition-badge">${item.editionLabel} ↗</a>`
+        : `<span class="edition-badge">${item.editionLabel}</span>`;
+
+      return `
+        <article class="poem-entry">
+          <div class="entry-header">
+            <div>
+              <strong>${item.id} &bull; From <a href="${SIRIUS_UNIVERSE_URL}">From Sirius to the <span class="nowrap">Sun™ ↗</span></a></strong>
+              <span style="color: var(--text-muted); font-size: 0.85rem;">(Randomized Starfield &amp; Anthology)</span>
+            </div>
+            ${badgeHtml}
+          </div>
+
+          <div class="cosmic-plate">
+            <div class="cosmic-plate-inner">
+              ${buildCosmicSvg()}
+              <div class="plate-top">
+                <span>✦ FROM SIRIUS TO THE SUN™</span>
+                <span>PLATE // ${item.id}</span>
+              </div>
+              <div class="plate-poem">
+                ${item.lines[0]}<br />
+                ${item.lines[1]}<br />
+                ${item.lines[2]}
+              </div>
+              <div class="plate-bottom">
+                <span>CELESTIAL VERSE ARCHIVE</span>
+                <span>THE MOORE SIGNAL ARCHIVE LLC • ANGELA N. MOORE</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="entry-caption">${footerHtml}</p>
+        </article>
+      `;
+    }
+
+    function renderAnthology() {
+      const featuredEl = document.getElementById("featuredPoemsList");
+      const remainingEl = document.getElementById("remainingPoemsList");
+      const drawerEl = document.getElementById("morePoemsDrawer");
+      const summaryEl = document.getElementById("morePoemsSummary");
+
+      const filtered = activeCategory === "all"
+        ? MASTER_ANTHOLOGY
+        : MASTER_ANTHOLOGY.filter(item => item.category === activeCategory);
+
+      const featuredItems = filtered.slice(0, VISIBLE_LIMIT);
+      const remainingItems = filtered.slice(VISIBLE_LIMIT);
+
+      featuredEl.innerHTML = featuredItems.map(buildPoemCard).join("");
+
+      if (remainingItems.length > 0) {
+        drawerEl.style.display = "block";
+        summaryEl.textContent = `From Sirius to the Sun™ — Extended Series (${remainingItems.length} More Poems) ▾`;
+        remainingEl.innerHTML = remainingItems.map(buildPoemCard).join("");
+      } else {
+        drawerEl.style.display = "none";
+      }
+    }
+
+    function setFilter(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      renderAnthology();
+    }
+
+    renderAnthology();
+  </script>
+</body>
+</html>
