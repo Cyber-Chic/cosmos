@@ -355,9 +355,11 @@
     <section class="programme" aria-label="About This Anthology">
       <span class="programme-label">Curatorial Note</span>
       <p>
-        Named after founder Angela N. Moore’s 2021 poem <a href="https://literaryyard.com" target="_blank" rel="noopener"><em>“From Sirius to The Sun”</em></a> in <em>The Literary Yard</em>, this complete archive brings together every original haiku from <a href="https://github.io"><em>From Sirius to the Sun™</em></a>—spanning citizen-science sky observations, exoplanet transits, and archival NASA Astronomy Picture of the Day (APOD) glimpses.
+        Conceived by studio founder Angela N. Moore, <a href="https://cyber-chic.github.io/cosmos/universe"><em>From Sirius to the Sun™</em></a> is an interactive 3D starfield and anthology series inspired by her poem of the same name originally published in <a href="https://literaryyard.com/2021/12/15/your-true-worth-and-other-poems/" target="_blank" rel="noopener"><em>The Literary Yard</em></a>. This quiet archive gathers the complete collection in one place, distilling citizen-science sky data, studied cosmic targets, and awe-inspiring celestial glimpses into verse.
       </p>
     </section>
+
+
 
     <!-- Category Filter Pills -->
     <div class="filter-bar" id="filterBar">
@@ -402,7 +404,7 @@
       {
         id: "VIS-002",
         category: "apod",
-        editionLabel: "Digital Edition",
+        editionLabel: "Digital Studio Edition",
         sourceUrl: "https://nasa.gov",
         lines: [
           "Silent spiral arms,",
@@ -413,7 +415,7 @@
       {
         id: "VIS-001",
         category: "target",
-        editionLabel: "Digital Edition",
+        editionLabel: "Digital Studio Edition",
         sourceUrl: "https://wikipedia.org",
         lines: [
           "Scorching frozen skies!",
@@ -424,7 +426,7 @@
       {
         id: "COIN-005",
         category: "zooniverse",
-        editionLabel: "Coin & Spacebound Edition",
+        editionLabel: "Spacebound Print Edition",
         editionUrl: "https://github.io",
         sourceUrl: "https://zooniverse.org",
         lines: [
@@ -436,7 +438,7 @@
       {
         id: "COIN-004",
         category: "target",
-        editionLabel: "Coin & Spacebound Edition",
+        editionLabel: "Spacebound Print Edition",
         editionUrl: "https://github.io",
         sourceUrl: "https://wikipedia.org",
         lines: [
@@ -448,7 +450,7 @@
       {
         id: "COIN-003",
         category: "target",
-        editionLabel: "Coin & Spacebound Edition",
+        editionLabel: "Spacebound Print Edition",
         editionUrl: "https://github.io",
         sourceUrl: "https://wikipedia.org",
         lines: [
@@ -460,7 +462,7 @@
       {
         id: "COIN-002",
         category: "target",
-        editionLabel: "Coin & Spacebound Edition",
+        editionLabel: "Spacebound Print Edition",
         editionUrl: "https://github.io",
         sourceUrl: "https://wikipedia.org",
         lines: [
@@ -472,7 +474,7 @@
       {
         id: "COIN-001",
         category: "zooniverse",
-        editionLabel: "Coin & Spacebound Edition",
+        editionLabel: "Spacebound Print Edition",
         editionUrl: "https://github.io",
         sourceUrl: "https://zooniverse.org",
         lines: [
@@ -482,6 +484,7 @@
         ]
       }
     ];
+
     let activeCategory = "all";
 
     function buildCosmicSvg() {
@@ -504,26 +507,14 @@
     }
 
     function buildPoemCard(item) {
-      let categoryLinkHtml = "";
-      if (item.category === "apod") {
-        categoryLinkHtml = `Inspired by an <a href="${item.sourceUrl}" target="_blank" rel="noopener">APOD <span class="nowrap">glimpse ↗</span></a> of celestial phenomena`;
-      } else if (item.category === "target") {
-        categoryLinkHtml = `Inspired by <a href="${item.sourceUrl}" target="_blank" rel="noopener">Cosmic <span class="nowrap">Targets ↗</span></a> and celestial phenomena`;
-      } else {
-        categoryLinkHtml = `Inspired by <a href="${item.sourceUrl}" target="_blank" rel="noopener">Cosmic Sky <span class="nowrap">Data ↗</span></a> and celestial phenomena`;
-      }
-
       let footerHtml = "";
       if (item.category === "apod") {
         footerHtml = `Inspired by a <a href="${item.sourceUrl}" target="_blank" rel="noopener">Celestial <span class="nowrap">Glimpse ↗</span></a> of phenomena explored in <a href="${STUDIO_ARCHIVE_URL}" target="_blank" rel="noopener">The Moore Signal <span class="nowrap">Archive ↗</span></a>.`;
       } else if (item.category === "target") {
-        footerHtml = `Inspired by <a href="${item.sourceUrl}" target="_blank" rel="noopener">Cosmic <span class="nowrap">Targets ↗</span></a> and observations in <a href="${STUDIO_ARCHIVE_URL}" target="_blank" rel="noopener">The Moore Signal <span class="nowrap">Archive ↗</span></a>.`;
+        footerHtml = `Inspired by <a href="${item.sourceUrl}" target="_blank" rel="noopener">Cosmic <span class="nowrap">Subjects ↗</span></a> and observations in <a href="${STUDIO_ARCHIVE_URL}" target="_blank" rel="noopener">The Moore Signal <span class="nowrap">Archive ↗</span></a>.`;
       } else {
         footerHtml = `Inspired by <a href="${item.sourceUrl}" target="_blank" rel="noopener">Skywatch <span class="nowrap">Data ↗</span></a> logged in <a href="${STUDIO_ARCHIVE_URL}" target="_blank" rel="noopener">The Moore Signal <span class="nowrap">Archive ↗</span></a>.`;
       }
-
-
-
 
       const badgeHtml = item.editionUrl
         ? `<a href="${item.editionUrl}" class="edition-badge">${item.editionLabel} ↗</a>`
@@ -534,7 +525,7 @@
           <div class="entry-header">
             <div>
               <strong>${item.id} &bull; From <a href="${SIRIUS_UNIVERSE_URL}">From Sirius to the <span class="nowrap">Sun™ ↗</span></a></strong>
-              <span style="color: var(--text-muted); font-size: 0.85rem;">(Randomized Starfield &amp; Anthology)</span>
+              <span style="color: var(--text-muted); font-size: 0.85rem;">(Interactive Starfield &amp; Anthology)</span>
             </div>
             ${badgeHtml}
           </div>
@@ -562,6 +553,7 @@
         </article>
       `;
     }
+
 
     function renderAnthology() {
       const featuredEl = document.getElementById("featuredPoemsList");
