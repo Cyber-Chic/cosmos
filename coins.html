@@ -338,6 +338,47 @@
       .programme, .plate { padding: 1.35rem 1.1rem; }
       .broadside-top { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
     }
+        /* Mobile-Only Polish (Desktop stays 100% untouched) */
+    @media (max-width: 560px) {
+      body {
+        padding: 1.5rem 0.95rem 3.5rem;
+      }
+
+      header {
+        padding: 1.5rem 0 1.75rem;
+      }
+
+      .programme,
+      .plate {
+        padding: 1.25rem 1rem;
+      }
+
+      .plate-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.45rem;
+      }
+
+      .cosmic-broadside-inner {
+        padding: 1.25rem 1rem 1.1rem;
+      }
+
+      .broadside-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+      }
+
+      .broadside-poem {
+        font-size: 1.12rem;
+      }
+
+      .broadside-bottom {
+        font-size: 0.6rem;
+        line-height: 1.5;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -359,7 +400,7 @@
       <span class="programme-label">Finder’s Guide</span>
       <ul class="highlight-list">
         <li><strong>Earthbound Coins:</strong> Match your ID below to read the full verse in our <a href="https://cyber-chic.github.io/cosmos/anthology">Complete Anthology</a>.</li>
-        <li><strong>Companion Prints:</strong> Tap any plate below to inspect the physical coin alongside its <a href="https://www.clubforfuture.org/postcards" rel="noopener">spacebound print</a>.</li>
+        <li><strong>Companion Prints:</strong> Tap any coin title below to inspect the physical token alongside its <a href="https://www.clubforfuture.org/postcards" rel="noopener">spacebound print</a>.</li>
       </ul>
       <a href="https://coord.info/TBB2WKZ" rel="noopener" class="btn-gold">Log Find (TBB2WKZ) ↗</a>
       <details>
