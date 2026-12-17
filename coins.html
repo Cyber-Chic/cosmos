@@ -334,11 +334,7 @@
       line-height: 1.75;
     }
 
-    @media (max-width: 560px) {
-      .programme, .plate { padding: 1.35rem 1.1rem; }
-      .broadside-top { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
-    }
-        /* Mobile-Only Polish (Desktop stays 100% untouched) */
+    /* Mobile-Only Polish (Desktop stays 100% untouched) */
     @media (max-width: 560px) {
       body {
         padding: 1.5rem 0.95rem 3.5rem;
@@ -357,6 +353,16 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 0.45rem;
+      }
+
+      /* Separates the two metadata links cleanly on mobile so they never look merged */
+      .plate-meta li {
+        line-height: 1.9;
+      }
+
+      .plate-meta a {
+        display: inline-block;
+        margin-right: 0.25rem;
       }
 
       .cosmic-broadside-inner {
@@ -378,8 +384,8 @@
         line-height: 1.5;
       }
     }
-
   </style>
+
 </head>
 <body>
   <div class="container">
