@@ -334,6 +334,21 @@
       line-height: 1.75;
     }
 
+        /* Keep dropdown coin titles crisp ivory-white to match the main cards */
+    .drawer-content h3 a {
+      color: var(--text-main);
+    }
+
+    /* Even, balanced line wrapping across the whole page (matching the dropdown) */
+    h1, h2, h3, .subtitle {
+      text-wrap: balance;
+    }
+
+    p, li, figcaption {
+      text-wrap: pretty;
+    }
+
+
     /* Mobile-Only Polish (Desktop stays 100% untouched) */
     @media (max-width: 560px) {
       body {
@@ -491,19 +506,19 @@
         const extendedList = document.getElementById("extendedCoinsList");
         const extendedSummary = document.getElementById("extendedCoinsSummary");
 
-        function buildCoinHTML(coin, extraMargin) {
+         function buildCoinHTML(coin, extraMargin) {
           const marginAttr = extraMargin ? ' style="margin-bottom: 1.75rem;"' : "";
           return `
             <article class="plate"${marginAttr}>
               <div class="plate-header">
-                <h3><a href="${coin.coinUrl}" rel="noopener">${coin.id} — Zenith Signal <span class="nowrap">Specimen ↗</span></a></h3>
-                <a href="https://www.clubforfuture.org/postcards" rel="noopener" class="status-pill">Spacebound Print ↗</a>
+                <h3><a href="${coin.coinUrl}" rel="noopener">${coin.id} — Zenith Signal <span class="nowrap">Specimen &rarr;</span></a></h3>
+                <a href="https://clubforfuture.org" rel="noopener" class="status-pill">Spacebound Print &rarr;</a>
               </div>
               <ul class="plate-meta">
-                <li><strong>Verse Inspired By:</strong> <a href="${coin.programUrl}" rel="noopener">${coin.programName} Observation ↗</a> &middot; <a href="${coin.targetUrl}" rel="noopener" class="nowrap">Cosmic Subject Profile ↗</a></li>
+                <li><strong>Verse Inspired By:</strong> <a href="${coin.programUrl}" rel="noopener">${coin.programName} Observation &rarr;</a> &middot; <a href="${coin.targetUrl}" rel="noopener" class="nowrap">Cosmic Subject Profile &rarr;</a></li>
               </ul>
               <figure>
-                <a href="https://cyber-chic.github.io/cosmos/universe" class="frame-link">
+                <a href="https://github.io" class="frame-link">
                   <div class="cosmic-broadside">
                     <div class="cosmic-broadside-inner">
                       <div class="broadside-top">
@@ -518,7 +533,7 @@
                       <div class="broadside-bottom">THE MOORE SIGNAL ARCHIVE LLC • ANGELA N. MOORE</div>
                     </div>
                   </div>
-                  <span class="tap-cue">↗ Tap Cosmic Plate to Experience the Interactive 3D Starfield</span>
+                  <span class="tap-cue">&rarr; Tap Cosmic Plate to Experience the Interactive 3D Starfield</span>
                 </a>
               </figure>
             </article>
