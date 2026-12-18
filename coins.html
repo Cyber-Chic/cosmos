@@ -25,22 +25,31 @@
 
     body {
       background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 18% 6%, rgba(239, 68, 68, 0.10) 0%, transparent 42%),
-        radial-gradient(circle at 82% 16%, rgba(251, 191, 36, 0.11) 0%, transparent 46%),
-        radial-gradient(1px 1px at 70px 60px, rgba(255, 255, 255, 0.48) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 310px 110px, rgba(252, 211, 77, 0.58) 50%, transparent 100%),
-        radial-gradient(1px 1px at 140px 210px, rgba(255, 255, 255, 0.38) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 380px 260px, rgba(230, 198, 135, 0.48) 50%, transparent 100%),
-        radial-gradient(1px 1px at 95px 360px, rgba(252, 211, 77, 0.42) 50%, transparent 100%),
-        radial-gradient(1px 1px at 420px 410px, rgba(255, 255, 255, 0.40) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 220px 470px, rgba(230, 198, 135, 0.45) 50%, transparent 100%);
-      background-size: 100% 100%, 100% 100%, 480px 520px, 480px 520px, 480px 520px, 480px 520px, 480px 520px, 480px 520px, 480px 520px;
-      background-attachment: scroll;
       color: var(--text-main);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      padding: 2.25rem 1.25rem 5rem;
     }
 
-    .container { max-width: 840px; margin: 0 auto; }
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
 
     header {
       text-align: center;
@@ -413,6 +422,7 @@
 
 </head>
 <body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
   <div class="container">
     <header>
       <div class="eyebrow">Numismatic &amp; Earthbound Registry</div>
@@ -592,5 +602,45 @@
       <p class="disclaimer">Independent data art and literary press utilizing open public domain assets.</p>
     </footer>
   </div>
+  <script>
+    (function initGentleStars() {
+      const canvas = document.getElementById("starfield");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let w, h, stars = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        stars = Array.from({ length: 48 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.35 + 0.35,
+          alpha: Math.random() * 0.55 + 0.2,
+          speed: Math.random() * 0.14 + 0.04,
+          gold: Math.random() > 0.65
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const s of stars) {
+          s.y -= s.speed;
+          if (s.y < -4) { s.y = h + 4; s.x = Math.random() * w; }
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.gold
+            ? `rgba(252, 211, 77, ${s.alpha})`
+            : `rgba(248, 250, 252, ${s.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      draw();
+    })();
+  </script>
 </body>
 </html>
