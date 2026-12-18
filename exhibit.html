@@ -371,19 +371,21 @@
         margin: 0 auto;
       }
 
-      nav a {
-        text-align: center;
-        padding: 0.52rem 0.65rem;
-        font-size: 0.7rem;
+      /* Consistent 2-top / 3-bottom pill pyramid across all mobile pages */
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.45rem;
+        max-width: 330px;
+        margin: 0 auto;
       }
 
-      /* Centers the 5th navigation pill cleanly across the bottom row */
-      nav a:last-child:nth-child(odd) {
-        grid-column: span 2;
-        max-width: 180px;
-        justify-self: center;
-        width: 100%;
+      nav a {
+        padding: 0.42rem 0.78rem;
+        font-size: 0.68rem;
       }
+
 
       .programme,
       .plate {
