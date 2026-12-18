@@ -10,7 +10,7 @@
   <style>
     :root {
       --bg: #06080d;
-      --surface: rgba(14, 18, 28, 0.85);
+      --surface: #0e121c;
       --border: rgba(230, 198, 135, 0.24);
       --border-subtle: rgba(148, 163, 184, 0.16);
       --text-main: #f8fafc;
@@ -328,6 +328,16 @@
       body {
         padding: 1.4rem 0.9rem 3.5rem;
       }
+
+            .subtitle {
+        font-size: 1.12rem;
+        line-height: 1.5;
+        max-width: 320px;
+        margin-left: auto;
+        margin-right: auto;
+        text-wrap: balance;
+      }
+
 
       header {
         padding: 1.35rem 0 1.65rem;
@@ -749,12 +759,15 @@
       function resize() {
         w = canvas.width = window.innerWidth;
         h = canvas.height = window.innerHeight;
-        stars = Array.from({ length: 48 }, () => ({
+        const isMobile = w <= 560;
+        const count = isMobile ? 22 : 48;
+
+        stars = Array.from({ length: count }, () => ({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: Math.random() * 1.35 + 0.35,
-          alpha: Math.random() * 0.55 + 0.2,
-          speed: Math.random() * 0.14 + 0.04,
+          r: isMobile ? (Math.random() * 1.0 + 0.3) : (Math.random() * 1.35 + 0.35),
+          alpha: isMobile ? (Math.random() * 0.2 + 0.12) : (Math.random() * 0.55 + 0.2),
+          speed: isMobile ? (Math.random() * 0.08 + 0.02) : (Math.random() * 0.14 + 0.04),
           gold: Math.random() > 0.65
         }));
       }
