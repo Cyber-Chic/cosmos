@@ -461,38 +461,32 @@
         {
           title: "Exoplanet TrES-3 b",
           titleUrl: "https://youreyesinspace.com/exoplanets/tres-3-b",
-          programName: "Citizen Science",
+          programName: "AAVSO Exoplanet Watch",
           programUrl: "https://archive.aavso.org/exoplanet-watch-pr/",
-          obsLabel: "Cosmic Subject Profile",
-          obsUrl: "https://www.zooniverse.org/groups/2959875?start_date=2026-08-16",
           image: "images.css/deep-space-capture-silver-exoplanet.jpg",
           alt: "TrES-3 b Visualizer Capture",
           quote: "“Spinning at top speeds....”",
-          caption: "Digital capture queued for physical postcard printing and spaceflight."
+          caption: "Digital capture queued for physical postcard printing and Blue Origin spaceflight."
         },
         {
           title: "Exoplanet WASP-12 b",
           titleUrl: "https://youreyesinspace.com/exoplanets/wasp-12-b",
-          programName: "Citizen Science",
+          programName: "AAVSO Exoplanet Watch",
           programUrl: "https://archive.aavso.org/exoplanet-watch-pr/",
-          obsLabel: "Cosmic Subject Profile",
-          obsUrl: "https://www.zooniverse.org/groups/2959875?start_date=2026-08-16",
           image: "images.css/deep-space-capture.jpg",
           alt: "WASP-12 b Visualizer Capture",
           quote: "“Raging hot flames reign....”",
-          caption: "Digital capture queued for physical postcard printing and spaceflight."
+          caption: "Digital capture queued for physical postcard printing and Blue Origin spaceflight."
         },
         {
           title: "Daily Minor Planet",
           titleUrl: "https://www.zooniverse.org/projects/fulsdavid/the-daily-minor-planet/talk/subjects/105418882",
-          programName: "Citizen Science",
+          programName: "Zooniverse Sky Survey",
           programUrl: "https://www.zooniverse.org/projects/fulsdavid/the-daily-minor-planet/about/research",
-          obsLabel: "Cosmic Subject Profile",
-          obsUrl: "https://www.zooniverse.org/groups/2959875?start_date=2026-08-16",
           image: "images.css/deep-space-crazy-light.jpg",
           alt: "Daily Minor Planet Visualizer Capture",
           quote: "“Crazy light flashes....”",
-          caption: "Digital capture queued for physical postcard printing and spaceflight."
+          caption: "Digital capture queued for physical postcard printing and Blue Origin spaceflight."
         }
       ];
 
@@ -507,11 +501,10 @@
             <article class="plate">
               <div class="plate-header">
                 <h3><a href="${item.titleUrl}" rel="noopener">${item.title}</a></h3>
-                <a href="https://www.clubforfuture.org/postcards" rel="noopener" class="status-pill">Spacebound Edition ↗</a>
+                <a href="https://clubforfuture.org" rel="noopener" class="status-pill">Spacebound Edition ↗</a>
               </div>
               <ul class="plate-meta">
-                <li><strong>Anthology:</strong> <a href="https://cyber-chic.github.io/cosmos/universe"><em>From Sirius to the Sun™</em> (Complete Verse Archive) ↗</a></li>
-                <li><strong>Verse Inspired By:</strong> <a href="${item.programUrl}" rel="noopener">${item.programName} ↗</a> &middot; <a href="${item.obsUrl}" rel="noopener" class="nowrap">${item.obsLabel} ↗</a></li>
+                <li><strong>Verse Inspired By:</strong> <a href="${item.programUrl}" rel="noopener">${item.programName} ↗</a> &middot; <a href="https://github.io">Complete Anthology ↗</a></li>
               </ul>
               <figure>
                 <a href="https://cyber-chic.github.io/cosmos/universe" class="frame-link">
@@ -535,10 +528,11 @@
 
         if (olderCards.length > 0) {
           archivedDrawer.style.display = "block";
-          archivedSummary.textContent = `View Earlier Spacebound Editions (${olderCards.length} Archived) ▾`;
+          archivedSummary.textContent = `Earlier Spacebound Editions (${olderCards.length} Archived) ▾`;
           archivedList.innerHTML = olderCards.map(buildPostcardHTML).join("");
         }
       })();
+
     </script>
     <!-- PART IV // CITIZEN-SCIENCE MILESTONE PLATES -->
     <section>
