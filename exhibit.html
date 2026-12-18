@@ -311,14 +311,80 @@
 
     @media (max-width: 820px) { .grid-two { grid-template-columns: 1fr; } }
 
+        /* Mobile-Only Polish (Desktop stays 100% untouched) */
     @media (max-width: 560px) {
-      body { padding: 1.5rem 0.95rem 3.5rem; }
-      header { padding: 1.5rem 0 1.75rem; }
-      .programme, .plate { padding: 1.25rem 1rem; }
-      .plate-header { flex-direction: column; align-items: flex-start; gap: 0.45rem; }
-      .plate-meta li { line-height: 1.9; }
-      .plate-meta a { display: inline-block; margin-right: 0.25rem; }
+      body {
+        padding: 1.4rem 0.9rem 3.5rem;
+      }
+
+      header {
+        padding: 1.35rem 0 1.65rem;
+      }
+
+      /* Symmetrical 2-column pill navigation on phones */
+      nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+        max-width: 340px;
+        margin: 0 auto;
+      }
+
+      nav a {
+        text-align: center;
+        padding: 0.52rem 0.65rem;
+        font-size: 0.7rem;
+      }
+
+      /* Centers the 5th navigation pill cleanly across the bottom row */
+      nav a:last-child:nth-child(odd) {
+        grid-column: span 2;
+        max-width: 180px;
+        justify-self: center;
+        width: 100%;
+      }
+
+      .programme,
+      .plate {
+        padding: 1.25rem 1rem;
+      }
+
+      .section-header {
+        margin: 2.75rem 0 1.25rem;
+      }
+
+      .plate-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.45rem;
+      }
+
+      /* Keeps wrapped metadata links visually distinct on narrow screens */
+      .plate-meta li {
+        line-height: 1.9;
+      }
+
+      .plate-meta a {
+        display: inline-block;
+        margin-right: 0.25rem;
+      }
+
+      .frame {
+        padding: 0.45rem;
+      }
+
+      .tap-cue {
+        font-size: 0.66rem;
+        letter-spacing: 0.09em;
+        line-height: 1.5;
+      }
+
+      .milestone-card-inner {
+        padding: 1.15rem 0.95rem;
+        min-height: 225px;
+      }
     }
+
   </style>
 </head>
 <body>
