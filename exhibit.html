@@ -120,11 +120,14 @@
       transition: all 0.2s ease;
     }
 
-    nav a:hover {
+    nav a:hover,
+    nav a.active {
       color: var(--accent-bright);
       border-color: var(--accent-bright);
-      background: rgba(230, 198, 135, 0.14);
+      background: rgba(230, 198, 135, 0.16);
+      box-shadow: 0 0 14px rgba(252, 211, 77, 0.16);
     }
+
 
     .programme {
       margin: 2.5rem 0;
@@ -433,11 +436,11 @@
       <h1>THE MOORE SIGNAL ARCHIVE™</h1>
       <p class="subtitle">Exhibition Spotlight &amp; Spacebound Art Catalogue</p>
       <nav aria-label="Primary">
-        <a href="https://cyber-chic.github.io/cosmos/anthology">Anthology</a>
         <a href="https://cyber-chic.github.io/cosmos/universe">3D Cosmos</a>
+        <a href="https://cyber-chic.github.io/cosmos/anthology">Anthology</a>
         <a href="https://cyber-chic.github.io/cosmos/coins">Coin Ledger</a>
+        <a href="https://cyber-chic.github.io/cosmos/exhibit" class="active" aria-current="page">Exhibition</a>
         <a href="https://cyber-chic.github.io/themoorearchive/drops">Drops</a>
-        <a href="https://bio.site/mooresignal">Studio</a>
       </nav>
     </header>
     <section class="programme" aria-label="Exhibition Overview">
