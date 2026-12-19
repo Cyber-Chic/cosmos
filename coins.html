@@ -365,6 +365,35 @@
     }
 
 
+    /* Studio Pill Kicker (Matches Space-Bound & Artifacts) */
+    .studio-kicker {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 0.24rem 0.75rem;
+      border: 1px solid rgba(230, 198, 135, 0.22);
+      border-radius: 999px;
+      background: rgba(230, 198, 135, 0.05);
+      margin-bottom: 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    .studio-kicker:hover {
+      color: var(--accent-bright);
+      border-color: var(--accent-bright);
+      background: rgba(230, 198, 135, 0.14);
+    }
+
+    @media (min-width: 561px) {
+      .mobile-break {
+        display: none;
+      }
+    }
+
     /* Mobile-Only Polish (Desktop stays 100% untouched) */
     @media (max-width: 560px) {
       body {
@@ -375,7 +404,20 @@
         padding: 1.5rem 0 1.75rem;
       }
 
-            .subtitle {
+      .eyebrow {
+        text-wrap: normal;
+        line-height: 1.55;
+      }
+
+      .eyebrow-dot {
+        display: none;
+      }
+
+      .mobile-break {
+        display: inline;
+      }
+
+      .subtitle {
         font-size: 1.12rem;
         line-height: 1.5;
         max-width: 320px;
@@ -384,6 +426,15 @@
         text-wrap: balance;
       }
 
+      /* Matches 2-top / 3-bottom pill pyramid across all pages */
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+        max-width: 360px;
+        margin: 0 auto;
+      }
 
       .programme,
       .plate {
@@ -406,6 +457,7 @@
         margin-right: 0.25rem;
       }
 
+      /* Preserves your Coin Broadside mobile layout */
       .cosmic-broadside-inner {
         padding: 1.25rem 1rem 1.1rem;
       }
@@ -420,11 +472,10 @@
         font-size: 1.12rem;
       }
 
-            /* Clean up clunky mobile emoji arrows inside tight metadata links */
+      /* Clean up clunky mobile emoji arrows inside tight metadata links */
       .plate-meta a::after {
         content: "";
       }
-
 
       .broadside-bottom {
         font-size: 0.6rem;
@@ -432,15 +483,15 @@
       }
     }
   </style>
-
 </head>
 <body>
   <canvas id="starfield" aria-hidden="true"></canvas>
   <div class="container">
     <header>
-      <div class="eyebrow">Numismatic &amp; Earthbound Registry</div>
-      <h1>THE MOORE SIGNAL ARCHIVE™</h1>
-      <p class="subtitle">Physical Artifacts &amp; Celestial Verse</p>
+      <a href="https://bio.site/mooresignal" rel="noopener noreferrer" class="studio-kicker">The Moore Signal Archive™ ↗</a>
+      <div class="eyebrow">Track the Network<span class="eyebrow-dot"> &bull; </span><br class="mobile-break" />Official Releases</div>
+      <h1 style="letter-spacing: 0.14em;">EARTHBOUND</h1>
+      <p class="subtitle">Hand-Inked Coins &amp; Celestial Verse</p>
       <nav aria-label="Primary">
         <a href="https://cyber-chic.github.io/cosmos/universe">3D Cosmos</a>
         <a href="https://cyber-chic.github.io/cosmos/anthology">Anthology</a>
