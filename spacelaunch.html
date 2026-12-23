@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosmic Light Beamer — Meditative Edition</title>
+  <style>
+    :root {
+      --bg: #070913;
+      --card: rgba(17, 22, 40, 0.85);
+      --accent: #7dd3fc;
+      --glow-rgb: 125, 211, 252;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #131936 0%, var(--bg) 75%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* Soft, breathing nebula glow instead of harsh white flash */
+    #nebulaGlow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 999;
+      background: radial-gradient(circle at center, 
+        rgba(var(--glow-rgb), 0.95) 0%, 
+        rgba(var(--glow-rgb), 0.55) 45%, 
+        rgba(var(--glow-rgb), 0.15) 100%);
+      transition: opacity 0.18s ease-in-out;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+      position: relative;
+      z-index: 1;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      text-align: center;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+    }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .tab {
+      flex: 1;
+      padding: 11px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+      border-radius: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .tab.active {
+      background: rgba(var(--glow-rgb), 0.2);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .upload-box {
+      border: 1.5px dashed rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 14px;
+      background: rgba(255,255,255,0.02);
+      transition: 0.2s;
+    }
+    .upload-box:hover { border-color: var(--accent); }
+    input[type="file"] { display: none; }
+
+    .preview-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 12px 0;
+    }
+    canvas {
+      width: 132px;
+      height: 132px;
+      image-rendering: pixelated;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: #070913;
+    }
+
+    textarea {
+      width: 100%;
+      height: 105px;
+      background: rgba(7, 9, 19, 0.7);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      color: var(--text);
+      padding: 12px;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      resize: vertical;
+      font-family: inherit;
+    }
+    textarea:focus { outline: none; border-color: var(--accent); }
+
+    /* Calming Glow Color Picker */
+    .color-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .swatches {
+      display: flex;
+      gap: 10px;
+    }
+    .swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.2s;
+    }
+    .swatch.active {
+      border-color: #fff;
+      transform: scale(1.15);
+    }
+
+    .morse-box {
+      background: rgba(7, 9, 19, 0.7);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      max-height: 70px;
+      overflow-y: auto;
+      word-break: break-all;
+      margin: 12px 0;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .slider-group {
+      margin: 12px 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .btn-main {
+      width: 100%;
+      padding: 15px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(var(--glow-rgb), 0.9), rgba(167, 139, 250, 0.9));
+      color: #070913;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: opacity 0.2s;
+    }
+    .btn-stop {
+      background: rgba(244, 63, 94, 0.85);
+      color: #fff;
+      display: none;
+    }
+    #status {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      min-height: 18px;
+    }
+    .privacy-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="nebulaGlow"></div>
+
+  <div class="container">
+    <h1>🌌 Cosmic Light Beamer</h1>
+    <div class="subtitle">Gentle light pulses carrying your art into space</div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('photo')">📸 Photo</button>
+      <button class="tab" onclick="switchTab('poem')">📜 Poem</button>
+    </div>
+
+    <!-- PHOTO PANEL -->
+    <div id="photoPanel" class="panel active">
+      <label class="upload-box">
+        <div>✨ Choose a photo from your device</div>
+        <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">Shrunk locally into a 12×12 light grid</div>
+        <input type="file" id="imageInput" accept="image/*">
+      </label>
+
+      <div class="preview-wrap">
+        <canvas id="previewCanvas" width="12" height="12"></canvas>
+      </div>
+
+      <div class="slider-group">
+        <label><span>Light/Dark Balance</span><span id="threshVal">128</span></label>
+        <input type="range" id="threshold" min="30" max="220" value="128" oninput="processImage()">
+      </div>
+    </div>
+
+    <!-- POEM PANEL -->
+    <div id="poemPanel" class="panel">
+      <textarea id="poemInput" placeholder="Write or paste a poem..." oninput="processPoem()">Hope is the thing with feathers
+That perches in the soul</textarea>
+    </div>
+
+    <!-- CALMING COLOR THEME -->
+    <div class="color-row">
+      <span>Nebula Glow Color:</span>
+      <div class="swatches">
+        <div class="swatch active" style="background:#7dd3fc" onclick="setGlowColor('125, 211, 252', '#7dd3fc', this)" title="Aurora Cyan"></div>
+        <div class="swatch" style="background:#c4b5fd" onclick="setGlowColor('196, 181, 253', '#c4b5fd', this)" title="Calm Lavender"></div>
+        <div class="swatch" style="background:#6ee7b7" onclick="setGlowColor('110, 231, 183', '#6ee7b7', this)" title="Soft Mint"></div>
+        <div class="swatch" style="background:#fcd34d" onclick="setGlowColor('252, 211, 77', '#fcd34d', this)" title="Warm Candlelight"></div>
+      </div>
+    </div>
+
+    <div class="morse-box" id="morseOutput"></div>
+
+    <div class="slider-group">
+      <label><span>Glow Softness / Brightness</span><span id="brightVal">75%</span></label>
+      <input type="range" id="brightness" min="15" max="100" value="75" oninput="document.getElementById('brightVal').innerText = this.value + '%'">
+    </div>
+
+    <div class="slider-group">
+      <label><span>Breathing Pace</span><span id="speedVal">Relaxed (260ms)</span></label>
+      <input type="range" id="speed" min="120" max="450" value="260" oninput="document.getElementById('speedVal').innerText = this.value + 'ms'">
+    </div>
+
+    <button class="btn-main" id="startBtn" onclick="startTransmission()">✨ Begin Gentle Transmission</button>
+    <button class="btn-main btn-stop" id="stopBtn" onclick="stopTransmission()">Pause Transmission</button>
+    <div id="status">Ready when you are</div>
+    <div class="privacy-note">🔒 100% private — runs offline in your browser, zero data collected</div>
+  </div>
+
+  <script>
+    const MORSE_DICT = {
+      'A':'.-','B':'-...','C':'-.-.','D':'-..','E':'.','F':'..-.','G':'--.','H':'....',
+      'I':'..','J':'.---','K':'-.-','L':'.-..','M':'--','N':'-.','O':'---','P':'.--.',
+      'Q':'--.-','R':'.-.','S':'...','T':'-','U':'..-','V':'...-','W':'.--','X':'-..-',
+      'Y':'-.--','Z':'--..','0':'-----','1':'.----','2':'..---','3':'...--','4':'....-',
+      '5':'.....','6':'-....','7':'--...','8':'---..','9':'----.','.':'.-.-.-',',':'--..--',
+      '?':'..--..','!':'-.-.--','-':'-....-','/':'-..-.','@':'.--.-.','(':'-.--.',')':'-.--.-'
+    };
+
+    let currentMode = 'photo';
+    let loadedImg = null;
+    let isTransmitting = false;
+    let currentHex = '#7dd3fc';
+
+    const canvas = document.getElementById('previewCanvas');
+    const ctx = canvas.getContext('2d');
+    const defaultHeart = [
+      "000000000000", "001110011100", "011111111110", "111111111111",
+      "111111111111", "111111111111", "011111111110", "001111111100",
+      "000111111000", "000011110000", "000001100000", "000000000000"
+    ];
+
+    function setGlowColor(rgb, hex, el) {
+      currentHex = hex;
+      document.documentElement.style.setProperty('--glow-rgb', rgb);
+      document.documentElement.style.setProperty('--accent', hex);
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+      if (currentMode === 'photo') loadedImg ? processImage() : loadDefaultHeart();
+    }
+
+     function loadDefaultHeart() {
+      let morse = "";
+      for (let y = 0; y < 12; y++) {
+        for (let x = 0; x < 12; x++) {
+          const bit = defaultHeart[y][x];
+          ctx.fillStyle = bit === '1' ? currentHex : '#070913';
+          ctx.fillRect(x, y, 1, 1);
+          morse += bit === '1' ? '.' : '-';
+        }
+        morse += ' ';
+      }
+      document.getElementById('morseOutput').innerText = morse.trim();
+    }
+
+    function switchTab(mode) {
+      currentMode = mode;
+      document.querySelectorAll('.tab').forEach((t, i) => {
+        t.classList.toggle('active', (mode === 'photo' && i === 0) || (mode === 'poem' && i === 1));
+      });
+      document.getElementById('photoPanel').classList.toggle('active', mode === 'photo');
+      document.getElementById('poemPanel').classList.toggle('active', mode === 'poem');
+      if (mode === 'photo') loadedImg ? processImage() : loadDefaultHeart();
+      else processPoem();
+    }
+
+    document.getElementById('imageInput').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        loadedImg = new Image();
+        loadedImg.onload = processImage;
+        loadedImg.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function processImage() {
+      const thresh = parseInt(document.getElementById('threshold').value);
+      document.getElementById('threshVal').innerText = thresh;
+      if (!loadedImg) return loadDefaultHeart();
+
+      ctx.drawImage(loadedImg, 0, 0, 12, 12);
+      const imgData = ctx.getImageData(0, 0, 12, 12);
+      const pixels = imgData.data;
+      let morse = "";
+
+      const r = parseInt(currentHex.slice(1,3), 16);
+      const g = parseInt(currentHex.slice(3,5), 16);
+      const b = parseInt(currentHex.slice(5,7), 16);
+
+      for (let i = 0; i < pixels.length; i += 4) {
+        const brightness = (pixels[i] + pixels[i+1] + pixels[i+2]) / 3;
+        const isBright = brightness >= thresh;
+
+        pixels[i]   = isBright ? r : 7;
+        pixels[i+1] = isBright ? g : 9;
+        pixels[i+2] = isBright ? b : 19;
+        pixels[i+3] = 255;
+
+        morse += isBright ? '.' : '-';
+        if (((i / 4) + 1) % 12 === 0) morse += ' ';
+      }
+      ctx.putImageData(imgData, 0, 0);
+      document.getElementById('morseOutput').innerText = morse.trim();
+    }
+
+    function processPoem() {
+      const text = document.getElementById('poemInput').value.toUpperCase();
+      const morse = text.split('').map(ch => {
+        if (ch === ' ' || ch === '\n') return '/';
+        return MORSE_DICT[ch] || '';
+      }).filter(Boolean).join(' ');
+      document.getElementById('morseOutput').innerText = morse;
+    }
+
+    function setGlow(on) {
+      const glow = document.getElementById('nebulaGlow');
+      const maxOpacity = document.getElementById('brightness').value / 100;
+      glow.style.opacity = on ? maxOpacity : '0';
+    }
+
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    async function startTransmission() {
+      const code = document.getElementById('morseOutput').innerText;
+      if (!code) return;
+
+      isTransmitting = true;
+      document.getElementById('startBtn').style.display = 'none';
+      document.getElementById('stopBtn').style.display = 'block';
+      const status = document.getElementById('status');
+      const unit = parseInt(document.getElementById('speed').value);
+
+      status.innerText = "🌌 Gently beaming light into the night sky...";
+
+      for (let char of code) {
+        if (!isTransmitting) break;
+        if (char === '.') {
+          setGlow(true);
+          await sleep(unit);
+          setGlow(false);
+          await sleep(unit);
+        } else if (char === '-') {
+          setGlow(true);
+          await sleep(unit * 2.5);
+          setGlow(false);
+          await sleep(unit);
+        } else if (char === ' ') {
+          await sleep(unit * 1.5);
+        } else if (char === '/') {
+          await sleep(unit * 3);
+        }
+      }
+
+      setGlow(false);
+      status.innerText = isTransmitting ? "✨ Complete. Your light is traveling among the stars." : "Paused";
+      stopTransmission();
+    }
+
+    function stopTransmission() {
+      isTransmitting = false;
+      setGlow(false);
+      document.getElementById('startBtn').style.display = 'block';
+      document.getElementById('stopBtn').style.display = 'none';
+    }
+
+    loadDefaultHeart();
+  </script>
+</body>
+</html>
