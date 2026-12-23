@@ -1,9 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cosmic Light Beamer — The Moore Signal Archive™</title>
   <style>
     :root {
       --bg: #04060b;
@@ -12,6 +6,7 @@
       --gold: #e6c687;
       --gold-bright: #fcd34d;
       --glow-rgb: 125, 211, 252;
+      --glow-level: 0.45;
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: rgba(230, 198, 135, 0.26);
@@ -21,9 +16,11 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      /* Soft, stationary Northern Lights & celestial wash */
       background:
-        radial-gradient(circle at 18% 10%, rgba(239, 68, 68, 0.11) 0%, transparent 44%),
-        radial-gradient(circle at 82% 18%, rgba(251, 191, 36, 0.11) 0%, transparent 48%),
+        radial-gradient(ellipse at 22% 14%, rgba(110, 231, 183, 0.10) 0%, transparent 46%),
+        radial-gradient(ellipse at 78% 20%, rgba(167, 139, 250, 0.12) 0%, transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(251, 191, 36, 0.08) 0%, transparent 52%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -36,25 +33,25 @@
       position: relative;
     }
 
-    /* Ultra-calm static starfield (zero motion dizziness) */
+    /* Ultra-muted, stationary background stars (zero motion dizziness) */
     .starfield {
       position: fixed;
       inset: 0;
       pointer-events: none;
       background-image:
-        radial-gradient(1.5px 1.5px at 14% 20%, #fff, transparent),
-        radial-gradient(1px 1px at 30% 72%, #fcd34d, transparent),
-        radial-gradient(1.5px 1.5px at 76% 16%, #7dd3fc, transparent),
-        radial-gradient(1px 1px at 88% 58%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 46% 84%, #e6c687, transparent),
-        radial-gradient(1px 1px at 64% 34%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 12% 80%, #7dd3fc, transparent),
-        radial-gradient(1px 1px at 90% 88%, #fcd34d, transparent);
-      opacity: 0.65;
+        radial-gradient(1.2px 1.2px at 14% 20%, rgba(255,255,255,0.55), transparent),
+        radial-gradient(1px 1px at 30% 72%, rgba(252,211,77,0.45), transparent),
+        radial-gradient(1.2px 1.2px at 76% 16%, rgba(125,211,252,0.5), transparent),
+        radial-gradient(1px 1px at 88% 58%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(1.2px 1.2px at 46% 84%, rgba(230,198,135,0.45), transparent),
+        radial-gradient(1px 1px at 64% 34%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1.2px 1.2px at 12% 80%, rgba(125,211,252,0.45), transparent),
+        radial-gradient(1px 1px at 90% 88%, rgba(252,211,77,0.4), transparent);
+      opacity: 0.6;
       z-index: 0;
     }
 
-    /* Centered Top Pill Navigation */
+    /* Single-Row Desktop Pill Navigation (No Orphans) */
     .top-nav {
       display: flex;
       flex-wrap: wrap;
@@ -63,7 +60,7 @@
       margin-bottom: 20px;
       position: relative;
       z-index: 1;
-      max-width: 520px;
+      max-width: 680px;
     }
 
     .top-nav a {
@@ -109,29 +106,25 @@
       overflow: hidden;
     }
 
-    /* Contained, Gentle Aurora Halo Inside the Card (Replaces Full-Screen Flash) */
     #nebulaGlow {
       position: absolute;
-      top: -40px;
+      top: -30px;
       left: 50%;
       transform: translateX(-50%);
-      width: 340px;
-      height: 260px;
+      width: 360px;
+      height: 280px;
       border-radius: 50%;
       pointer-events: none;
       opacity: 0;
       z-index: 0;
       background: radial-gradient(circle,
-        rgba(var(--glow-rgb), 0.55) 0%,
-        rgba(var(--glow-rgb), 0.18) 50%,
-        transparent 75%);
-      transition: opacity 0.36s ease-in-out;
+        rgba(var(--glow-rgb), 0.75) 0%,
+        rgba(var(--glow-rgb), 0.28) 52%,
+        transparent 76%);
+      transition: opacity 0.34s ease-in-out;
     }
 
-    .card-inner {
-      position: relative;
-      z-index: 1;
-    }
+    .card-inner { position: relative; z-index: 1; }
 
     .eyebrow {
       display: block;
@@ -202,7 +195,6 @@
     .panel { display: none; }
     .panel.active { display: block; }
 
-    /* Orbital Emitter Beacon */
     .preview-wrap {
       display: flex;
       flex-direction: column;
@@ -213,15 +205,15 @@
     .orbital-ring {
       padding: 14px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(var(--glow-rgb), 0.12) 0%, rgba(4, 6, 11, 0.8) 72%);
-      border: 1px solid rgba(var(--glow-rgb), 0.35);
-      box-shadow: 0 0 24px rgba(var(--glow-rgb), 0.12);
-      transition: box-shadow 0.36s ease-in-out, border-color 0.36s ease-in-out, transform 0.36s ease-in-out;
+      background: radial-gradient(circle, rgba(var(--glow-rgb), 0.14) 0%, rgba(4, 6, 11, 0.8) 72%);
+      border: 1px solid rgba(var(--glow-rgb), 0.4);
+      box-shadow: 0 0 calc(32px * var(--glow-level)) rgba(var(--glow-rgb), calc(0.45 * var(--glow-level)));
+      transition: box-shadow 0.34s ease-in-out, border-color 0.34s ease-in-out, transform 0.34s ease-in-out;
     }
 
     .orbital-ring.beaming {
       border-color: rgba(var(--glow-rgb), 0.95);
-      box-shadow: 0 0 38px rgba(var(--glow-rgb), 0.65), inset 0 0 20px rgba(var(--glow-rgb), 0.35);
+      box-shadow: 0 0 calc(56px * var(--glow-level)) rgba(var(--glow-rgb), calc(0.95 * var(--glow-level))), inset 0 0 22px rgba(var(--glow-rgb), 0.4);
       transform: scale(1.03);
     }
 
@@ -364,7 +356,6 @@
       min-height: 20px;
     }
 
-    /* Collapsible How It Works & Safety Note */
     details.info-drawer {
       margin-top: 16px;
       background: rgba(4, 6, 11, 0.55);
@@ -392,12 +383,9 @@
       color: #94a3b8;
     }
 
-
-
-
-
     .drawer-body p { margin-top: 10px; }
     .drawer-body strong { color: #e2e8f0; }
+    .drawer-body a { color: var(--gold-bright); text-decoration: none; border-bottom: 1px dashed rgba(252, 211, 77, 0.45); }
 
     .studio-footer {
       text-align: center;
@@ -412,16 +400,17 @@
 
     .studio-footer strong { color: var(--gold-bright); }
   </style>
+
 </head>
 <body>
 
   <div class="starfield"></div>
 
   <nav class="top-nav" aria-label="Primary">
-    <a href="https://github.io">3D Cosmos</a>
-    <a href="https://github.io">Complete Anthology</a>
-    <a href="https://github.io">Space Exhibition</a>
-    <a href="https://bio.site" class="hub-pill">Studio Hub ↗</a>
+    <a href="https://cyber-chic.github.io/cosmos/universe">3D Cosmos</a>
+    <a href="https://cyber-chic.github.io/cosmos/anthology">Complete Anthology</a>
+    <a href="https://cyber-chic.github.io/cosmos/exhibit">Space Exhibition</a>
+    <a href="https://bio.site/mooresignal" class="hub-pill">Studio Hub ↗</a>
   </nav>
 
   <div class="container">
@@ -474,8 +463,8 @@ Small steps carry quiet light.</textarea>
       <div class="morse-box" id="morseOutput"></div>
 
       <div class="slider-group">
-        <label><span>Ambient Glow Softness</span><span id="brightVal">30%</span></label>
-        <input type="range" id="brightness" min="10" max="45" value="30" oninput="document.getElementById('brightVal').innerText = this.value + '%'">
+        <label><span>Ambient Glow Softness</span><span id="brightVal">45%</span></label>
+        <input type="range" id="brightness" min="10" max="70" value="45" oninput="updateBrightness(this.value)">
       </div>
 
       <div class="slider-group">
@@ -491,12 +480,13 @@ Small steps carry quiet light.</textarea>
       <details class="info-drawer">
         <summary>🔬 How It Works &amp; Safety Note ▾</summary>
         <div class="drawer-body">
-                    <p><strong>How Your Photons Travel to Space:</strong> Every pulse from your screen emits real particles of light (photons) encoded in International Morse Code—carrying either your 144-pixel celestial bitmap or written verse. While Earth's atmosphere scatters and absorbs most ambient light, stray photons aimed toward a window or open night sky escape upward and continue traveling outward through space at the speed of light—a peaceful, symbolic ritual inspired by historic deep-space optical and radio transmissions.</p>
-
-          <p><strong>Comfort &amp; Photosensitivity Notice:</strong> Designed with slow, soft breathing fades rather than rapid strobes. However, if you are sensitive to pulsing light, please keep Ambient Glow Softness low or skip active transmission. Intended for adults, educators, and parent- or guardian-supervised youth.</p>
+          <p><strong>How Your Photons Travel to Space:</strong> Every pulse from your screen emits real particles of light (photons) encoded in International Morse Code—carrying your 144-pixel celestial bitmap or written verse. Clear glass transmits roughly 85–90% of visible light, so photons aimed toward a window (even a closed one) or open night sky escape upward and travel outward through space at the speed of light.</p>
+          <p><strong>Explore Off-Screen Light Physics:</strong> Curious how light beams can physically propel spacecraft? Read our companion pocket guide, <a href="https://cyber-chic.github.io/cosmos/rocket-game" rel="noopener">The 10-Second Space-Only Photon Rocket ↗</a> (available via our Photon Space Lab &amp; Amazon).</p>
+          <p><strong>Comfort &amp; Photosensitivity Notice:</strong> Designed with slow, soft breathing fades rather than rapid strobes. If you are sensitive to pulsing light, keep Ambient Glow Softness low or skip active transmission. Intended for adults, educators, and parent- or guardian-supervised youth.</p>
           <p><strong>100% Private &amp; Offline:</strong> Everything runs locally in your browser. No text, personal data, or uploads are ever collected, stored, or transmitted to any server.</p>
         </div>
       </details>
+
 
       <div class="studio-footer">
         <div><strong>✨ Kindness is Currency</strong> — pass along one quiet act of kindness.</div>
@@ -554,6 +544,12 @@ Small steps carry quiet light.</textarea>
       el.classList.add('active');
       if (currentMode === 'symbol') renderPreset(currentPreset);
     }
+
+    function updateBrightness(val) {
+      document.getElementById('brightVal').innerText = val + '%';
+      document.documentElement.style.setProperty('--glow-level', val / 100);
+    }
+
 
     function selectPreset(name, el) {
       currentPreset = name;
