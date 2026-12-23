@@ -6,15 +6,15 @@
   <title>Cosmic Light Beamer — The Moore Signal Archive™</title>
   <style>
     :root {
-      --bg: #05070f;
-      --card: rgba(13, 17, 33, 0.82);
+      --bg: #04060b;
+      --card: rgba(13, 17, 30, 0.86);
       --accent: #7dd3fc;
-      --gold: #ffd166;
-      --pink: #ff79c6;
+      --gold: #e6c687;
+      --gold-bright: #fcd34d;
       --glow-rgb: 125, 211, 252;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.1);
+      --border: rgba(230, 198, 135, 0.26);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -22,68 +22,113 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(ellipse at 20% 15%, rgba(167, 139, 250, 0.14) 0%, transparent 45%),
-        radial-gradient(ellipse at 80% 85%, rgba(125, 211, 252, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 18% 10%, rgba(239, 68, 68, 0.11) 0%, transparent 44%),
+        radial-gradient(circle at 82% 18%, rgba(251, 191, 36, 0.11) 0%, transparent 48%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
-      padding: 24px 16px;
+      justify-content: center;
+      padding: 28px 16px 48px;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Ambient Twinkling Starfield */
+    /* Ultra-calm static starfield (zero motion dizziness) */
     .starfield {
       position: fixed;
       inset: 0;
       pointer-events: none;
       background-image:
-        radial-gradient(1.5px 1.5px at 15% 22%, #fff, transparent),
-        radial-gradient(1px 1px at 32% 68%, #ffd166, transparent),
-        radial-gradient(1.5px 1.5px at 74% 18%, #7dd3fc, transparent),
-        radial-gradient(1px 1px at 86% 54%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 48% 82%, #ff79c6, transparent),
-        radial-gradient(1px 1px at 62% 36%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 10% 78%, #7dd3fc, transparent),
-        radial-gradient(1px 1px at 91% 88%, #ffd166, transparent);
-      opacity: 0.75;
-      animation: drift 14s ease-in-out infinite alternate;
+        radial-gradient(1.5px 1.5px at 14% 20%, #fff, transparent),
+        radial-gradient(1px 1px at 30% 72%, #fcd34d, transparent),
+        radial-gradient(1.5px 1.5px at 76% 16%, #7dd3fc, transparent),
+        radial-gradient(1px 1px at 88% 58%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 46% 84%, #e6c687, transparent),
+        radial-gradient(1px 1px at 64% 34%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 12% 80%, #7dd3fc, transparent),
+        radial-gradient(1px 1px at 90% 88%, #fcd34d, transparent);
+      opacity: 0.65;
       z-index: 0;
     }
 
-    @keyframes drift {
-      0% { transform: scale(1) translateY(0px); opacity: 0.65; }
-      100% { transform: scale(1.03) translateY(-6px); opacity: 0.9; }
+    /* Centered Top Pill Navigation */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
     }
 
-    /* Breathing Nebula Pulse Overlay */
-    #nebulaGlow {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      z-index: 999;
-      background: radial-gradient(circle at center,
-        rgba(var(--glow-rgb), 0.95) 0%,
-        rgba(var(--glow-rgb), 0.5) 42%,
-        rgba(var(--glow-rgb), 0.12) 100%);
-      transition: opacity 0.16s ease-in-out;
+    .top-nav a {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 20, 32, 0.78);
+      backdrop-filter: blur(8px);
+      white-space: nowrap;
+      transition: 0.2s ease;
+    }
+
+    .top-nav a:hover {
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      background: rgba(230, 198, 135, 0.15);
+    }
+
+    .top-nav a.hub-pill {
+      color: var(--gold-bright);
+      border-color: rgba(252, 211, 77, 0.42);
+      background: rgba(230, 198, 135, 0.12);
     }
 
     .container {
       width: 100%;
-      max-width: 470px;
+      max-width: 480px;
       background: var(--card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-top: 1px solid rgba(255, 209, 102, 0.28);
-      border-radius: 26px;
+      border-radius: 24px;
       padding: 28px 24px;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 32px rgba(var(--glow-rgb), 0.08);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    /* Contained, Gentle Aurora Halo Inside the Card (Replaces Full-Screen Flash) */
+    #nebulaGlow {
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 340px;
+      height: 260px;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 0;
+      background: radial-gradient(circle,
+        rgba(var(--glow-rgb), 0.55) 0%,
+        rgba(var(--glow-rgb), 0.18) 50%,
+        transparent 75%);
+      transition: opacity 0.36s ease-in-out;
+    }
+
+    .card-inner {
       position: relative;
       z-index: 1;
     }
@@ -92,43 +137,47 @@
       display: block;
       width: fit-content;
       margin: 0 auto 10px;
-      font-size: 0.66rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
+      font-family: monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--gold);
-      background: rgba(255, 209, 102, 0.12);
-      border: 1px solid rgba(255, 209, 102, 0.3);
+      background: rgba(230, 198, 135, 0.1);
+      border: 1px solid var(--border);
       padding: 4px 12px;
       border-radius: 999px;
     }
 
     h1 {
-      font-size: 1.6rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem;
       text-align: center;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      background: linear-gradient(90deg, #f8fafc, var(--accent), var(--gold));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 0 22px rgba(252, 211, 77, 0.18);
       margin-bottom: 6px;
     }
 
     .subtitle {
+      font-family: Georgia, serif;
+      font-style: italic;
       text-align: center;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.92rem;
       margin-bottom: 20px;
     }
 
     .tabs {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 18px;
-      background: rgba(5, 7, 15, 0.55);
+      background: rgba(4, 6, 11, 0.6);
       padding: 5px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
     }
 
     .tab {
@@ -137,15 +186,15 @@
       background: transparent;
       border: 1px solid transparent;
       color: var(--muted);
-      border-radius: 12px;
-      font-size: 0.85rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.25s;
     }
 
     .tab.active {
-      background: rgba(var(--glow-rgb), 0.18);
+      background: rgba(var(--glow-rgb), 0.16);
       color: #fff;
       border-color: rgba(var(--glow-rgb), 0.45);
     }
@@ -153,29 +202,36 @@
     .panel { display: none; }
     .panel.active { display: block; }
 
-    /* Orbital Matrix Preview */
+    /* Orbital Emitter Beacon */
     .preview-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: 8px 0 14px;
+      margin: 6px 0 14px;
     }
 
     .orbital-ring {
-      padding: 12px;
-      border-radius: 24px;
-      background: radial-gradient(circle, rgba(var(--glow-rgb), 0.12) 0%, transparent 70%);
-      border: 1px solid rgba(var(--glow-rgb), 0.28);
-      box-shadow: inset 0 0 18px rgba(var(--glow-rgb), 0.12);
+      padding: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--glow-rgb), 0.12) 0%, rgba(4, 6, 11, 0.8) 72%);
+      border: 1px solid rgba(var(--glow-rgb), 0.35);
+      box-shadow: 0 0 24px rgba(var(--glow-rgb), 0.12);
+      transition: box-shadow 0.36s ease-in-out, border-color 0.36s ease-in-out, transform 0.36s ease-in-out;
+    }
+
+    .orbital-ring.beaming {
+      border-color: rgba(var(--glow-rgb), 0.95);
+      box-shadow: 0 0 38px rgba(var(--glow-rgb), 0.65), inset 0 0 20px rgba(var(--glow-rgb), 0.35);
+      transform: scale(1.03);
     }
 
     canvas {
       display: block;
-      width: 136px;
-      height: 136px;
+      width: 124px;
+      height: 124px;
       image-rendering: pixelated;
-      border-radius: 12px;
-      background: #05070f;
+      border-radius: 50%;
+      background: #04060b;
     }
 
     .preset-row {
@@ -183,14 +239,14 @@
       justify-content: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .preset-btn {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: #e2e8f0;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       padding: 6px 12px;
       border-radius: 999px;
@@ -201,18 +257,18 @@
     .preset-btn.active,
     .preset-btn:hover {
       border-color: var(--accent);
-      background: rgba(var(--glow-rgb), 0.18);
+      background: rgba(var(--glow-rgb), 0.16);
       color: #fff;
     }
 
     textarea {
       width: 100%;
-      height: 112px;
-      background: rgba(5, 7, 15, 0.72);
+      height: 108px;
+      background: rgba(4, 6, 11, 0.75);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
+      border-radius: 14px;
       color: var(--text);
-      padding: 14px;
+      padding: 13px;
       font-size: 0.92rem;
       line-height: 1.5;
       resize: vertical;
@@ -226,15 +282,15 @@
       justify-content: space-between;
       align-items: center;
       margin: 16px 0 12px;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
     .swatches { display: flex; gap: 10px; }
 
     .swatch {
-      width: 24px;
-      height: 24px;
+      width: 23px;
+      height: 23px;
       border-radius: 50%;
       cursor: pointer;
       border: 2px solid transparent;
@@ -243,17 +299,17 @@
 
     .swatch.active {
       border-color: #fff;
-      transform: scale(1.18);
+      transform: scale(1.16);
     }
 
     .morse-box {
-      background: rgba(5, 7, 15, 0.75);
+      background: rgba(4, 6, 11, 0.78);
       border-radius: 12px;
       padding: 10px 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--accent);
-      max-height: 62px;
+      max-height: 58px;
       overflow-y: auto;
       word-break: break-all;
       margin: 10px 0 14px;
@@ -280,12 +336,12 @@
     .btn-main {
       width: 100%;
       padding: 14px;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 700;
       border: none;
       border-radius: 14px;
-      background: linear-gradient(135deg, rgba(var(--glow-rgb), 0.95), rgba(255, 209, 102, 0.9));
-      color: #05070f;
+      background: linear-gradient(135deg, rgba(var(--glow-rgb), 0.92), rgba(252, 211, 77, 0.9));
+      color: #04060b;
       cursor: pointer;
       margin-top: 8px;
       transition: transform 0.2s, opacity 0.2s;
@@ -302,92 +358,150 @@
     #status {
       text-align: center;
       margin-top: 12px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
-      color: var(--gold);
+      color: var(--gold-bright);
       min-height: 20px;
     }
 
+    /* Collapsible How It Works & Safety Note */
+    details.info-drawer {
+      margin-top: 16px;
+      background: rgba(4, 6, 11, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    details.info-drawer summary {
+      cursor: pointer;
+      padding: 10px 14px;
+      font-family: monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .drawer-body {
+      padding: 0 14px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      line-height: 1.55;
+      color: #94a3b8;
+    }
+
+
+
+
+
+    .drawer-body p { margin-top: 10px; }
+    .drawer-body strong { color: #e2e8f0; }
+
     .studio-footer {
       text-align: center;
-      font-size: 0.74rem;
-      color: #64748b;
-      margin-top: 16px;
+      font-family: monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 18px;
       padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      line-height: 1.5;
+      border-top: 1px solid var(--border);
+      line-height: 1.65;
     }
+
+    .studio-footer strong { color: var(--gold-bright); }
   </style>
 </head>
 <body>
 
   <div class="starfield"></div>
-  <div id="nebulaGlow"></div>
+
+  <nav class="top-nav" aria-label="Primary">
+    <a href="https://github.io">3D Cosmos</a>
+    <a href="https://github.io">Complete Anthology</a>
+    <a href="https://github.io">Space Exhibition</a>
+    <a href="https://bio.site" class="hub-pill">Studio Hub ↗</a>
+  </nav>
 
   <div class="container">
-    <span class="eyebrow">The Moore Signal Archive™</span>
-    <h1>🌌 Cosmic Light Beamer</h1>
-    <div class="subtitle">Gentle Morse-code light pulses carrying your verse & celestial symbols skyward</div>
+    <div id="nebulaGlow"></div>
 
-    <div class="tabs">
-      <button class="tab active" onclick="switchTab('symbol')">✦ Celestial Symbol</button>
-      <button class="tab" onclick="switchTab('poem')">📜 Poem & Milestone</button>
-    </div>
+    <div class="card-inner">
+      <span class="eyebrow">The Moore Signal Archive™</span>
+      <h1>Cosmic Light Beamer</h1>
+      <div class="subtitle">Gentle Morse-code light pulses carrying your verse &amp; symbols skyward</div>
 
-    <!-- SYMBOL PANEL (Zero File Uploads) -->
-    <div id="symbolPanel" class="panel active">
-      <div class="preview-wrap">
-        <div class="orbital-ring">
-          <canvas id="previewCanvas" width="12" height="12"></canvas>
-        </div>
-        <div class="preset-row">
-          <button class="preset-btn active" onclick="selectPreset('sirius', this)">✦ Sirius Star</button>
-          <button class="preset-btn" onclick="selectPreset('heart', this)">♡ Heart</button>
-          <button class="preset-btn" onclick="selectPreset('moon', this)">☾ Moon</button>
-          <button class="preset-btn" onclick="selectPreset('saturn', this)">🪐 Ringed World</button>
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('symbol')">✦ Celestial Symbol</button>
+        <button class="tab" onclick="switchTab('poem')">📜 Verse &amp; Wish</button>
+      </div>
+
+
+      <!-- SYMBOL PANEL (Zero File Uploads) -->
+      <div id="symbolPanel" class="panel active">
+        <div class="preview-wrap">
+          <div class="orbital-ring" id="orbitalRing">
+            <canvas id="previewCanvas" width="12" height="12"></canvas>
+          </div>
+          <div class="preset-row">
+            <button class="preset-btn active" onclick="selectPreset('sirius', this)">✦ Sirius Star</button>
+            <button class="preset-btn" onclick="selectPreset('heart', this)">♡ Heart</button>
+            <button class="preset-btn" onclick="selectPreset('moon', this)">☾ Moon</button>
+            <button class="preset-btn" onclick="selectPreset('saturn', this)">🪐 Ringed World</button>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- POEM PANEL -->
-    <div id="poemPanel" class="panel">
-      <textarea id="poemInput" placeholder="Write a poem, haiku, or milestone celebration..." oninput="processPoem()">From Sirius to the Sun,
+      <!-- POEM PANEL -->
+      <div id="poemPanel" class="panel">
+        <textarea id="poemInput" placeholder="Write a poem, haiku, or milestone celebration..." oninput="processPoem()">From Sirius to the Sun,
 Small steps carry quiet light.</textarea>
-    </div>
-
-    <!-- CALMING COLOR THEME -->
-    <div class="color-row">
-      <span>Nebula Beam Color:</span>
-      <div class="swatches">
-        <div class="swatch active" style="background:#7dd3fc" onclick="setGlowColor('125, 211, 252', '#7dd3fc', this)" title="Aurora Cyan"></div>
-        <div class="swatch" style="background:#c4b5fd" onclick="setGlowColor('196, 181, 253', '#c4b5fd', this)" title="Cosmic Lavender"></div>
-        <div class="swatch" style="background:#6ee7b7" onclick="setGlowColor('110, 231, 183', '#6ee7b7', this)" title="Nebula Mint"></div>
-        <div class="swatch" style="background:#ffd166" onclick="setGlowColor('255, 209, 102', '#ffd166', this)" title="Starlight Gold"></div>
-        <div class="swatch" style="background:#ff79c6" onclick="setGlowColor('255, 121, 198', '#ff79c6', this)" title="Supernova Rose"></div>
       </div>
-    </div>
 
-    <div class="morse-box" id="morseOutput"></div>
-
-    <div class="slider-group">
-      <label><span>Beam Softness</span><span id="brightVal">75%</span></label>
-      <input type="range" id="brightness" min="15" max="100" value="75" oninput="document.getElementById('brightVal').innerText = this.value + '%'">
-    </div>
-
-    <div class="slider-group">
-      <label><span>Breathing Pace</span><span id="speedVal">260ms</span></label>
-      <input type="range" id="speed" min="120" max="450" value="260" oninput="document.getElementById('speedVal').innerText = this.value + 'ms'">
-    </div>
-
-    <button class="btn-main" id="startBtn" onclick="startTransmission()">✨ Begin Skyward Transmission</button>
-    <button class="btn-main btn-stop" id="stopBtn" onclick="stopTransmission()">Pause Transmission</button>
-    <div id="status">Ready to transmit</div>
-
-    <div class="studio-footer">
-      <div style="color: var(--gold); font-weight: 700; margin-bottom: 4px;">
-        ✨ Kindness is Currency — pass along one quiet act of kindness.
+      <!-- CALMING COLOR THEME -->
+      <div class="color-row">
+        <span>Nebula Beam Color:</span>
+        <div class="swatches">
+          <div class="swatch active" style="background:#7dd3fc" onclick="setGlowColor('125, 211, 252', '#7dd3fc', this)" title="Aurora Cyan"></div>
+          <div class="swatch" style="background:#c4b5fd" onclick="setGlowColor('196, 181, 253', '#c4b5fd', this)" title="Cosmic Lavender"></div>
+          <div class="swatch" style="background:#6ee7b7" onclick="setGlowColor('110, 231, 183', '#6ee7b7', this)" title="Nebula Mint"></div>
+          <div class="swatch" style="background:#fcd34d" onclick="setGlowColor('252, 211, 77', '#fcd34d', this)" title="Starlight Gold"></div>
+          <div class="swatch" style="background:#ff79c6" onclick="setGlowColor('255, 121, 198', '#ff79c6', this)" title="Supernova Rose"></div>
+        </div>
       </div>
-      100% client-side light meditation • Zero uploads or data collected
+
+      <div class="morse-box" id="morseOutput"></div>
+
+      <div class="slider-group">
+        <label><span>Ambient Glow Softness</span><span id="brightVal">30%</span></label>
+        <input type="range" id="brightness" min="10" max="45" value="30" oninput="document.getElementById('brightVal').innerText = this.value + '%'">
+      </div>
+
+      <div class="slider-group">
+        <label><span>Calm Breathing Pace</span><span id="speedVal">360ms</span></label>
+        <input type="range" id="speed" min="260" max="550" value="360" oninput="document.getElementById('speedVal').innerText = this.value + 'ms'">
+      </div>
+
+      <button class="btn-main" id="startBtn" onclick="startTransmission()">✨ Begin Skyward Transmission</button>
+      <button class="btn-main btn-stop" id="stopBtn" onclick="stopTransmission()">Pause Transmission</button>
+      <div id="status">Ready to transmit</div>
+
+      <!-- COLLAPSIBLE EXPLAINER & SAFETY DRAWER -->
+      <details class="info-drawer">
+        <summary>🔬 How It Works &amp; Safety Note ▾</summary>
+        <div class="drawer-body">
+                    <p><strong>How Your Photons Travel to Space:</strong> Every pulse from your screen emits real particles of light (photons) encoded in International Morse Code—carrying either your 144-pixel celestial bitmap or written verse. While Earth's atmosphere scatters and absorbs most ambient light, stray photons aimed toward a window or open night sky escape upward and continue traveling outward through space at the speed of light—a peaceful, symbolic ritual inspired by historic deep-space optical and radio transmissions.</p>
+
+          <p><strong>Comfort &amp; Photosensitivity Notice:</strong> Designed with slow, soft breathing fades rather than rapid strobes. However, if you are sensitive to pulsing light, please keep Ambient Glow Softness low or skip active transmission. Intended for adults, educators, and parent- or guardian-supervised youth.</p>
+          <p><strong>100% Private &amp; Offline:</strong> Everything runs locally in your browser. No text, personal data, or uploads are ever collected, stored, or transmitted to any server.</p>
+        </div>
+      </details>
+
+      <div class="studio-footer">
+        <div><strong>✨ Kindness is Currency</strong> — pass along one quiet act of kindness.</div>
+        <div style="margin-top: 4px; opacity: 0.78;">© 2026 The Moore Signal Archive LLC • Glastonbury, CT</div>
+      </div>
     </div>
   </div>
 
@@ -454,7 +568,7 @@ Small steps carry quiet light.</textarea>
       for (let y = 0; y < 12; y++) {
         for (let x = 0; x < 12; x++) {
           const bit = grid[y][x];
-          ctx.fillStyle = bit === '1' ? currentHex : '#05070f';
+          ctx.fillStyle = bit === '1' ? currentHex : '#04060b';
           ctx.fillRect(x, y, 1, 1);
           morse += bit === '1' ? '.' : '-';
         }
@@ -485,8 +599,10 @@ Small steps carry quiet light.</textarea>
 
     function setGlow(on) {
       const glow = document.getElementById('nebulaGlow');
+      const ring = document.getElementById('orbitalRing');
       const maxOpacity = document.getElementById('brightness').value / 100;
       glow.style.opacity = on ? maxOpacity : '0';
+      if (ring) ring.classList.toggle('beaming', on);
     }
 
     const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -509,14 +625,14 @@ Small steps carry quiet light.</textarea>
           setGlow(true);
           await sleep(unit);
           setGlow(false);
-          await sleep(unit);
+          await sleep(unit * 1.2);
         } else if (char === '-') {
           setGlow(true);
-          await sleep(unit * 2.5);
+          await sleep(unit * 2.4);
           setGlow(false);
-          await sleep(unit);
+          await sleep(unit * 1.2);
         } else if (char === ' ') {
-          await sleep(unit * 1.5);
+          await sleep(unit * 1.6);
         } else if (char === '/') {
           await sleep(unit * 3);
         }
